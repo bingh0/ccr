@@ -389,3 +389,111 @@ Bound scenarios whose text changes at build, sanctioned here before build
   `description`, falling back to the prompt head-first (R19) and then to the
   type alone (R18), because on a real session every prompt head reads alike
   while the description is written to be glanceable.
+
+# Children the roster cannot see — what it is not
+
+The fence for the scope run opened 2026-10-29: headless CLI agents such as
+`codex exec` and `agy -p`, agents inside a dynamic workflow run, and the
+external dispatchers that drive a session, all in the subagents view and
+`ccr subagents`. Its rulings are the D-entries of `features/DOCKET.md`,
+which is the join key for every parenthetical below. The interview is in
+progress; sections fill as rulings land and the whole fence is read back
+and confirmed at Phase 4.
+
+## Named assumptions
+
+- ccr can tell when the roster it shows is not the full picture, and the
+  partial picture is the ordinary case, not the exception. The owner's own
+  words: "ccr is smart enough to know when the sidecars are not reporting
+  the full picture ie the default scenario". Not decidable on this machine:
+  no real headless dispatch exists in Claude Code's records here, only
+  prose that mentions the tools. Reopens whenever ccr cannot say how many
+  children the session has, whatever route a child took to reach it; the
+  owner widened this from the interviewer's named routes (an invisible
+  grandchild, an unreadable trail) to the count itself. (D9 amends D8,
+  2026-10-30)
+
+- Claude Code applies its per-model credits-per-million rate to every token
+  kind alike, cache reads included, so a child's credits figure is tokens
+  times rate. The interviewer's assumption under D14: the table on disk
+  carries one number per model and nothing here says how token kinds are
+  weighted against it. Reopens when that table is found to weigh token
+  kinds differently. (D15, 2026-10-31)
+
+- codex and agy keep writing their records in the shapes and places
+  measured on this machine: codex as dated rollout files with a cumulative
+  token count under its sessions tree, agy as a per-step transcript under
+  its brain tree with a working-directory map beside it. The owner's
+  assumption at the Phase 3 boundary. Reopens when a release of either
+  tool moves or reshapes those records so that best-effort reading leaves
+  a child's statistics unknown while the tool itself still reports them.
+  (D48, 2026-10-31)
+
+- Claude Code keeps running codex and agy as shell commands, so a headless
+  child is visible only because its dispatch is a Bash tool call in the
+  transcript. The owner's assumption at the Phase 3 boundary. Reopens when
+  Claude Code gains a native route to run a headless CLI that leaves no
+  shell command behind; until the roster learns that route it sees
+  nothing of such children. (D49, 2026-10-31)
+
+- The record Claude Code writes when a background shell task completes
+  carries the task's exit status in a readable shape. The interviewer's
+  assumption under D60; no such record was found on this machine, only
+  tool descriptions that mention one. Reopens when a background dispatch
+  is measured and the completion record carries no exit status the roster
+  can tie to the dispatch; a background child could then only retire on
+  the clock. (D61, 2026-10-31)
+
+- A `claude -p` run writes its own transcript under Claude Code's projects
+  tree, and the roster can tell it apart from an interactive session
+  started in the same directory at the same time. The interviewer's
+  assumption under D25; no print-mode run has been measured here. Reopens
+  when one is measured and writes no transcript, or one indistinguishable
+  from an interactive session's; such a child would then carry no
+  statistics. (D64, 2026-10-31)
+
+## Deferred
+
+- Headless CLIs beyond the three this run reads: Claude Code's own
+  subagents, codex and Antigravity. The owner: "we should be able to extend
+  to newer headless cli if they emerge (but for now focus on the big
+  three)". The kinds, the per-kind summaries and the best-effort statistics
+  are shaped to take a further kind without reshaping either door. Reopens
+  when a headless CLI other than those three comes into use as a child of a
+  session. (D21, 2026-10-31)
+
+- Sessions no ccr launched. A harness-started session driven through the
+  SDK has no instance, so it is absent from `ccr subagents --all` and from
+  every other ccr door in this run, subagents and all. Whether an
+  accounts-wide view should list such sessions is the accounts-view run's
+  question. Reopens when that run opens. (D41, 2026-10-31)
+
+
+## Declined
+
+- Foreign usage on the economy surfaces: per-vendor lines for codex and
+  Antigravity on the economy screen, the status line, the burn model or
+  `ccr economy --json`. Declined with the reframe that ruled D32: those
+  surfaces measure Claude Code's usage against the Anthropic windows and
+  keep that one meaning; a codex or agy child's tokens are readable only in
+  the roster's per-kind blocks. (D34, 2026-10-31)
+
+- A vendor-neutral run-rate tool. The owner: "ccr is inherently cc first,
+  with agy and codex as clients being used; a more generic runrate client
+  would be a fork". Such a tool is a fork under its own name, not a ccr
+  feature, and no ruling in this run shapes ccr toward it. (D35,
+  2026-10-31)
+
+- The checklist categories usability, security beyond the trust boundary,
+  ops burden, availability, lifecycle and compliance. Declined in bulk at
+  the Phase 3¼ triage: "i think i'm okay without reviewing those". Security
+  past D36 is already carried by the trust-boundary rulings; ops burden by
+  the fail-open reading of foreign records and its reopening condition.
+  (D50, 2026-10-31)
+
+- Three things tools that watch other tools' agents commonly carry, put at
+  the sweep's close from the interviewer's own priors: a way to mark a
+  dispatched command as not a child; a session-end export of the
+  per-child figures; a bell when a child fails. Declined: "the run is
+  complete as scoped". The export would be a writer and a new behavior
+  area; marking a child reopens what counts as one. (D55, 2026-10-31)

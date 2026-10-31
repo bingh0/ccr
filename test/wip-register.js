@@ -28,6 +28,21 @@
 
 /** @type {WholeFeatureWipRuling[]} */
 const WHOLE_FEATURE_WIP = [
+  // Children the roster cannot see: scoped 2026-10-29 to 2026-10-31 (five
+  // files, fence block of the same name in features/OUT-OF-SCOPE.md, ruling
+  // record features/DOCKET.md). The 0.8 contract. Same logic as the subagent
+  // views before it: agreed criteria worth holding the build to, and the
+  // difference between criteria and a feature is what a release must not blur.
+  { feature: 'headless-children', ruledOn: '2026-10-31',
+    reason: 'codex, agy and claude -p children in the roster, read best-effort from their own records (D16, D56, D60, D65). Leaves as src learns to read those records and the steps bind.' },
+  { feature: 'workflow-runs', ruledOn: '2026-10-31',
+    reason: 'dynamic workflow runs as one group row with nested agents (D12, D28-D30, D43). Leaves as the journal and terminal record are read and the steps bind.' },
+  { feature: 'external-dispatchers', ruledOn: '2026-10-31',
+    reason: 'the SDK-driven notice, the dispatcher JSON field, --all unchanged, lead-line order (D13, D31, D40, D44, D62). Leaves as the entrypoint record is read and the steps bind.' },
+  { feature: 'roster-doors-mixed-kinds', ruledOn: '2026-10-31',
+    reason: 'per-kind cost and summaries, the foreign-kinds line, --debug channels with reason words and measured versions (D14, D19, D20, D39, D45, D53, D58). Leaves as the steps bind.' },
+  { feature: 'host-survival', ruledOn: '2026-10-31',
+    reason: 'economy surfaces, rotation, doctor and resume byte for byte unchanged by foreign children (D33, D47). Leaves as the steps bind; these should bind first, since the behaviour already exists.' },
   // The git pane: reviewed scope, now part-built. A /scope interview on
   // 2026-08-04 produced five files and the fence beside them
   // (features/OUT-OF-SCOPE.md). They are here rather than absent because the

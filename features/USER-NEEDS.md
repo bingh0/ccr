@@ -1,31 +1,91 @@
-# USER-NEEDS.md — the needs ledger for the subagent observability views
+# USER-NEEDS.md — the needs ledger for "children the roster cannot see"
 
-Ratified 2026-08-23 from the scope 4.1.1 interview (aBDD dogfood run).
-Beneficiaries: `user` = the visionary running up to ~6 ccr instances;
-`operator` = the same person wearing the maintenance hat (recorded as a fact:
-they are every stakeholder here); `agent-consumer` = scripts and orchestrating
-agents reading ccr's output. Weights confirmed by non-correction at the Phase-1½
-readback and re-walk at Phase 5. Seven of fifteen needs arrived only through
-the Phase-3¼ checklist sweep (N9–N15).
+Reconciled 2026-10-31 by the scope interviewer from the whole interview
+record (features/DOCKET.md, N1 to N5, D1 to D99) against the Phase 1½
+baseline ratified in D5, D6 and D7. The ledger explains and prioritizes; it
+never specifies. At build only the feature files bind. The ledger of the
+earlier subagent-views run (2026-08-23) is archived unchanged as
+`USER-NEEDS-subagent-views-2026-08-23.md` beside this file (D99).
 
-| # | Need (first person) | For | Wt | Evidence / means | Coverage | Note |
-|---|---|---|---|---|---|---|
-| N1 | "When my sessions fan out subagents, I want to see which exist, what each is doing, and what it's costing me — orchestration must not be a black box." | user | 5 | Root vision, ratified Phase 0 | scenario: all three files | |
-| N2 | "I want to tell at a glance who's alive, who's done, and how long it's been." | user | 4 | Phase 1 outcome election | scenario: subagents-view | |
-| N3 | "I want each agent's current activity without leaving my workflow." | user | 4 | words-with-age ruling; tool-call fallback ladder | scenario: subagents-view | Means recorded: latest WORDS primary (ratified twice), age marker added in adversarial pass |
-| N4 | "I want per-agent token/time accounting so I know who's burning budget." | user | 3 | Phase 1 outcome election | scenario: subagents-view | Per-session only; account-wide stays with economy panel; cross-session rollup deferred to post-MVP economy upgrade |
-| N5 | "My tools and agents need the same facts I see, readable by machine, read-only for now." | agent-consumer | 3 | R12 door election ("this is more an agent question") | scenario: subagent-mirror | Means ruled: CLI door, JSON, `-i` family semantics |
-| N6 | "I must eventually be able to stop a runaway subagent burning my budget." | user | 5 | Verified absent upstream (#352); owner: errors are "high yield" | absence: fence entry "Steering or managing subagents" + worktree-note deferral | Full weight carried as deliberately unbuilt; a future upstream control path reopens it |
-| N7 | "Observability can't cost me screen-cycling overload or steal keys from Claude." | user | 3 | S2 election; F3-only reversal | structural + scenario: rotation scenarios in subagents-view | Means ruled: fourth position, built-ins-first invariant, no new keys ever |
-| N8 | "When Claude Code changes or silences a channel, my views should degrade honestly, never lie." | user | 4 | R22/R35; born from owner's channel-catalogue point (R2) | scenario: subagents-view stale banner + subagent-channels | |
-| N9 | "Nothing about this feature may need persisting — restart must rebuild the truth from transcripts alone." | operator | 4 | Checklist sweep (reliability) | structural | Statelessness ratified; drives retirement-timestamp mechanism (fence constraint) |
-| N10 | "A dead panel must never cost me the facts — only the glance." | user | 3 | Checklist sweep (availability) | scenario: subagent-mirror | The CLI derives independently of the panel |
-| N11 | "Words render verbatim — even when they quote secrets. Masking would be false comfort." | user | 2 | Checklist sweep (security), eyes-open posture; owner ruled a direct pin 2026-08-24 | scenario: subagents-view verbatim pin + absence: fence entry "Masking secret-shaped strings" | Scenario earns @security at bind time, alongside escape-sequence |
-| N12 | "I commit to zero maintenance for this feature." | operator | 4 | Checklist sweep (ops burden) | absence: no persistence, no config fields, nothing swept | Enforced structurally by N9 |
-| N13 | "When the roster looks wrong rather than merely stale, --debug must tell me which channels went dark without guessing." | operator | 2 | Checklist sweep (diagnosability) | scenario: subagent-mirror debug flag | Tension with R13 resolved: debug flag is the one standing surface beyond the banner |
-| N14 | "Tomorrow's Claude Code must not wedge today's view or fabricate a roster." | operator | 4 | Checklist sweep (evolvability); Task→Agent rename precedent | scenario: subagent-channels | Fail-open parsing; catalogue lives in build docs, not runtime |
-| N15 | "A new spawn must reach my eyes within a tick, even mid-burst." | user | 3 | Checklist sweep (performance) | scenario: subagents-view tick scenarios + burst cap | Token counts may trail a tick under bursts |
+## Needs
 
-Tension links: N6 vs N7/N12 (steering desire capped by no-upstream-mechanism reality and minimalism — resolved as absence, not partial build); N11 vs hostile-render safety (verbatim text still renders inert — both hold); N13 vs R13 (one debug flag is the entire diagnosability surface; doctor stays out).
+- **N1** (user, wt 5) — *When a Claude Code session fans work out to
+  children, whether Claude subagents, agents inside a dynamic workflow run,
+  or headless CLI agents such as `codex exec` and `agy -p`, I need ccr's
+  subagents view and `ccr subagents` to show every one of those children in
+  the same roster: who is working, on what, for how long, how fresh, what
+  each has burned, and who spawned whom, so that the observability ccr
+  already gives for Claude subagents covers the ways my beta testers actually
+  run subagents today.* Evidence: D12, D13, D14, D16, D19, D20, D21, D24, D25, D26, D28, D30, D32, D33, D34, D35, D36, D37, D42, D43, D44, D45, D47, D48, D49, D50, D51, D53, D54, D55, D56, D57, D60, D61, D62, D64, D65, D66, D68, D69, D98, D99 — the root vision, the owner's redirect from a
+  sidecar-only reading to every child the roster cannot count (D9), the
+  per-kind statistics argued out from "best effort from codex and agy's own
+  records" (D16) through the measured Antigravity reading (D18, D56).
+  Means, ruled: statistics read best-effort from each tool's own on-disk
+  records, unknown never zero (D16); the agy conversation found by dispatch
+  window across the brain tree (D18 amended by D56); ccr is Claude Code first
+  and foreign usage never reaches the economy surfaces (D32, D33).
+  Coverage: `scenario` — headless-children.feature, workflow-runs.feature,
+  roster-doors-mixed-kinds.feature, host-survival.feature; with `structural`
+  rulings D18, D32, D56 carried in DESIGN.md. Note: the count of children
+  ccr cannot see rests on the named assumptions D9, D48, D49, D61 and D64
+  on the fence; D21 defers a fourth headless kind.
 
-Coverage reconciliation: every feature file appears above (subagents-view → N2/3/4/7/8/11/15; subagent-mirror → N5/10/13; subagent-channels → N8/14). No orphan files; no uncovered ledger rows.
+- **N2** (user, wt 3) — *When something other than me at a terminal is
+  driving the session, I need ccr to say so and point me at that tool's own
+  observability, so that I never mistake ccr's partial picture for the whole
+  one.* Evidence: D13, D31, D39, D40, D41, D44, D47, D62, D69 —
+  sketched from the dispatcher ruling D3; the notice's wording and place
+  rendered and chosen at 40 columns (D44); the machine door's field (D31);
+  sessions no ccr launched deferred to the accounts-view run (D41).
+  Means, ruled: one dim line, "driven by an SDK harness", first body line,
+  naming no tool (D44); a `dispatcher` field after `instance` (D31).
+  Coverage: `scenario` — external-dispatchers.feature. Note: the absence of
+  harness-started sessions from `--all` is `absence`, fence entry D41.
+
+- **N3** (monitoring-tool, wt 4) — *As a script or monitoring tool, I need
+  one machine-readable door that carries every child of a session regardless
+  of kind, who spawned whom, and each child's tokens, burn rate, cost and
+  task snippet, so that I can build on ccr's picture instead of re-deriving
+  it from Claude Code's files.* Evidence: D14, D19, D20, D25, D31, D36, D37, D39, D40, D49, D53, D57, D58, D63, D66, D69 — sketched from
+  the door ruling D2; cost in both units Claude Code's records supply (D14);
+  per-kind summaries never combined (D19); the mixed-kind JSON walked value
+  by value (D20); the `--debug` channels and their reason words (D39, D52,
+  D58). Means, ruled: `ccr subagents` JSON, kinds `claude`, `workflow`,
+  `codex`, `agy`, `claude-headless`, one summary block per kind, no grand
+  total (D20). Coverage: `scenario` — roster-doors-mixed-kinds.feature,
+  external-dispatchers.feature, headless-children.feature.
+
+- **N4** (user, wt 3) — *I need workflow runs organized in the roster the
+  way Claude Code itself organizes them, so that ccr's picture and the
+  pictures Claude Desktop and other monitoring tools show are one and the
+  same.* Evidence: D7 — the original sketch at weight 3, amended to N5 at
+  the Phase 1½ readback ("i would maybe bump N4 to 4"). Coverage: `partial`
+  — superseded by N5, which carries the need at its ratified weight; nothing
+  lands here on its own.
+
+- **N5** (user, wt 4, amends N4) — *I need workflow runs organized in the
+  roster the way Claude Code itself organizes them, so that ccr's picture and
+  the pictures Claude Desktop and other monitoring tools show are one and the
+  same.* Evidence: D12, D20, D28, D29, D30, D42, D43, D45, D54, D59, D62, D67, D69 — the group row with nested agents (D12), its zero and big ends
+  (D29, D30), its finish taking the recorded name (D28), the live row at 40
+  columns (D43) and the summed tokens kept against objection (D67).
+  Means, ruled: one group row headed `workflow` plus the run id, agents
+  nested with the lineage prefix, counts of what started and never a total
+  (D12, D43). Coverage: `scenario` — workflow-runs.feature.
+
+## Candidate needs with no interview evidence
+
+Asked once at the close of Phase 3¼ as the domain question and declined
+(D55): marking a dispatched command as not a child; a session-end export of
+the per-child figures; a bell when a child fails. Listed here as the
+backstop; none entered the sketch.
+
+## Bidirectional check
+
+- Every need carries a status: N1, N2, N3, N5 `scenario`; N4 `partial`
+  (superseded by N5).
+- Every feature file appears in some need's coverage: headless-children
+  (N1, N3), workflow-runs (N1, N5), external-dispatchers (N2, N3),
+  roster-doors-mixed-kinds (N1, N3), host-survival (N1).
+- Swap test re-run at reconciliation: each statement survives its means
+  being swapped; the means are recorded beside the need, not in it.
