@@ -73,7 +73,7 @@ Feature: The roster's two doors over children of mixed kinds
     And its credits computed from Claude Code's rate for Fable
     And the `claude` summary block includes its 5000 tokens
 
-  @D45 @D59
+  @D45
   Scenario: One dim line of foreign kinds under the header, only when a foreign child exists
     Given a Claude explorer live for 3 minutes with 120000 tokens
     And a codex child with 41000 tokens burning 20000 tokens a minute

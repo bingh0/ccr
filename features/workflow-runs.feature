@@ -31,7 +31,7 @@ Feature: Dynamic workflow runs in the roster
     And `w1-schema` and `w2-maxturns` are marked done
     And `w3-default` is marked live with its age and its tokens
 
-  @D43 @D67
+  @D43
   Scenario: The live run row at 40 columns
     Given a workflow run `wf_8f3a2c` launched 1 minute ago with 6 agents started and 4 live, 260000 tokens used by its agents together
     And its agent `review:bugs` has 120000 tokens and is reading src/burn.js, its last words 8 seconds old
