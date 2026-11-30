@@ -27,7 +27,7 @@ const DEAD_PID = 0x7ffffff0;
 const T5 = Math.floor(Date.now() / 1000) + 10_000;
 const TW = Math.floor(Date.now() / 1000) + 500_000;
 
-/** @param {import('../gherkin').StepRegistry} reg */
+/** @param {import('../gherkin').Registry} reg */
 module.exports = function defineInstanceLifecycleSteps(reg) {
   const home = (/** @type {Record<string, any>} */ w) => {
     if (!w.home) {

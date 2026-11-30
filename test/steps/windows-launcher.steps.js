@@ -15,7 +15,7 @@ function runLauncher(/** @type {Record<string, any>} */ world, /** @type {string
   world.args = world.spawns.length ? world.spawns[0].args : null;
 }
 
-/** @param {import('../gherkin').StepRegistry} reg */
+/** @param {import('../gherkin').Registry} reg */
 module.exports = function defineWindowsLauncherSteps(reg) {
   // Background
   reg.define(/^the platform is win32$/, (w) => { w.platform = 'win32'; });

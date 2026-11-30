@@ -12,7 +12,7 @@ const defineGitWorkingTreeRulesSteps = require('./git-working-tree-rules.steps')
 const defineReleaseHistoryPrivacySteps = require('./release-history-privacy.steps');
 const defineTestLinkFixturesSteps = require('./test-link-fixtures.steps');
 
-/** @type {Record<string, (registry: import('../gherkin').StepRegistry) => any>} */
+/** @type {Record<string, (registry: import('../gherkin').Registry) => any>} */
 module.exports = {
   'git-index-format': defineGitIndexFormatSteps,
   'git-object-store': defineGitObjectStoreSteps,

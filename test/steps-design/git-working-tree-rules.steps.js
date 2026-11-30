@@ -13,7 +13,7 @@ const { computeWorkingTree } = require('../../src/git-working-tree');
 const { fileRowBudget, workingTreeLines } = require('../../src/render/git-pane');
 const { buildWorkRepo, writeIndex, writeTrees, writeCommit, blobOid } = require('../steps/_git-fixture');
 
-/** @param {import('../gherkin').StepRegistry} reg */
+/** @param {import('../gherkin').Registry} reg */
 module.exports = function defineGitWorkingTreeRulesSteps(reg) {
   const world = (/** @type {Record<string, any>} */ w) => {
     if (!w.repo) {

@@ -65,7 +65,7 @@ function sparkline(spark) {
 }
 
 /** @param {string} status */
-const marker = (status) => (MARKERS[/** @type {keyof MARKERS} */ (status)] || MARKERS.dark)();
+const marker = (status) => (MARKERS[/** @type {keyof typeof MARKERS} */ (status)] || MARKERS.dark)();
 
 /**
  * The chrome every pane carries, in every state. `tool` and `basis` are what

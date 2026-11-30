@@ -392,9 +392,11 @@ function parseFeature(text, filename = '<feature>') {
    * @param {'dialect' | 'no-scenarios'} [rule]
    * @returns {never}
    */
-  const fail = (line, msg, rule) => {
+  // A declaration, not an arrow: TS 7 narrows through a `never` call only
+  // when the callee is a function declaration or explicitly typed binding.
+  function fail(line, msg, rule) {
     throw new GherkinSyntaxError(`${filename}:${line}: ${msg}`, line, rule);
-  };
+  }
 
   /** Consume pending tags (for a construct that accepts them). */
   const takeTags = () => { const t = pendingTags; pendingTags = []; return t; };

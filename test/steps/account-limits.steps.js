@@ -16,7 +16,7 @@ const acct = (/** @type {number} */ five, /** @type {number} */ week) => ({
   seven_day: { used_percentage: week, resets_at: TW },
 });
 
-/** @param {import('../gherkin').StepRegistry} reg */
+/** @param {import('../gherkin').Registry} reg */
 module.exports = function defineAccountLimitsSteps(reg) {
   // --- Local profile capture ---
   reg.define(/^the local profile last captured 5h at (\d+)% and weekly at (\d+)%$/, (w, five, week) => {

@@ -8,7 +8,7 @@ const {
   inferWindow, parseResetsAt, rateFromSamples, smoothedRate, windowEstimate, binding, clearROI,
 } = require('../../src/burn');
 
-/** @param {import('../gherkin').StepRegistry} reg */
+/** @param {import('../gherkin').Registry} reg */
 module.exports = function defineBurnSteps(reg) {
   // --- Plan-agnostic rate from the percentage meter (outline 1) ---
   reg.define(/^the 5h meter moved from (\d+)% to (\d+)% over (\d+) minutes on one model$/, (w, u0, u1, mins) => {

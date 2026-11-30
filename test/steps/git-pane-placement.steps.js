@@ -54,7 +54,7 @@ const COLS = 60;
 // finite red rather than spinning when the cycle never comes back.
 const MAX_PRESSES = 8;
 
-/** @param {import('../gherkin').StepRegistry} reg */
+/** @param {import('../gherkin').Registry} reg */
 module.exports = function defineGitPanePlacementSteps(reg) {
   /**
    * The sandbox: a temp home for the slot allocator, an empty pane config, and

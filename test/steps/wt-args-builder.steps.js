@@ -29,7 +29,7 @@ function build(/** @type {Record<string, any>} */ w) {
   });
 }
 
-/** @param {import('../gherkin').StepRegistry} reg */
+/** @param {import('../gherkin').Registry} reg */
 module.exports = function defineWtArgsBuilderSteps(reg) {
   // Givens (canonical scenario)
   reg.define(/^node resolves to "([^"]+)"$/, (w, v) => { w.node = v; });

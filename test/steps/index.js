@@ -51,7 +51,7 @@ const defineSubagentMirrorSteps = require('./subagent-mirror.steps');
 /**
  * Feature-file basename → its step definer. A feature with no entry here runs
  * with an empty registry, so its scenarios surface as TODO until steps land.
- * @type {Record<string, (registry: import('../gherkin').StepRegistry) => any>}
+ * @type {Record<string, (registry: import('../gherkin').Registry) => any>}
  */
 module.exports = {
   'liveness': defineLivenessSteps,
