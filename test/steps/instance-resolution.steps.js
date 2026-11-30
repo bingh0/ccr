@@ -17,7 +17,7 @@ const slots = require('../../src/instance-slot');
 
 const CCR_JS = path.join(__dirname, '..', '..', 'bin', 'ccr.js');
 
-/** @param {import('../gherkin').StepRegistry} reg */
+/** @param {import('../gherkin').Registry} reg */
 module.exports = function defineInstanceResolutionSteps(reg) {
   const home = (/** @type {Record<string, any>} */ w) => {
     if (!w.home) {

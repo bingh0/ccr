@@ -23,7 +23,7 @@ function runDoctor(/** @type {Record<string, any>} */ w) {
   });
 }
 
-/** @param {import('../gherkin').StepRegistry} reg */
+/** @param {import('../gherkin').Registry} reg */
 module.exports = function defineDoctorWindowsSteps(reg) {
   // Background + Givens
   reg.define(/^the platform is win32$/, (w) => { w.platform = 'win32'; });

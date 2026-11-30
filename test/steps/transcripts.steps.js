@@ -35,7 +35,7 @@ function assistantToolUse(/** @type {Record<string, any>} */ w, /** @type {strin
   push(w, { type: 'assistant', timestamp: nextTs(), cwd: w.tcwd, gitBranch: w.tbranch, message: { model: 'claude-opus-4-8', content: [{ type: 'tool_use', name, input }] } });
 }
 
-/** @param {import('../gherkin').StepRegistry} reg */
+/** @param {import('../gherkin').Registry} reg */
 module.exports = function defineTranscriptSteps(reg) {
   // --- Given: build a transcript ---
   reg.define(/^a transcript$/, (w) => { w.tlines = []; });

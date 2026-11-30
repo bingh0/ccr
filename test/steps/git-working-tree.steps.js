@@ -37,7 +37,7 @@ const DEFAULT_ROWS = 40;
 /** A file row: two-space margin, one mark, one space, a path. */
 const FILE_ROW = /^\s{2}[!+M?] \S/;
 
-/** @param {import('../gherkin').StepRegistry} reg */
+/** @param {import('../gherkin').Registry} reg */
 module.exports = function defineGitWorkingTreeSteps(reg) {
   /** Lazily create the sandbox: a scratch root plus the sidecar's state dir. */
   const world = (/** @type {Record<string, any>} */ w) => {

@@ -61,7 +61,7 @@ function deps(/** @type {Record<string, any>} */ w) {
   };
 }
 
-/** @param {import('../gherkin').StepRegistry} reg */
+/** @param {import('../gherkin').Registry} reg */
 module.exports = function defineVscodeSidecarSteps(reg) {
   // Background + Givens
   reg.define(/^`ccr` is running inside a VS Code integrated terminal$/, (w) => { w.inVscode = true; });

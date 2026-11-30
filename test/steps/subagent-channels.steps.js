@@ -135,7 +135,7 @@ const facts = (/** @type {any} */ a) => [
   a.words, a.wordsAt, a.lastTool, a.lastToolArg, a.lastToolAt, a.parentId, a.depth, a.failure,
 ];
 
-/** @param {import('../gherkin').StepRegistry} reg */
+/** @param {import('../gherkin').Registry} reg */
 module.exports = function defineSubagentChannelsSteps(reg) {
   /**
    * A sandbox HOME laid out the way a real one is: `~/.claude/projects` for the

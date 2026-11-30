@@ -63,7 +63,7 @@ const CTRL_IN_FRAME = /[\x00-\x09\x0b-\x1f\x7f-\x9f]/;
 const GREEN = '\x1b[32m';
 const RED = '\x1b[31m';
 
-/** @param {import('../gherkin').StepRegistry} reg */
+/** @param {import('../gherkin').Registry} reg */
 module.exports = function definePaneBlobsSteps(reg) {
   const tmp = (/** @type {Record<string, any>} */ w) => {
     const d = fs.mkdtempSync(path.join(os.tmpdir(), 'ccr-pane-'));

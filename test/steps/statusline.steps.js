@@ -37,7 +37,7 @@ function setWindow(w, key, label, usedPct, dur, rate) {
   view(w).windows.push({ key, label, usedPct: Number(usedPct), minutesToReset: parseDur(dur), windowMinutes: parseDur(dur) + 1, rate });
 }
 
-/** @param {import('../gherkin').StepRegistry} reg */
+/** @param {import('../gherkin').Registry} reg */
 module.exports = function defineStatuslineSteps(reg) {
   reg.define(/^a status view on model "([^"]+)"$/, (w, model) => { view(w).model = model; });
   reg.define(/^a status view on model "([^"]+)" with no rate limits$/, (w, model) => {

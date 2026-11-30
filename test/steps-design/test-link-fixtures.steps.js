@@ -18,7 +18,7 @@ const links = require('../_links');
 /** Temp dirs matching the probe's own naming, so "left nothing behind" is checkable. */
 const probeLitter = () => fs.readdirSync(os.tmpdir()).filter((n) => n.startsWith('ccr-linkprobe-'));
 
-/** @param {import('../gherkin').StepRegistry} reg */
+/** @param {import('../gherkin').Registry} reg */
 module.exports = function defineTestLinkFixturesSteps(reg) {
   const sandbox = (/** @type {Record<string, any>} */ w) => {
     if (!w.dir) {

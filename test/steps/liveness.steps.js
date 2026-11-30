@@ -23,7 +23,7 @@ const strip = (/** @type {string} */ s) => s.replace(/\x1b\[[0-9;]*m/g, '');
 const dashboardVisible = (/** @type {string} */ frame) =>
   /Opus 4\.8/.test(frame) && /[▓░]/.test(frame);
 
-/** @param {import('../gherkin').StepRegistry} reg */
+/** @param {import('../gherkin').Registry} reg */
 module.exports = function defineLivenessSteps(reg) {
   // --- Background / context ---
   reg.define(/^a live economy frame was last rendered from a valid status snapshot$/, (w) => {

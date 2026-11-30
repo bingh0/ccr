@@ -19,7 +19,7 @@ const { DataTable } = require('../gherkin');
 const CCR_JS = path.join(__dirname, '..', '..', 'bin', 'ccr.js');
 const DEAD_PID = 0x7ffffff0;
 
-/** @param {import('../gherkin').StepRegistry} reg */
+/** @param {import('../gherkin').Registry} reg */
 module.exports = function defineInstancePersistenceSteps(reg) {
   const home = (/** @type {Record<string, any>} */ w) => {
     if (!w.home) {

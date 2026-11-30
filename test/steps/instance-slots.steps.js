@@ -23,7 +23,7 @@ const { plantDirLink } = require('../_links');
 const T5 = 1_783_101_000; // shared 5h reset instant
 const TW = 1_783_616_400; // shared weekly reset instant
 
-/** @param {import('../gherkin').StepRegistry} reg */
+/** @param {import('../gherkin').Registry} reg */
 module.exports = function defineInstanceSlotsSteps(reg) {
   /** A temp home, removed when the scenario ends — pass or fail. */
   const home = (/** @type {Record<string, any>} */ w) => {

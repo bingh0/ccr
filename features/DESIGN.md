@@ -87,10 +87,11 @@ ccr changes.
 
 - **Dependencies are the latest stable releases** [ruled: D98], development
   and runtime alike, with no exception clause. The TypeScript hold at 5.9
-  from the 0.7.0 toolchain commit is lifted by this build: measured
-  2026-10-31, the TypeScript 7.0.2 break is 40 step files importing the
-  registry class as a type through `export =`; pointing them at the exported
-  `Registry` typedef leaves 7 small errors and keeps 5.9 passing.
+  from the 0.7.0 toolchain commit is lifted [done 2026-11-30, TypeScript
+  7.0.2]: the 40 step files import the exported `Registry` typedef instead of
+  the registry class through `export =`, `keyof typeof MARKERS` replaces a
+  `keyof` of a value in src/render/pane.js, and the parser's local `fail()`
+  is a function declaration so its `never` narrows.
 - Lint and dialect authority: the vendored `test/gherkin.js` (gherkin-node-test
   0.11.0); the five files are strict-clean under it [verified 2026-10-31].
 

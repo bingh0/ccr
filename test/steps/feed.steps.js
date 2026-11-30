@@ -22,7 +22,7 @@ function doRender(w, opts) {
   w.lines = w.out ? w.out.split('\n') : [];
 }
 
-/** @param {import('../gherkin').StepRegistry} reg */
+/** @param {import('../gherkin').Registry} reg */
 module.exports = function defineFeedSteps(reg) {
   reg.define(/^a feed$/, (w) => { feed(w); });
   reg.define(/^a tool event "([^"]+)" with arg "([^"]+)"$/, (w, tool, arg) => {

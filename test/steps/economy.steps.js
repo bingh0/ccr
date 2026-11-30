@@ -180,7 +180,7 @@ function rowBlock(/** @type {Record<string, any>} */ w, /** @type {string} */ la
 const srcOf = (/** @type {string} */ name) =>
   fs.readFileSync(path.join(__dirname, '..', '..', 'src', name), 'utf8');
 
-/** @param {import('../gherkin').StepRegistry} reg */
+/** @param {import('../gherkin').Registry} reg */
 module.exports = function defineEconomySteps(reg) {
   // --- Background / given ---
   reg.define(/^a subscription session on model "([^"]+)" with a 1\.0M context window$/, (w, model) => {
