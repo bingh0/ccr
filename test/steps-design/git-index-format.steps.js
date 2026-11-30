@@ -16,7 +16,7 @@ const { writeIndexV } = require('./_design-fixture');
 const OID = '9749285e1c0a4b2d3f5e6a7b8c9d0e1f2a3b4c5d';
 const OID256 = OID + '9749285e1c0a4b2d3f5e6a7b8c9d0e1f2a3b4c5d'.slice(0, 24);
 
-/** @param {import('../gherkin').Registry} reg */
+/** @param {import('gherkin-node-test').Registry} reg */
 module.exports = function defineGitIndexFormatSteps(reg) {
   const gitDir = (/** @type {Record<string, any>} */ w) => {
     if (!w.gitDir) {

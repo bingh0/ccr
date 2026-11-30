@@ -23,7 +23,7 @@ const strip = (/** @type {string} */ s) => s.replace(/\x1b\[[0-9;]*m/g, '');
 const dashboardVisible = (/** @type {string} */ frame) =>
   /Opus 4\.8/.test(frame) && /[▓░]/.test(frame);
 
-/** @param {import('../gherkin').Registry} reg */
+/** @param {import('gherkin-node-test').Registry} reg */
 module.exports = function defineLivenessSteps(reg) {
   // --- Background / context ---
   reg.define(/^a live economy frame was last rendered from a valid status snapshot$/, (w) => {
@@ -42,7 +42,7 @@ module.exports = function defineLivenessSteps(reg) {
     fs.writeFileSync(path.join(w.dir, 'exited'), '');
     w.exited = true;
   });
-  /** @type {import('../gherkin').StepFn} */
+  /** @type {import('gherkin-node-test').StepFn} */
   const age = (w, n) => {
     w.ageMs = Number(n) * 60000;
     const agoSec = (w.now - w.ageMs) / 1000;

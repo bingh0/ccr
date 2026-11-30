@@ -115,7 +115,7 @@ function plantFileLink(target, linkPath) {
  *
  * A Gherkin scenario whose steps quietly no-op still reports as PASSING, which
  * is how a ratified @security scenario came to assert nothing on Windows while
- * looking green. test/gherkin.js refuses `@skip` for the same reason ("debt
+ * looking green. The gherkin-node-test runner refuses `@skip` for the same reason ("debt
  * with no ledger entry"), and announces a misbehaving @todo with console.error
  * — so that is the channel used here too.
  *

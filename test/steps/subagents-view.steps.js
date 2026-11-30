@@ -208,7 +208,7 @@ const ROWS_4 = 12;
 /** A head row: two spaces, an optional lineage prefix, a state glyph. */
 const HEAD_RE = /^ {2}(└ )?([●✓✗]) (.*?) {2,}(\S+) {2}(\S+)$/;
 
-/** @param {import('../gherkin').Registry} reg */
+/** @param {import('gherkin-node-test').Registry} reg */
 module.exports = function defineSubagentsViewSteps(reg) {
   // ── The world ─────────────────────────────────────────────────────────────
 

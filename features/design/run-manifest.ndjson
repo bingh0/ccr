@@ -1,0 +1,46 @@
+{"run-manifest":1}
+{"file":"git-index-format.feature","title":"A conflicted path carries its three stages","status":"passed"}
+{"file":"git-index-format.feature","title":"A missing index reads as empty","status":"passed"}
+{"file":"git-index-format.feature","title":"A sha-256 repository's ids are read at their full width","status":"passed"}
+{"file":"git-index-format.feature","title":"A truncated index is refused rather than guessed at","status":"passed"}
+{"file":"git-index-format.feature","title":"A version 2 index yields its entries in order","status":"passed"}
+{"file":"git-index-format.feature","title":"A version 3 entry carrying extended flags is stepped over","status":"passed"}
+{"file":"git-index-format.feature","title":"A version 4 index reconstructs its compressed paths","status":"passed"}
+{"file":"git-index-format.feature","title":"An index whose entry count lies is refused","status":"passed"}
+{"file":"git-object-store.feature","title":"A loose object is read back","status":"passed"}
+{"file":"git-object-store.feature","title":"A missing object is an answer, not an error","status":"passed"}
+{"file":"git-object-store.feature","title":"A packed object is found through the pack index","status":"passed"}
+{"file":"git-object-store.feature","title":"A ref-delta entry is rebuilt against its base","status":"passed"}
+{"file":"git-object-store.feature","title":"An object claiming to inflate beyond the cap is refused","status":"passed"}
+{"file":"git-object-store.feature","title":"An ofs-delta entry is rebuilt against its base","status":"passed"}
+{"file":"git-object-store.feature","title":"An unborn branch has an empty committed tree","status":"passed"}
+{"file":"git-object-store.feature","title":"HEAD's tree is flattened to full paths","status":"passed"}
+{"file":"git-working-tree-rules.feature","title":"A deeper .gitignore overrides a shallower one","status":"passed"}
+{"file":"git-working-tree-rules.feature","title":"A file ignored by .gitignore is not untracked","status":"passed"}
+{"file":"git-working-tree-rules.feature","title":"A negated pattern re-includes what a broader one ignored","status":"passed"}
+{"file":"git-working-tree-rules.feature","title":"A same-size edit is caught by content, not by stat","status":"passed"}
+{"file":"git-working-tree-rules.feature","title":"A staged deletion is a staged change","status":"passed"}
+{"file":"git-working-tree-rules.feature","title":"A touched but unchanged file stays clean","status":"passed"}
+{"file":"git-working-tree-rules.feature","title":"The file list is cut at its budget and the remainder counted","status":"passed"}
+{"file":"git-working-tree-rules.feature","title":"The file list's row budget [1]","status":"passed"}
+{"file":"git-working-tree-rules.feature","title":"The file list's row budget [2]","status":"passed"}
+{"file":"git-working-tree-rules.feature","title":"The file list's row budget [3]","status":"passed"}
+{"file":"git-working-tree-rules.feature","title":"The file list's row budget [4]","status":"passed"}
+{"file":"git-working-tree-rules.feature","title":"The repository-local exclude file is honored","status":"passed"}
+{"file":"git-working-tree-rules.feature","title":"The untracked walk stops at its budget and says so","status":"passed"}
+{"file":"release-history-privacy.feature","title":"A binary blob is not searched","status":"passed"}
+{"file":"release-history-privacy.feature","title":"A home path naming a placeholder is not a finding","status":"passed"}
+{"file":"release-history-privacy.feature","title":"A home path naming a real account is a finding","status":"passed"}
+{"file":"release-history-privacy.feature","title":"A noreply alias is not a finding","status":"passed"}
+{"file":"release-history-privacy.feature","title":"A private pattern fires even where the published tree already matches","status":"passed"}
+{"file":"release-history-privacy.feature","title":"A private string reachable only from an unpublished commit is a finding","status":"passed"}
+{"file":"release-history-privacy.feature","title":"A string the published tree already contains is not a new disclosure","status":"passed"}
+{"file":"release-history-privacy.feature","title":"An unreadable object store reaches no conclusion","status":"passed"}
+{"file":"release-history-privacy.feature","title":"Commits already published are not scanned","status":"passed"}
+{"file":"release-history-privacy.feature","title":"Every commit carrying the string is named, not just the first","status":"passed"}
+{"file":"release-history-privacy.feature","title":"Nothing unpublished is clean without reading anything","status":"passed"}
+{"file":"test-link-fixtures.feature","title":"A directory stand-in is a symbolic link on every platform","status":"passed"}
+{"file":"test-link-fixtures.feature","title":"A fixture the platform cannot build is announced, not passed over","status":"passed"}
+{"file":"test-link-fixtures.feature","title":"A test needing a file link is skipped by name where none can exist","status":"passed"}
+{"file":"test-link-fixtures.feature","title":"A test needing a file link runs where one can exist","status":"passed"}
+{"file":"test-link-fixtures.feature","title":"The file-symlink probe answers by attempting one","status":"passed"}

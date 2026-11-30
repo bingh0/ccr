@@ -1,35 +1,39 @@
-# `test/gherkin.js` — a minimal, zero-dependency BDD runner for JavaScript
+# gherkin-node-test — the BDD runner ccr's suite runs on
 
 A **targeted** tool: it runs Gherkin (`.feature`) acceptance tests in plain
-JavaScript with **zero npm dependencies and no build step**, on top of the
+JavaScript with **zero runtime dependencies and no build step**, on top of the
 runtime's built-in test runner (`node:test` under Node; natively `bun:test`
 under Bun; Deno's `node:test` bridge under Deno — ccr itself runs it on Node).
-In ccr it executes the criteria in [`features/`](../features/). At ~2,200 lines
-it is still small enough to read in one sitting and to vendor as a single file.
+In ccr it executes the criteria in [`features/`](../features/).
 
-`test/gherkin.js` is a vendored copy of **gherkin-node-test 0.11.0**
+ccr uses the published package, **gherkin-node-test**
 ([source](https://github.com/bingh0/gherkin-node-test),
-[npm](https://www.npmjs.com/package/gherkin-node-test)) — that package is the
-canonical, standalone home; use it directly in other projects. The copy here
-keeps ccr's suite running on a bare `node --test` with zero install.
+[npm](https://www.npmjs.com/package/gherkin-node-test)), as a development
+dependency; `package.json` names the version. Until 2026-11 ccr kept a vendored
+copy at `test/gherkin.js` so its suite ran on a bare `node --test` with zero
+install. That reason lapsed once typecheck and lint needed an install anyway,
+and the copy had fallen two minor releases behind, so the copy was removed.
+Nothing reaches ccr's users either way: `test/` is outside the published
+`files`, and ccr has no runtime dependencies.
 
-**Scope of this document.** It describes the *tool* — the half of the vendored
-file ccr actually uses: the runner. For ccr's own acceptance-criteria
+**Scope of this document.** It describes the *tool* — the half of the package
+ccr actually uses: the runner. For ccr's own acceptance-criteria
 **practice** — what it took from conventional BDD, where it departed, and why —
-see [BDD.md](BDD.md). The split is deliberate: this file mirrors an upstream
+see [BDD.md](BDD.md). The split is deliberate: this file describes an upstream
 package, and ccr's policy is not the runner's semantics.
 
 Of the runner itself, this page covers only what ccr wires up and relies
-on. The vendored copy also carries two **linters** and a **run manifest**.
-Both linters are wired: `lintFeature` gates the reviewed corpus in strict mode
+on. The package also carries two **linters** and a **run manifest**, and ccr
+wires all three. `lintFeature` gates the reviewed corpus in strict mode
 (`test/feature-lint.test.js`, with a reasoned register for the heuristic
-`vague-then` class), and `lintStepDefinitionSource` gates the step layer
+`vague-then` class). `lintStepDefinitionSource` gates the step layer
 (`test/step-lint.test.js`), where every absence assertion must be earned by a
-control or sanctioned by a marker naming its prover. The run manifest and
-`bindRunner` ship with the file and are not wired up here. For those, and for
-the authoritative account of everything below, read the upstream README; this
-page is kept to what ccr relies on so it stays true without tracking every
-upstream release.
+control or sanctioned by a marker naming its prover. The run manifest is
+written by both feature runs: `run-manifest.ndjson` at the root for the
+product tier and `features/design/run-manifest.ndjson` for the design tier.
+`bindRunner` is not wired up here. For it, and for the authoritative account
+of everything below, read the upstream README; this page is kept to what ccr
+relies on so it stays true without tracking every upstream release.
 
 It exists because the alternative — pulling in `@cucumber/gherkin` + a Vitest/Jest
 binding — would add a dependency tree and a build step to a tool whose whole
@@ -256,7 +260,7 @@ If you genuinely need any of these, this isn't the right parser — reach for
 ## Error behavior
 
 ```js
-const { parseFeature, GherkinSyntaxError } = require('./test/gherkin');
+const { parseFeature, GherkinSyntaxError } = require('gherkin-node-test');
 
 try {
   parseFeature(src, 'login.feature');

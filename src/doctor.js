@@ -104,8 +104,8 @@ function run(opts = {}) {
   let problems = 0;
 
   const [maj, min] = process.versions.node.split('.').map(Number);
-  const nodeOk = maj > 22 || (maj === 22 && min >= 17);
-  out.push(nodeOk ? ok(`node ${process.version}`) : bad(`node ${process.version} — need >= 22.17`));
+  const nodeOk = maj > 24 || (maj === 24 && min >= 16);
+  out.push(nodeOk ? ok(`node ${process.version}`) : bad(`node ${process.version} — need >= 24.16`));
   if (!nodeOk) problems++;
 
   const ccr = hasFn('ccr');

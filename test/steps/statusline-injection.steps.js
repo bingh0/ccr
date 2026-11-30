@@ -25,7 +25,7 @@ function runWithRealSettings(/** @type {Record<string, any>} */ world) {
 }
 const cleanup = (/** @type {Record<string, any>} */ w) => { if (w._tmpDir) fs.rmSync(w._tmpDir, { recursive: true, force: true }); };
 
-/** @param {import('../gherkin').Registry} reg */
+/** @param {import('gherkin-node-test').Registry} reg */
 module.exports = function defineStatuslineInjectionSteps(reg) {
   // When (three phrasings across scenarios)
   reg.define(/^I run "ccr"$/, (w) => runWithRealSettings(w));

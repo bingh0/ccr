@@ -11,7 +11,7 @@
 // basename in `wip` — visible in this diff, never implicit.
 
 const path = require('node:path');
-const { runFeatures } = require('./gherkin');
+const { runFeatures } = require('gherkin-node-test');
 const STEP_DEFINERS = require('./steps');
 const { wholeFeatureWip, scenarioWip } = require('./wip-register');
 
@@ -27,6 +27,12 @@ const { wholeFeatureWip, scenarioWip } = require('./wip-register');
 // shape. It is kept separate because the two mean different things: a whole
 // -feature entry says a product surface has never executed and blocks a release;
 // a scenario entry says a bound feature still owes some of its criteria.
+//
+// The run manifest is the account of what ran (gherkin-node-test's README, "The
+// run manifest"): one row per scenario, committed, its bytes changing only when
+// results do. gherkin-trace reads it from the root by default to learn each
+// scenario's binding status.
 runFeatures(path.join(__dirname, '..', 'features'), STEP_DEFINERS, {
   wip: [...wholeFeatureWip(), ...scenarioWip()],
+  manifest: path.join(__dirname, '..', 'run-manifest.ndjson'),
 });

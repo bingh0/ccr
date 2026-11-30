@@ -12,7 +12,7 @@ const { freshDir, SAMPLE, tmpFile, toolLine, append } = require('./_win-helpers'
 const { composeFrame, updateFeed } = require('../../src/sidecar');
 const { cycleView, readViewRequests } = require('../../src/cycle-view');
 
-/** @param {import('../gherkin').Registry} reg */
+/** @param {import('gherkin-node-test').Registry} reg */
 module.exports = function defineSidecarHostingSteps(reg) {
   /** create a state dir cleaned up when the scenario ends, pass or fail */
   const stateDir = (/** @type {Record<string, any>} */ w) => {

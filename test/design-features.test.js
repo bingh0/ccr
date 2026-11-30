@@ -13,9 +13,12 @@
 // either bind immediately or put its name here, visibly.
 
 const path = require('node:path');
-const { runFeatures } = require('./gherkin');
+const { runFeatures } = require('gherkin-node-test');
 const DESIGN_STEP_DEFINERS = require('./steps-design');
 
+// The design tier keeps its own account beside its feature files, as
+// treecontext-mcp does; the product tier's is run-manifest.ndjson at the root.
 runFeatures(path.join(__dirname, '..', 'features', 'design'), DESIGN_STEP_DEFINERS, {
   wip: [],
+  manifest: path.join(__dirname, '..', 'features', 'design', 'run-manifest.ndjson'),
 });

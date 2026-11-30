@@ -1,8 +1,8 @@
 # Acceptance criteria — Gherkin features
 
 These `.feature` files are the executable acceptance criteria for `ccr`. Every
-feature here runs under `npm test` via the zero-dep harness's `runFeatures()`
-(`test/gherkin.js`, invoked from `test/features.test.js`), and completeness is
+feature here runs under `npm test` via `runFeatures()` from the
+gherkin-node-test package, invoked from `test/features.test.js`, and completeness is
 **enforced**: the run fails if a feature's steps are unbound or ambiguous
 (unbound steps would otherwise register as TODO, which `node:test` reports as
 passing — the failure message includes a paste-ready snippet per missing step),

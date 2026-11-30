@@ -33,3 +33,6 @@ FORK-CONTRIBUTOR-GUIDE.md
 RELEASE-RUNBOOK.md
 pr-body.md
 ccr-win-fix-*.patch
+
+# gherkin-trace's local picture (regenerate with `npm run trace`)
+.gherkin-trace/
