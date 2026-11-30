@@ -1,0 +1,440 @@
+{"run-manifest":1}
+{"file":"features/account-limits.feature","title":"A different account cannot bump even a coincidentally-aligned window","status":"passed"}
+{"file":"features/account-limits.feature","title":"A sibling on a different account is ignored wholesale","status":"passed"}
+{"file":"features/account-limits.feature","title":"A stale sibling from an already-rolled window is not treated as fresh","status":"passed"}
+{"file":"features/account-limits.feature","title":"An idle profile catches up to a busier sibling on the same account","status":"passed"}
+{"file":"features/account-limits.feature","title":"Reconciliation never drives a meter backwards","status":"passed"}
+{"file":"features/account-limits.feature","title":"The freshest value wins across several same-account siblings","status":"passed"}
+{"file":"features/account-limits.feature","title":"The model in use does not matter (Opus and Fable reconcile)","status":"passed"}
+{"file":"features/burn-rate.feature","title":"A lightly used session prefers the live reported window over a guess","status":"passed"}
+{"file":"features/burn-rate.feature","title":"A near-zero projected post-clear burn cannot produce absurd budget bought","status":"passed"}
+{"file":"features/burn-rate.feature","title":"Burn rate is derived from the plan's own percentage meter [1]","status":"passed"}
+{"file":"features/burn-rate.feature","title":"Burn rate is derived from the plan's own percentage meter [2]","status":"passed"}
+{"file":"features/burn-rate.feature","title":"Clearing cannot buy more time than the nearest reset across both windows","status":"passed"}
+{"file":"features/burn-rate.feature","title":"Historical transcripts infer a window as a best-effort lower bound [1]","status":"passed"}
+{"file":"features/burn-rate.feature","title":"Historical transcripts infer a window as a best-effort lower bound [2]","status":"passed"}
+{"file":"features/burn-rate.feature","title":"Historical transcripts infer a window as a best-effort lower bound [3]","status":"passed"}
+{"file":"features/burn-rate.feature","title":"Historical transcripts infer a window as a best-effort lower bound [4]","status":"passed"}
+{"file":"features/burn-rate.feature","title":"Historical transcripts infer a window as a best-effort lower bound [5]","status":"passed"}
+{"file":"features/burn-rate.feature","title":"On a Max plan the weekly window can be the binding constraint","status":"passed"}
+{"file":"features/burn-rate.feature","title":"On a Pro session with only a 5h window, that window binds","status":"passed"}
+{"file":"features/burn-rate.feature","title":"Samples from a prior model do not pollute the active-model rate","status":"passed"}
+{"file":"features/burn-rate.feature","title":"The smoothed burn rate is far steadier than the raw instantaneous slope","status":"passed"}
+{"file":"features/burn-rate.feature","title":"resets_at is parsed whether epoch seconds or an ISO string [1]","status":"passed"}
+{"file":"features/burn-rate.feature","title":"resets_at is parsed whether epoch seconds or an ISO string [2]","status":"passed"}
+{"file":"features/doctor-windows.feature","title":"doctor flags missing Windows Terminal without failing the CLI","status":"passed"}
+{"file":"features/doctor-windows.feature","title":"doctor reports a healthy Windows setup","status":"passed"}
+{"file":"features/doctor-windows.feature","title":"doctor reports optional ccs and existing cross-platform checks","status":"passed"}
+{"file":"features/economy.feature","title":"A barely-used window keeps its meter bar aligned with the others","status":"passed"}
+{"file":"features/economy.feature","title":"A fresh snapshot leaves the used% undimmed","status":"passed"}
+{"file":"features/economy.feature","title":"A model-scoped (Sonnet-only) weekly bucket is surfaced as its own wall","status":"passed"}
+{"file":"features/economy.feature","title":"A narrow pane keeps the verdict when the hero line will not fit","status":"passed"}
+{"file":"features/economy.feature","title":"A narrow pane moves the reset time under the row rather than off the edge","status":"passed"}
+{"file":"features/economy.feature","title":"A plan exposing only one bucket still renders","status":"passed"}
+{"file":"features/economy.feature","title":"A stale snapshot dims the used% so it reads as last-known, not live","status":"passed"}
+{"file":"features/economy.feature","title":"A very narrow pane shortens the label column before anything else","status":"passed"}
+{"file":"features/economy.feature","title":"A wide pane keeps the reset time on the row itself","status":"passed"}
+{"file":"features/economy.feature","title":"An API session with no rate-limit meter degrades gracefully","status":"passed"}
+{"file":"features/economy.feature","title":"Cache-read is not labelled with insider terms","status":"passed"}
+{"file":"features/economy.feature","title":"Each rate meter appears exactly once","status":"passed"}
+{"file":"features/economy.feature","title":"Percentage meters are labelled as \"used\" [1]","status":"passed"}
+{"file":"features/economy.feature","title":"Percentage meters are labelled as \"used\" [2]","status":"passed"}
+{"file":"features/economy.feature","title":"The binding window is marked as the wall","status":"passed"}
+{"file":"features/economy.feature","title":"The clear decision is stated as an outcome, not as jargon","status":"passed"}
+{"file":"features/economy.feature","title":"The default theme uses plain, accessible language","status":"passed"}
+{"file":"features/economy.feature","title":"The mary interface switch enables the CCR vocabulary","status":"passed"}
+{"file":"features/economy.feature","title":"The time until the limit is the hero, not the percentage rate","status":"passed"}
+{"file":"features/economy.feature","title":"The used% is the whole number, never a decimal [1]","status":"passed"}
+{"file":"features/economy.feature","title":"The used% is the whole number, never a decimal [2]","status":"passed"}
+{"file":"features/economy.feature","title":"The used% is the whole number, never a decimal [3]","status":"passed"}
+{"file":"features/economy.feature","title":"The used% is the whole number, never a decimal [4]","status":"passed"}
+{"file":"features/economy.feature","title":"When context is already near baseline, clearing is not advised","status":"passed"}
+{"file":"features/external-dispatchers.feature","title":"A session a person drives shows no notice","status":"unbound"}
+{"file":"features/external-dispatchers.feature","title":"A session ccr never launched is absent from --all","status":"unbound"}
+{"file":"features/external-dispatchers.feature","title":"Both lead lines come before any block, notice first","status":"unbound"}
+{"file":"features/external-dispatchers.feature","title":"The JSON carries a null dispatcher for a person-driven session","status":"unbound"}
+{"file":"features/external-dispatchers.feature","title":"The JSON names the dispatcher directly after the instance","status":"unbound"}
+{"file":"features/external-dispatchers.feature","title":"The notice is the first body line and the blocks under it are unchanged","status":"unbound"}
+{"file":"features/external-dispatchers.feature","title":"The smallest pane keeps one block and lets the lead lines go","status":"unbound"}
+{"file":"features/fallback-no-wt.feature","title":"Bare `ccr` prints native-CLI guidance and exits non-zero","status":"passed"}
+{"file":"features/fallback-no-wt.feature","title":"The fallback never crashes","status":"passed"}
+{"file":"features/feed.feature","title":"A wide pane leaves a short argument whole","status":"passed"}
+{"file":"features/feed.feature","title":"An empty feed renders nothing","status":"passed"}
+{"file":"features/feed.feature","title":"Every feed line fits the width the feed is given","status":"passed"}
+{"file":"features/feed.feature","title":"Only the most recent events are shown","status":"passed"}
+{"file":"features/feed.feature","title":"Recent tool calls are listed with a compact argument","status":"passed"}
+{"file":"features/feed.feature","title":"Rolling stats summarize files touched and work generated","status":"passed"}
+{"file":"features/feed.feature","title":"Skills and slash-commands are shown distinctly","status":"passed"}
+{"file":"features/feed.feature","title":"The header summarizes tool counts","status":"passed"}
+{"file":"features/git-commit-graph.feature","title":"A branch with no merges is drawn as one lane","status":"passed"}
+{"file":"features/git-commit-graph.feature","title":"A commit subject too long for the pane is shortened [1]","status":"passed"}
+{"file":"features/git-commit-graph.feature","title":"A commit subject too long for the pane is shortened [2]","status":"passed"}
+{"file":"features/git-commit-graph.feature","title":"A commit subject too long for the pane is shortened [3]","status":"passed"}
+{"file":"features/git-commit-graph.feature","title":"A merged side branch is drawn as a second lane","status":"passed"}
+{"file":"features/git-commit-graph.feature","title":"A repository with no commits says so","status":"passed"}
+{"file":"features/git-commit-graph.feature","title":"More lanes than fit are collapsed and the remainder counted","status":"passed"}
+{"file":"features/git-pane-placement.feature","title":"Cycling onward from the git pane comes back to the economy panel","status":"passed"}
+{"file":"features/git-pane-placement.feature","title":"Cycling reaches the git pane in addition to the economy panel","status":"passed"}
+{"file":"features/git-pane-placement.feature","title":"One instance's changes never reach another instance's pane","status":"passed"}
+{"file":"features/git-pane-placement.feature","title":"Six instances each describe their own repo","status":"passed"}
+{"file":"features/git-pane-safety.feature","title":"A branch name carrying terminal escapes is shown as plain text","status":"passed"}
+{"file":"features/git-pane-safety.feature","title":"A commit subject carrying terminal escapes is shown as plain text","status":"passed"}
+{"file":"features/git-pane-safety.feature","title":"A repository whose git data cannot be read degrades inside the pane","status":"passed"}
+{"file":"features/git-pane-safety.feature","title":"The pane never writes to the repository","status":"passed"}
+{"file":"features/git-pane-safety.feature","title":"The repository is deleted while the pane is live","status":"passed"}
+{"file":"features/git-repo-identity.feature","title":"A detached HEAD has no branch to name","status":"passed"}
+{"file":"features/git-repo-identity.feature","title":"A name too long for the pane is shortened, never wrapped [1]","status":"passed"}
+{"file":"features/git-repo-identity.feature","title":"A name too long for the pane is shortened, never wrapped [2]","status":"passed"}
+{"file":"features/git-repo-identity.feature","title":"A name too long for the pane is shortened, never wrapped [3]","status":"passed"}
+{"file":"features/git-repo-identity.feature","title":"A repository with no working tree says which kind it is","status":"passed"}
+{"file":"features/git-repo-identity.feature","title":"The directory is not a git repository","status":"passed"}
+{"file":"features/git-repo-identity.feature","title":"The session is working in the repo ccr was launched from","status":"passed"}
+{"file":"features/git-repo-identity.feature","title":"The session moves to another repo and the launch repo stays pinned","status":"passed"}
+{"file":"features/git-working-tree.feature","title":"A clean tree says so instead of showing an empty list","status":"passed"}
+{"file":"features/git-working-tree.feature","title":"A long list of changes is capped and the remainder counted","status":"passed"}
+{"file":"features/git-working-tree.feature","title":"A path too long for the pane keeps its file name [1]","status":"passed"}
+{"file":"features/git-working-tree.feature","title":"A path too long for the pane keeps its file name [2]","status":"passed"}
+{"file":"features/git-working-tree.feature","title":"A path too long for the pane keeps its file name [3]","status":"passed"}
+{"file":"features/git-working-tree.feature","title":"A rebase in progress is named and its conflicts marked","status":"passed"}
+{"file":"features/git-working-tree.feature","title":"Staged, modified and untracked files are listed with their state","status":"passed"}
+{"file":"features/headless-children.feature","title":"A background child stays live past its tool result and finishes on the completion record","status":"unbound"}
+{"file":"features/headless-children.feature","title":"A codex child with no matching record reads unknown, never zero","status":"unbound"}
+{"file":"features/headless-children.feature","title":"A dispatch counts wherever the tool is a command in the line [1]","status":"unbound"}
+{"file":"features/headless-children.feature","title":"A dispatch counts wherever the tool is a command in the line [2]","status":"unbound"}
+{"file":"features/headless-children.feature","title":"A dispatch counts wherever the tool is a command in the line [3]","status":"unbound"}
+{"file":"features/headless-children.feature","title":"A dispatch counts wherever the tool is a command in the line [4]","status":"unbound"}
+{"file":"features/headless-children.feature","title":"A dispatch counts wherever the tool is a command in the line [5]","status":"unbound"}
+{"file":"features/headless-children.feature","title":"A foreground child killed at the shell timeout reads failed","status":"unbound"}
+{"file":"features/headless-children.feature","title":"A foreign escape sequence never reaches the pane or the JSON","status":"unbound"}
+{"file":"features/headless-children.feature","title":"A foreign record's text gets the rule every Claude Code string gets [1]","status":"unbound"}
+{"file":"features/headless-children.feature","title":"A foreign record's text gets the rule every Claude Code string gets [2]","status":"unbound"}
+{"file":"features/headless-children.feature","title":"A foreign record's text gets the rule every Claude Code string gets [3]","status":"unbound"}
+{"file":"features/headless-children.feature","title":"A half-written rollout line is skipped and the file is never touched","status":"unbound"}
+{"file":"features/headless-children.feature","title":"A headless child that exits non-zero reads failed with its last error line","status":"unbound"}
+{"file":"features/headless-children.feature","title":"A large unchanged record is not re-read on the next tick","status":"unbound"}
+{"file":"features/headless-children.feature","title":"A long-running child shows how long its own record has been quiet","status":"unbound"}
+{"file":"features/headless-children.feature","title":"A mere mention of a tool is not a child [1]","status":"unbound"}
+{"file":"features/headless-children.feature","title":"A mere mention of a tool is not a child [2]","status":"unbound"}
+{"file":"features/headless-children.feature","title":"A mere mention of a tool is not a child [3]","status":"unbound"}
+{"file":"features/headless-children.feature","title":"A record that could not be read in time keeps its last figures","status":"unbound"}
+{"file":"features/headless-children.feature","title":"A running codex child reads its tokens from codex's own record","status":"unbound"}
+{"file":"features/headless-children.feature","title":"An agy child's conversation is found by its dispatch window, not the directory map","status":"unbound"}
+{"file":"features/headless-children.feature","title":"More dispatches than conversations leaves the unmatched child without a record","status":"unbound"}
+{"file":"features/headless-children.feature","title":"The headless child's row at 40 columns","status":"unbound"}
+{"file":"features/headless-children.feature","title":"Two identical dispatches claim conversations in start order","status":"unbound"}
+{"file":"features/headless-children.feature","title":"Two sessions in one directory never borrow each other's agy conversation","status":"unbound"}
+{"file":"features/host-survival.feature","title":"Cycling reaches every view in the same order with the same keys","status":"unbound"}
+{"file":"features/host-survival.feature","title":"Doctor reports nothing about foreign records","status":"unbound"}
+{"file":"features/host-survival.feature","title":"Resume ranks sessions by Claude Code cost alone","status":"unbound"}
+{"file":"features/host-survival.feature","title":"The economy JSON carries no foreign token","status":"unbound"}
+{"file":"features/host-survival.feature","title":"The economy screen is byte for byte what it would be without the foreign children","status":"unbound"}
+{"file":"features/host-survival.feature","title":"The status line is byte for byte what it would be without the foreign children","status":"unbound"}
+{"file":"features/instance-identity.feature","title":"A location matching the name is not repeated","status":"passed"}
+{"file":"features/instance-identity.feature","title":"A long name is shortened deterministically and the repository stays whole","status":"passed"}
+{"file":"features/instance-identity.feature","title":"A profile prefixes the title","status":"passed"}
+{"file":"features/instance-identity.feature","title":"An explicit name replaces the derived one in the title","status":"passed"}
+{"file":"features/instance-identity.feature","title":"An explicitly namespaced launch still gets a title","status":"passed"}
+{"file":"features/instance-identity.feature","title":"An imminent limit outranks the identity","status":"passed"}
+{"file":"features/instance-identity.feature","title":"Outside a repository the location is the directory itself","status":"passed"}
+{"file":"features/instance-identity.feature","title":"Profile and explicit name compose in the title","status":"passed"}
+{"file":"features/instance-identity.feature","title":"The sidebar names its instance","status":"passed"}
+{"file":"features/instance-identity.feature","title":"The status line leads with the instance identity","status":"passed"}
+{"file":"features/instance-identity.feature","title":"The status line's repository follows a mid-session move","status":"passed"}
+{"file":"features/instance-identity.feature","title":"The title is never retitled mid-session","status":"passed"}
+{"file":"features/instance-identity.feature","title":"The title is the instance's name","status":"passed"}
+{"file":"features/instance-lifecycle.feature","title":"A killed session's instance is swept at the next launch","status":"passed"}
+{"file":"features/instance-lifecycle.feature","title":"A new instance's state lives under the instances container","status":"passed"}
+{"file":"features/instance-lifecycle.feature","title":"A profile launch is an ephemeral instance like any other","status":"passed"}
+{"file":"features/instance-lifecycle.feature","title":"A quiet heartbeat alone never triggers deletion","status":"passed"}
+{"file":"features/instance-lifecycle.feature","title":"A thirty-third instance is refused","status":"passed"}
+{"file":"features/instance-lifecycle.feature","title":"Exiting politely deletes the instance","status":"passed"}
+{"file":"features/instance-lifecycle.feature","title":"Launching modifies no configuration file","status":"passed"}
+{"file":"features/instance-lifecycle.feature","title":"The thirty-second instance still gets a slot","status":"passed"}
+{"file":"features/instance-lifecycle.feature","title":"Two instances keep their own panels while sharing the account meters","status":"passed"}
+{"file":"features/instance-lifecycle.feature","title":"Two launches of the same profile coexist","status":"passed"}
+{"file":"features/instance-lifecycle.feature","title":"doctor finds a live instance's captured status","status":"passed"}
+{"file":"features/instance-migration.feature","title":"A 0.3 session's leftovers are swept after re-upgrade","status":"passed"}
+{"file":"features/instance-migration.feature","title":"A migrated home is not migrated again","status":"passed"}
+{"file":"features/instance-migration.feature","title":"A session file the new statusline already wrote does not stop migration","status":"passed"}
+{"file":"features/instance-migration.feature","title":"An interrupted migration is completed by the next launch","status":"passed"}
+{"file":"features/instance-migration.feature","title":"An old layout is migrated at launch","status":"passed"}
+{"file":"features/instance-migration.feature","title":"An unexpected entry stops the migration untouched","status":"passed"}
+{"file":"features/instance-migration.feature","title":"Loose droppings at the container root are swept by migration","status":"passed"}
+{"file":"features/instance-migration.feature","title":"Migration refuses while an instance is live","status":"passed"}
+{"file":"features/instance-migration.feature","title":"ccr statusline never migrates","status":"passed"}
+{"file":"features/instance-naming.feature","title":"A bare positional stays a CCS profile even beside --name","status":"passed"}
+{"file":"features/instance-naming.feature","title":"A dead instance's name is free again","status":"passed"}
+{"file":"features/instance-naming.feature","title":"A generated name steps past every live name","status":"passed"}
+{"file":"features/instance-naming.feature","title":"A name with nothing legal falls back to the slot number","status":"passed"}
+{"file":"features/instance-naming.feature","title":"A second instance from the same repository gets a suffix","status":"passed"}
+{"file":"features/instance-naming.feature","title":"An explicit name colliding with a live instance is refused","status":"passed"}
+{"file":"features/instance-naming.feature","title":"An explicit name is taken as given","status":"passed"}
+{"file":"features/instance-naming.feature","title":"An illegal explicit name is rejected, not mapped","status":"passed"}
+{"file":"features/instance-naming.feature","title":"Characters outside the allowed set become dashes [1]","status":"passed"}
+{"file":"features/instance-naming.feature","title":"Characters outside the allowed set become dashes [2]","status":"passed"}
+{"file":"features/instance-naming.feature","title":"Characters outside the allowed set become dashes [3]","status":"passed"}
+{"file":"features/instance-naming.feature","title":"Characters outside the allowed set become dashes [4]","status":"passed"}
+{"file":"features/instance-naming.feature","title":"Outside a repository the working directory names the instance","status":"passed"}
+{"file":"features/instance-naming.feature","title":"Suffixes go double-digit rather than wrapping","status":"passed"}
+{"file":"features/instance-naming.feature","title":"The default name is the repository directory's name","status":"passed"}
+{"file":"features/instance-naming.feature","title":"The suffix is the lowest free among live names, not the slot number","status":"passed"}
+{"file":"features/instance-persistence.feature","title":"A polite exit finalizes its own join key","status":"passed"}
+{"file":"features/instance-persistence.feature","title":"Burn history survives the instance that wrote it","status":"passed"}
+{"file":"features/instance-persistence.feature","title":"History is kept thirty days past its session's end [1]","status":"passed"}
+{"file":"features/instance-persistence.feature","title":"History is kept thirty days past its session's end [2]","status":"passed"}
+{"file":"features/instance-persistence.feature","title":"The join key is written at the first status capture","status":"passed"}
+{"file":"features/instance-persistence.feature","title":"The sweep finalizes a dead instance's join key before deleting","status":"passed"}
+{"file":"features/instance-persistence.feature","title":"With no instance live the account panel still prints","status":"passed"}
+{"file":"features/instance-resolution.feature","title":"-i selects among the live instances","status":"passed"}
+{"file":"features/instance-resolution.feature","title":"A mistyped -i matches nothing and errors","status":"passed"}
+{"file":"features/instance-resolution.feature","title":"A single live instance is chosen from anywhere","status":"passed"}
+{"file":"features/instance-resolution.feature","title":"An explicit state dir wins the resolution","status":"passed"}
+{"file":"features/instance-resolution.feature","title":"An instance-targeted command names what it resolved to","status":"passed"}
+{"file":"features/instance-resolution.feature","title":"CCR_STATE_DIR pointing at the container is refused","status":"passed"}
+{"file":"features/instance-resolution.feature","title":"Commands that do not target an instance refuse -i [1]","status":"passed"}
+{"file":"features/instance-resolution.feature","title":"Commands that do not target an instance refuse -i [2]","status":"passed"}
+{"file":"features/instance-resolution.feature","title":"Commands that do not target an instance refuse -i [3]","status":"passed"}
+{"file":"features/instance-resolution.feature","title":"Commands that do not target an instance refuse -i [4]","status":"passed"}
+{"file":"features/instance-resolution.feature","title":"Several candidates and no signal lists them and refuses","status":"passed"}
+{"file":"features/instance-resolution.feature","title":"The instance whose launch directory contains the cwd is chosen","status":"passed"}
+{"file":"features/instance-resolution.feature","title":"The longest matching launch directory wins","status":"passed"}
+{"file":"features/instance-resolution.feature","title":"Two instances launched from the same directory are listed, not guessed","status":"passed"}
+{"file":"features/instance-slots.feature","title":"A detached session still holds its slot","status":"passed"}
+{"file":"features/instance-slots.feature","title":"A launch still starting up holds its slot before any sidebar exists","status":"passed"}
+{"file":"features/instance-slots.feature","title":"A second instance launched alongside the first gets its own namespace","status":"passed"}
+{"file":"features/instance-slots.feature","title":"A slot directory that is not a real directory is skipped","status":"passed"}
+{"file":"features/instance-slots.feature","title":"A slot whose instance is entirely gone is free again","status":"passed"}
+{"file":"features/instance-slots.feature","title":"A third instance steps past both","status":"passed"}
+{"file":"features/instance-slots.feature","title":"An attached sidebar whose session ended does not hold its slot","status":"passed"}
+{"file":"features/instance-slots.feature","title":"An explicit session name assigns no slot","status":"passed"}
+{"file":"features/instance-slots.feature","title":"An explicit state dir assigns no slot","status":"passed"}
+{"file":"features/instance-slots.feature","title":"Closing the sidebar does not hand a running session's slot away","status":"passed"}
+{"file":"features/instance-slots.feature","title":"Naming a CCS profile takes a slot like any launch","status":"passed"}
+{"file":"features/instance-slots.feature","title":"Reusing an attached sidebar never disturbs it","status":"passed"}
+{"file":"features/instance-slots.feature","title":"Slot 1 catches up to a busier slot on the same account","status":"passed"}
+{"file":"features/instance-slots.feature","title":"The only instance takes slot 1","status":"passed"}
+{"file":"features/instance-slots.feature","title":"The tmux launcher needs no knowledge of slots","status":"passed"}
+{"file":"features/instance-slots.feature","title":"Two launchers racing for the same free slot cannot both win it","status":"passed"}
+{"file":"features/instance-slots.feature","title":"Two launchers reusing the same ended session's slot cannot both win it","status":"passed"}
+{"file":"features/instance-slots.feature","title":"With every slot busy the launch is refused","status":"passed"}
+{"file":"features/liveness.feature","title":"A clean exit shows the ended screen","status":"passed"}
+{"file":"features/liveness.feature","title":"A six-minute operation keeps the dashboard visible","status":"passed"}
+{"file":"features/liveness.feature","title":"Liveness does not depend on pstree or tmux process inspection","status":"passed"}
+{"file":"features/liveness.feature","title":"Stale state alone never claims the session ended","status":"passed"}
+{"file":"features/liveness.feature","title":"Stale state shows a dim freshness marker, not a wipe [1]","status":"passed"}
+{"file":"features/liveness.feature","title":"Stale state shows a dim freshness marker, not a wipe [2]","status":"passed"}
+{"file":"features/liveness.feature","title":"Stale state shows a dim freshness marker, not a wipe [3]","status":"passed"}
+{"file":"features/liveness.feature","title":"The staleness marker threshold is configurable","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"A blob carrying a prototype key cannot reach the rendered object","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"A blob missing a required field is the named invalid state","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"A blob that cannot be read is distinct from one not yet written","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"A broken blob renders its producer's failure, not stale health","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"A broken blob with no message is invalid, never a silent healthy render","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"A configured pane with no blob yet is a named waiting state","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"A destructive hotkey requires confirmation","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"A host hotkey types text defined by ccr's code, not by configuration","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"A host with no captured pane id has no hotkeys at all","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"A malformed blob costs a pane state, never the sidecar","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"A non-finite spark value drops the sparkline, not the row","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"A pane exists only because configuration names its blob path","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"A sparkline renders from a row's own values","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"A special file at the blob path never blocks the loop","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"A symlink at the blob path is refused, never followed","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"A vanished Claude pane makes the key do nothing, not retarget","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"Acquisition is safely reading the configured file and nothing else","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"An empty rows array is a named empty body, not a misrender","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"An overlong field is clamped to its cell, never costing the pane","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"An oversized blob is refused by name","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"An unreadable blob is a named state that shows no file content","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"An unrecognized row status renders as dark, never green, never dropped","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"An unsupported blob version is named, never misrendered","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"Blob content can never propose, label, or bind a hotkey","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"Control bytes in blob strings render as inert text","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"Dark and off in one blob render differently, and dark is never quiet","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"Error states recover the moment the blob becomes valid","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"Every pane shows its basis verbatim and its write age from the file","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"External panes join the style cycle in config order with a position indicator","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"Keystrokes target the captured Claude pane id, not an index","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"Row overflow collapses honestly inside a pane","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"The golden fixture renders with every row and its chrome","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"The waiting state yields to the first blob without user input","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"Unknown fields in a v1 blob change nothing","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"Write age renders on the unit ladder [1]","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"Write age renders on the unit ladder [2]","status":"passed"}
+{"file":"features/pane-blobs.feature","title":"Write age renders on the unit ladder [3]","status":"passed"}
+{"file":"features/pane-config.feature","title":"A broken configuration says so on the panel","status":"passed"}
+{"file":"features/pane-config.feature","title":"A configuration entry carrying a prototype key cannot pollute","status":"passed"}
+{"file":"features/pane-config.feature","title":"A configuration saved as UTF-16 blames the encoding, not the JSON","status":"passed"}
+{"file":"features/pane-config.feature","title":"A configuration saved with a byte-order mark still parses","status":"passed"}
+{"file":"features/pane-config.feature","title":"A configuration with no pane list is named, not silently ignored","status":"passed"}
+{"file":"features/pane-config.feature","title":"A leading tilde expands to the user's home directory","status":"passed"}
+{"file":"features/pane-config.feature","title":"A malformed configuration yields no panes and no exception","status":"passed"}
+{"file":"features/pane-config.feature","title":"A relative path resolves against the configuration file's directory","status":"passed"}
+{"file":"features/pane-config.feature","title":"A repository can never introduce a pane","status":"passed"}
+{"file":"features/pane-config.feature","title":"A tilde followed by a backslash expands too","status":"passed"}
+{"file":"features/pane-config.feature","title":"Configuration is read from the user's config directory","status":"passed"}
+{"file":"features/pane-config.feature","title":"Configuration lives outside the state directory ccr rewrites","status":"passed"}
+{"file":"features/pane-config.feature","title":"Entries that are not objects with a string path are skipped","status":"passed"}
+{"file":"features/pane-config.feature","title":"No configuration file at all is simply no panes","status":"passed"}
+{"file":"features/pane-config.feature","title":"Panes are rendered in configuration order","status":"passed"}
+{"file":"features/pane-config.feature","title":"The configuration file itself is read under the safe-read rules","status":"passed"}
+{"file":"features/pane-config.feature","title":"Two entries naming the same path are two panes","status":"passed"}
+{"file":"features/resume.feature","title":"A near-full session is flagged","status":"passed"}
+{"file":"features/resume.feature","title":"A recent session is warm","status":"passed"}
+{"file":"features/resume.feature","title":"An empty scope suggests widening","status":"passed"}
+{"file":"features/resume.feature","title":"Resume cost is the last turn's context, as a share of the model window","status":"passed"}
+{"file":"features/resume.feature","title":"The advisor lists sessions with cost columns and defers selection to CC","status":"passed"}
+{"file":"features/roster-doors-mixed-kinds.feature","title":"--debug lists every record read, foreign ones included, in one shape","status":"unbound"}
+{"file":"features/roster-doors-mixed-kinds.feature","title":"A Claude child costs in both units from Claude Code's own records","status":"unbound"}
+{"file":"features/roster-doors-mixed-kinds.feature","title":"A claude -p child costs as Claude Code's own and sums into the claude block","status":"unbound"}
+{"file":"features/roster-doors-mixed-kinds.feature","title":"A headless child's costs are null in both units","status":"unbound"}
+{"file":"features/roster-doors-mixed-kinds.feature","title":"A missing source reads null, never zero","status":"unbound"}
+{"file":"features/roster-doors-mixed-kinds.feature","title":"A readable channel carries no reason","status":"unbound"}
+{"file":"features/roster-doors-mixed-kinds.feature","title":"A session with Claude children only reads exactly as today","status":"unbound"}
+{"file":"features/roster-doors-mixed-kinds.feature","title":"An unreadable foreign channel names the step of the lookup that stopped [1]","status":"unbound"}
+{"file":"features/roster-doors-mixed-kinds.feature","title":"An unreadable foreign channel names the step of the lookup that stopped [2]","status":"unbound"}
+{"file":"features/roster-doors-mixed-kinds.feature","title":"An unreadable foreign channel names the step of the lookup that stopped [3]","status":"unbound"}
+{"file":"features/roster-doors-mixed-kinds.feature","title":"One dim line of foreign kinds under the header, only when a foreign child exists","status":"unbound"}
+{"file":"features/roster-doors-mixed-kinds.feature","title":"Record drift reads as unparsed beside the measured version","status":"unbound"}
+{"file":"features/roster-doors-mixed-kinds.feature","title":"Three kinds in one JSON, each summed on its own and no grand total","status":"unbound"}
+{"file":"features/sidecar-hosting.feature","title":"A machine with no nvm gets a clear error instead of silence","status":"passed"}
+{"file":"features/sidecar-hosting.feature","title":"A non-regular file at the heartbeat path cannot wedge the sidebar","status":"passed"}
+{"file":"features/sidecar-hosting.feature","title":"A quiet spell annotates the panel instead of freezing it","status":"passed"}
+{"file":"features/sidecar-hosting.feature","title":"A recorded request advances the view exactly once per press","status":"passed"}
+{"file":"features/sidecar-hosting.feature","title":"A stray scroll can't freeze the sidebar in copy-mode","status":"passed"}
+{"file":"features/sidecar-hosting.feature","title":"Concurrent profiles are isolated on per-profile tmux sockets","status":"passed"}
+{"file":"features/sidecar-hosting.feature","title":"Cycling holds no capability beyond changing which pane is shown","status":"passed"}
+{"file":"features/sidecar-hosting.feature","title":"Cycling with no sidecar running is a quiet no-op","status":"passed"}
+{"file":"features/sidecar-hosting.feature","title":"Exiting Claude flips the sidecar to a session-ended state","status":"passed"}
+{"file":"features/sidecar-hosting.feature","title":"Sidecar renders the live economy panel after a tick","status":"passed"}
+{"file":"features/sidecar-hosting.feature","title":"Sidecar waits before the first status tick","status":"passed"}
+{"file":"features/sidecar-hosting.feature","title":"The request file is read under the safe-read rules","status":"passed"}
+{"file":"features/sidecar-hosting.feature","title":"The tool/skills feed updates as the session runs","status":"passed"}
+{"file":"features/sidecar-hosting.feature","title":"The view is cycled by a host key, never by the sidecar reading input","status":"passed"}
+{"file":"features/sidecar-hosting.feature","title":"The view-cycle helper outlives the launcher that wrote it","status":"passed"}
+{"file":"features/sidecar-hotkeys.feature","title":"A burst of presses is never collapsed","status":"passed"}
+{"file":"features/sidecar-hotkeys.feature","title":"A key press asks the sidebar to advance","status":"passed"}
+{"file":"features/sidecar-hotkeys.feature","title":"A key the sidebar does not own is ignored","status":"passed"}
+{"file":"features/sidecar-hotkeys.feature","title":"A view index that is not one is refused rather than guessed","status":"passed"}
+{"file":"features/sidecar-hotkeys.feature","title":"F3 reaches the sidebar in every encoding a terminal sends it [1]","status":"passed"}
+{"file":"features/sidecar-hotkeys.feature","title":"F3 reaches the sidebar in every encoding a terminal sends it [2]","status":"passed"}
+{"file":"features/sidecar-hotkeys.feature","title":"F3 reaches the sidebar in every encoding a terminal sends it [3]","status":"passed"}
+{"file":"features/sidecar-hotkeys.feature","title":"Interrupting closes the panel and hands the terminal back","status":"passed"}
+{"file":"features/sidecar-hotkeys.feature","title":"Somewhere with no terminal, the panel still runs","status":"passed"}
+{"file":"features/sidecar-hotkeys.feature","title":"The panel never receives the terminal's input","status":"passed"}
+{"file":"features/sidecar-hotkeys.feature","title":"The panel opens on the view it was asked for [1]","status":"passed"}
+{"file":"features/sidecar-hotkeys.feature","title":"The panel opens on the view it was asked for [2]","status":"passed"}
+{"file":"features/sidecar-hotkeys.feature","title":"The panel opens on the view it was asked for [3]","status":"passed"}
+{"file":"features/sidecar-hotkeys.feature","title":"The panel opens on the view it was asked for [4]","status":"passed"}
+{"file":"features/sidecar-hotkeys.feature","title":"The terminal is handed back when the panel cannot start at all","status":"passed"}
+{"file":"features/sidecar-hotkeys.feature","title":"The terminal is handed back when the panel exits by itself","status":"passed"}
+{"file":"features/statusline-injection.feature","title":"A temp settings file is written and passed to claude","status":"passed"}
+{"file":"features/statusline-injection.feature","title":"Inline command form resolves node and ccr.js by path","status":"passed"}
+{"file":"features/statusline-injection.feature","title":"No file under ~/.claude is modified","status":"passed"}
+{"file":"features/statusline-injection.feature","title":"The temp settings file is cleaned up after the window closes","status":"passed"}
+{"file":"features/statusline.feature","title":"An API session with no rate-limit meters degrades to a plain note","status":"passed"}
+{"file":"features/statusline.feature","title":"An imminent limit is flagged with a warning marker","status":"passed"}
+{"file":"features/statusline.feature","title":"Below the critical zone the status line stays lean","status":"passed"}
+{"file":"features/statusline.feature","title":"In the critical zone the binding window earns its used%","status":"passed"}
+{"file":"features/statusline.feature","title":"The binding window and its time-to-limit lead the line","status":"passed"}
+{"file":"features/subagent-channels.feature","title":"A flood of unknown shapes never wedges the redraw","status":"passed"}
+{"file":"features/subagent-channels.feature","title":"An unrecognized record is skipped without disturbing the roster","status":"passed"}
+{"file":"features/subagent-channels.feature","title":"The Agent tool's old name still yields the same roster","status":"passed"}
+{"file":"features/subagent-channels.feature","title":"The doctor surface stays out of channel health","status":"passed"}
+{"file":"features/subagent-channels.feature","title":"When every record becomes unreadable the view tells the empty truth","status":"passed"}
+{"file":"features/subagent-mirror.feature","title":"A -i that resolves to nothing refuses loudly","status":"passed"}
+{"file":"features/subagent-mirror.feature","title":"A session that never fanned out reads as an empty roster","status":"passed"}
+{"file":"features/subagent-mirror.feature","title":"An explicit -i answers headed by the name it resolved","status":"passed"}
+{"file":"features/subagent-mirror.feature","title":"Reading never disturbs the instance","status":"passed"}
+{"file":"features/subagent-mirror.feature","title":"Retired agents are absent from both doors alike","status":"passed"}
+{"file":"features/subagent-mirror.feature","title":"Silence reaches the reader too","status":"passed"}
+{"file":"features/subagent-mirror.feature","title":"The aggregate mode rolls up every live instance","status":"passed"}
+{"file":"features/subagent-mirror.feature","title":"The debug flag names the channels and their freshness","status":"passed"}
+{"file":"features/subagent-mirror.feature","title":"The reading matches the pane fact for fact","status":"passed"}
+{"file":"features/subagents-view.feature","title":"A burst of a hundred agents never evicts a live worker","status":"passed"}
+{"file":"features/subagents-view.feature","title":"A crashed agent reads as a failure, never as done","status":"passed"}
+{"file":"features/subagents-view.feature","title":"A dead session yields to the session-ended screen","status":"passed"}
+{"file":"features/subagents-view.feature","title":"A finish without a recorded timestamp stays until the session ends","status":"passed"}
+{"file":"features/subagents-view.feature","title":"A finished block retires itself on Claude's own timestamp","status":"passed"}
+{"file":"features/subagents-view.feature","title":"A glance at a working fan-out","status":"passed"}
+{"file":"features/subagents-view.feature","title":"A nested subagent gets its own block with a lineage prefix","status":"passed"}
+{"file":"features/subagents-view.feature","title":"A new spawn reaches the roster within one redraw tick","status":"passed"}
+{"file":"features/subagents-view.feature","title":"A stale view freezes its last known words instead of erasing them","status":"passed"}
+{"file":"features/subagents-view.feature","title":"A wordless agent falls back to its latest tool call","status":"passed"}
+{"file":"features/subagents-view.feature","title":"An agent with neither words nor tool calls stays quiet","status":"passed"}
+{"file":"features/subagents-view.feature","title":"An empty dispatch leaves the type to carry the row","status":"passed"}
+{"file":"features/subagents-view.feature","title":"An enormous dispatch prompt keeps its head and fits one row","status":"passed"}
+{"file":"features/subagents-view.feature","title":"An optional view never lands between built-ins","status":"passed"}
+{"file":"features/subagents-view.feature","title":"Escape sequences inside agent words render inert","status":"passed"}
+{"file":"features/subagents-view.feature","title":"Finished agents take only the slots live agents leave","status":"passed"}
+{"file":"features/subagents-view.feature","title":"One tab never shows another tab's agents","status":"passed"}
+{"file":"features/subagents-view.feature","title":"Resuming a session never resurrects ancient finishes","status":"passed"}
+{"file":"features/subagents-view.feature","title":"The activity line ages visibly beside the words [1]","status":"passed"}
+{"file":"features/subagents-view.feature","title":"The activity line ages visibly beside the words [2]","status":"passed"}
+{"file":"features/subagents-view.feature","title":"The activity line ages visibly beside the words [3]","status":"passed"}
+{"file":"features/subagents-view.feature","title":"The overflow line names live work beyond the cap","status":"passed"}
+{"file":"features/subagents-view.feature","title":"The staleness mark clears once the feed speaks again","status":"passed"}
+{"file":"features/subagents-view.feature","title":"The subagents view sits fourth among the built-in views","status":"passed"}
+{"file":"features/subagents-view.feature","title":"The task column carries Claude's own dispatch words","status":"passed"}
+{"file":"features/subagents-view.feature","title":"The view says so when no subagents exist","status":"passed"}
+{"file":"features/subagents-view.feature","title":"Whole-transcript silence marks the facts stale","status":"passed"}
+{"file":"features/subagents-view.feature","title":"Words quoting secrets render verbatim, never masked","status":"passed"}
+{"file":"features/transcripts.feature","title":"A Skill tool_use is also detected as a command","status":"passed"}
+{"file":"features/transcripts.feature","title":"A non-transcript file inside the projects dir is rejected","status":"passed"}
+{"file":"features/transcripts.feature","title":"A path traversal escaping the projects dir is rejected","status":"passed"}
+{"file":"features/transcripts.feature","title":"A snapshot path inside the projects dir is accepted","status":"passed"}
+{"file":"features/transcripts.feature","title":"A snapshot path outside the projects dir is rejected","status":"passed"}
+{"file":"features/transcripts.feature","title":"Assistant token usage is rolled up","status":"passed"}
+{"file":"features/transcripts.feature","title":"Control characters are stripped from displayed fields","status":"passed"}
+{"file":"features/transcripts.feature","title":"Malformed lines are skipped, not fatal","status":"passed"}
+{"file":"features/transcripts.feature","title":"One message split across several records is counted once","status":"passed"}
+{"file":"features/transcripts.feature","title":"Session metadata is extracted","status":"passed"}
+{"file":"features/transcripts.feature","title":"Slash-commands tagged in user messages are detected as commands","status":"passed"}
+{"file":"features/transcripts.feature","title":"Title and last-prompt are taken from the freshest markers","status":"passed"}
+{"file":"features/transcripts.feature","title":"Tool calls are surfaced with a compact argument summary","status":"passed"}
+{"file":"features/vscode-sidecar.feature","title":"A stale heartbeat never suppresses the split banner","status":"passed"}
+{"file":"features/vscode-sidecar.feature","title":"Bare `ccr` runs Claude in the current pane and shows the split steps","status":"passed"}
+{"file":"features/vscode-sidecar.feature","title":"Claude inherits the profile's state dir so two accounts never mix","status":"passed"}
+{"file":"features/vscode-sidecar.feature","title":"Exiting Claude flips the sidecar to the session-ended state","status":"passed"}
+{"file":"features/vscode-sidecar.feature","title":"Pasting a second sidecar converges to a single live panel","status":"passed"}
+{"file":"features/vscode-sidecar.feature","title":"Relaunching while a sidecar is attached reuses it instead of prompting again","status":"passed"}
+{"file":"features/vscode-sidecar.feature","title":"The one-liner brings its own cycle key, since this host binds none","status":"passed"}
+{"file":"features/vscode-sidecar.feature","title":"The sidecar one-liner carries the state dir and is copied to the clipboard","status":"passed"}
+{"file":"features/vscode-sidecar.feature","title":"The split keybinding matches the platform [1]","status":"passed"}
+{"file":"features/vscode-sidecar.feature","title":"The split keybinding matches the platform [2]","status":"passed"}
+{"file":"features/vscode-sidecar.feature","title":"The split keybinding matches the platform [3]","status":"passed"}
+{"file":"features/vscode-sidecar.feature","title":"Unknown CCS profile errors clearly and starts nothing","status":"passed"}
+{"file":"features/vscode-sidecar.feature","title":"`ccr <profile>` targets the CCS profile state dir","status":"passed"}
+{"file":"features/vscode-sidecar.feature","title":"`ccr sidecar --hint` reprints the steps without launching Claude","status":"passed"}
+{"file":"features/windows-launcher.feature","title":"A UNC launch directory still launches, and is not passed silently","status":"passed"}
+{"file":"features/windows-launcher.feature","title":"A directory the panes never got leaves no launch record behind","status":"passed"}
+{"file":"features/windows-launcher.feature","title":"A launch directory Windows Terminal cannot be given still launches","status":"passed"}
+{"file":"features/windows-launcher.feature","title":"A launch directory containing a backtick is passed through unharmed","status":"passed"}
+{"file":"features/windows-launcher.feature","title":"A launch directory containing a percent sign is passed through unharmed","status":"passed"}
+{"file":"features/windows-launcher.feature","title":"A launch directory too long for Windows Terminal still launches","status":"passed"}
+{"file":"features/windows-launcher.feature","title":"Bare `ccr` opens a split Windows Terminal window","status":"passed"}
+{"file":"features/windows-launcher.feature","title":"Claude Code opens in the directory ccr was launched from","status":"passed"}
+{"file":"features/windows-launcher.feature","title":"Invalid profile names are rejected before any spawn [1]","status":"passed"}
+{"file":"features/windows-launcher.feature","title":"Invalid profile names are rejected before any spawn [2]","status":"passed"}
+{"file":"features/windows-launcher.feature","title":"Invalid profile names are rejected before any spawn [3]","status":"passed"}
+{"file":"features/windows-launcher.feature","title":"Invalid profile names are rejected before any spawn [4]","status":"passed"}
+{"file":"features/windows-launcher.feature","title":"Stale exited sentinel is cleared before launch","status":"passed"}
+{"file":"features/windows-launcher.feature","title":"The default sidecar width honors CCR_SIDEBAR_PCT","status":"passed"}
+{"file":"features/windows-launcher.feature","title":"The message names the reason this directory could not be used","status":"passed"}
+{"file":"features/windows-launcher.feature","title":"Unknown CCS profile errors clearly and lists available profiles","status":"passed"}
+{"file":"features/windows-launcher.feature","title":"`ccr <profile>` requires ccs on PATH","status":"passed"}
+{"file":"features/windows-launcher.feature","title":"`ccr <profile>` targets the CCS profile state dir","status":"passed"}
+{"file":"features/workflow-runs.feature","title":"A big run shares the slot budget live-first and names its overflow","status":"unbound"}
+{"file":"features/workflow-runs.feature","title":"A finished run takes its recorded name and retires with its last agent","status":"unbound"}
+{"file":"features/workflow-runs.feature","title":"A run in flight is one group row with its agents nested under it","status":"unbound"}
+{"file":"features/workflow-runs.feature","title":"A run that has only launched is the row alone","status":"unbound"}
+{"file":"features/workflow-runs.feature","title":"The group row counts what has started, never a total [1]","status":"unbound"}
+{"file":"features/workflow-runs.feature","title":"The group row counts what has started, never a total [2]","status":"unbound"}
+{"file":"features/workflow-runs.feature","title":"The group row counts what has started, never a total [3]","status":"unbound"}
+{"file":"features/workflow-runs.feature","title":"The live run row at 40 columns","status":"unbound"}
+{"file":"features/wt-args-builder.feature","title":"Build the canonical two-pane argv for plain `claude`","status":"passed"}
+{"file":"features/wt-args-builder.feature","title":"Pane 0 appends the exit sentinel after Claude exits","status":"passed"}
+{"file":"features/wt-args-builder.feature","title":"Per-pane environment is injected via cmd /c, not wt global env","status":"passed"}
+{"file":"features/wt-args-builder.feature","title":"The launch reuses the current window and sweeps closed on exit","status":"passed"}
+{"file":"features/wt-args-builder.feature","title":"The settings file path is passed by path, never inline JSON","status":"passed"}
+{"file":"features/wt-args-builder.feature","title":"findWindowsTerminal returns null when wt.exe is absent","status":"passed"}

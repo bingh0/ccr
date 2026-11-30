@@ -25,7 +25,7 @@ const sidecar = require('../../src/sidecar');
 
 const CCR_JS = path.join(__dirname, '..', '..', 'bin', 'ccr.js');
 
-/** @param {import('../gherkin').Registry} reg */
+/** @param {import('gherkin-node-test').Registry} reg */
 module.exports = function defineSidecarHotkeysSteps(reg) {
   /**
    * A terminal that records what was asked of it. `setRawMode` is present even

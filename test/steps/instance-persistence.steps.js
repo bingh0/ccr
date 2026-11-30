@@ -14,12 +14,12 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const slots = require('../../src/instance-slot');
-const { DataTable } = require('../gherkin');
+const { DataTable } = require('gherkin-node-test');
 
 const CCR_JS = path.join(__dirname, '..', '..', 'bin', 'ccr.js');
 const DEAD_PID = 0x7ffffff0;
 
-/** @param {import('../gherkin').Registry} reg */
+/** @param {import('gherkin-node-test').Registry} reg */
 module.exports = function defineInstancePersistenceSteps(reg) {
   const home = (/** @type {Record<string, any>} */ w) => {
     if (!w.home) {

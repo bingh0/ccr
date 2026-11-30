@@ -2,7 +2,7 @@
 // test/step-lint.test.js
 // The binding side of the contract, gated.
 //
-// gherkin-node-test 0.11.0 ships `lintStepDefinitionSource`, the companion to
+// gherkin-node-test (since 0.11.0) ships `lintStepDefinitionSource`, the companion to
 // the feature-file linter aimed at the other half: the step code. Its default
 // rule, `unearned-absence`, fires on absence assertions whose needle is a
 // string or regex LITERAL — the unfalsifiable class, where a wrong needle goes
@@ -36,7 +36,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
-const { lintStepDefinitionSource } = require('./gherkin');
+const { lintStepDefinitionSource } = require('gherkin-node-test');
 
 const ROOT = path.join(__dirname, '..');
 

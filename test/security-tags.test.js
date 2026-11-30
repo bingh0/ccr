@@ -18,17 +18,17 @@
 //      scenario has to be a visible act — deleting the @security tag, in a diff
 //      someone reviews — not a quiet tag that reads like housekeeping.
 //
-// This lives in ccr rather than in the gherkin runner on purpose: test/gherkin.js
-// is a MIRROR of gherkin-node-test (docs/GHERKIN.md's re-sync rule), and
-// "@security is unskippable" is ccr's policy, not Gherkin semantics. Upstreaming
-// it would fork the mirror for every other consumer.
+// This lives in ccr rather than in the gherkin runner on purpose: the runner is
+// the gherkin-node-test package, shared by every consumer, and "@security is
+// unskippable" is ccr's policy, not Gherkin semantics. Upstreaming it would
+// impose ccr's policy on every other consumer.
 
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const { parseFeature, StepRegistry } = require('./gherkin');
+const { parseFeature, StepRegistry } = require('gherkin-node-test');
 const STEP_DEFINERS = require('./steps');
 
 const FEATURES_DIR = path.join(__dirname, '..', 'features');

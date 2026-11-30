@@ -1,12 +1,12 @@
 // @ts-check
 // test/harness.test.js
-// Self-test for the zero-dep Gherkin harness itself (test/gherkin.js).
+// Self-test for the Gherkin harness ccr runs on (the gherkin-node-test package).
 // Proves: feature parsing, Background capture, Scenario Outline expansion,
 // step matching with captures, and end-to-end execution against a world.
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { parseFeature, StepRegistry, executeSteps, runFeature, DataTable, buildSnippet, GherkinSyntaxError } = require('./gherkin');
+const { parseFeature, StepRegistry, executeSteps, runFeature, DataTable, buildSnippet, GherkinSyntaxError } = require('gherkin-node-test');
 
 const SAMPLE = `
 Feature: Demo

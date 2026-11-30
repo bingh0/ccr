@@ -14,7 +14,7 @@ function runLauncher(/** @type {Record<string, any>} */ w) {
   try { w.code = launchWin.run(undefined, deps); } catch (e) { w.threw = true; w.error = e; }
 }
 
-/** @param {import('../gherkin').Registry} reg */
+/** @param {import('gherkin-node-test').Registry} reg */
 module.exports = function defineFallbackNoWtSteps(reg) {
   // Background
   reg.define(/^the platform is win32$/, (w) => { w.platform = 'win32'; });

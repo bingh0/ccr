@@ -11,7 +11,7 @@ const { renderResume } = require('../../src/render/resume');
 const strip = (/** @type {string} */ s) => s.replace(/\x1b\[[0-9;]*m/g, '');
 const NOW = Date.UTC(2026, 5, 21, 12, 0, 0); // fixed "now" for deterministic ages
 
-/** @param {import('../gherkin').Registry} reg */
+/** @param {import('gherkin-node-test').Registry} reg */
 module.exports = function defineResumeSteps(reg) {
   // --- buildRow inputs ---
   reg.define(/^a session whose last assistant turn re-feeds (\d+) context tokens on model "([^"]+)"$/, (w, ctx, model) => {

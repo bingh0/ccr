@@ -17,7 +17,7 @@
     "ccr": "bin/ccr.js"
   },
   "engines": {
-    "node": ">=22.17"
+    "node": ">=24.16"
   },
   "files": [
     "bin",
@@ -32,6 +32,8 @@
     "test": "node --test",
     "typecheck": "tsc --noEmit -p jsconfig.json",
     "lint": "oxlint",
+    "docket": "docketry lint features/DOCKET.md --corpus features",
+    "trace": "gt refresh && gt report",
     "release-gate": "node scripts/release-gate.js",
     "install-hooks": "node scripts/install-hooks.js",
     "probe:wt": "node scripts/probe-wt.js",
@@ -46,7 +48,10 @@
     "cli"
   ],
   "devDependencies": {
+    "@bingh/docketry": "^0.2.0",
     "@types/node": "^26.6.11",
+    "gherkin-node-test": "^0.12.1",
+    "gherkin-trace": "^0.3.0",
     "oxlint": "^1.96.0",
     "typescript": "^7.0.2"
   }

@@ -15,11 +15,11 @@ function runLauncher(/** @type {Record<string, any>} */ world, /** @type {string
   world.args = world.spawns.length ? world.spawns[0].args : null;
 }
 
-/** @param {import('../gherkin').Registry} reg */
+/** @param {import('gherkin-node-test').Registry} reg */
 module.exports = function defineWindowsLauncherSteps(reg) {
   // Background
   reg.define(/^the platform is win32$/, (w) => { w.platform = 'win32'; });
-  reg.define(/^Node 22\.17\+ is installed$/, () => {});
+  reg.define(/^Node 24\.16\+ is installed$/, () => {});
   reg.define(/^`claude` is resolvable on PATH$/, (w) => { (w.present ||= {}).claude = true; });
   reg.define(/^`wt\.exe` \(Windows Terminal\) is resolvable on PATH$/, (w) => { (w.present ||= {}).wt = true; });
 

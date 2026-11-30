@@ -17,7 +17,7 @@ const path = require('node:path');
 const { scanHistory } = require('../../scripts/history-privacy');
 const { writeLoose, writeTrees, writeCommit } = require('../steps/_git-fixture');
 
-/** @param {import('../gherkin').Registry} reg */
+/** @param {import('gherkin-node-test').Registry} reg */
 module.exports = function defineReleaseHistoryPrivacySteps(reg) {
   const gitDir = (/** @type {Record<string, any>} */ w) => {
     if (!w.gitDir) {

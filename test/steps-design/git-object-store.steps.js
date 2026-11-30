@@ -13,7 +13,7 @@ const { readObject, readHeadTree } = require('../../src/git-objects');
 const { writeLoose, writeTrees, writeCommit, frame } = require('../steps/_git-fixture');
 const { writePack, simpleDelta } = require('./_design-fixture');
 
-/** @param {import('../gherkin').Registry} reg */
+/** @param {import('gherkin-node-test').Registry} reg */
 module.exports = function defineGitObjectStoreSteps(reg) {
   const gitDir = (/** @type {Record<string, any>} */ w) => {
     if (!w.gitDir) {

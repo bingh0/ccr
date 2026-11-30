@@ -198,7 +198,7 @@ const FINISHED_SPECS = [
   { type: 'docs', task: 'rewrite the contract page', tokens: 1500, words: 'contract page rewritten', ageMs: 15 * 60_000, wordsAgoMs: 11 * 60_000, doneAgoMs: 30_000 },
 ];
 
-/** @param {import('../gherkin').Registry} reg */
+/** @param {import('gherkin-node-test').Registry} reg */
 module.exports = function defineSubagentMirrorSteps(reg) {
   // ── The world ─────────────────────────────────────────────────────────────
 

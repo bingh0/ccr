@@ -36,7 +36,7 @@ const plain = (/** @type {string} */ s) => s.replace(/\x1b\[[0-9;]*m/g, '');
 /** The view index the git pane occupies (economy is 0). */
 const GIT_VIEW = 1;
 
-/** @param {import('../gherkin').Registry} reg */
+/** @param {import('gherkin-node-test').Registry} reg */
 module.exports = function defineGitRepoIdentitySteps(reg) {
   const tmp = (/** @type {Record<string, any>} */ w) => {
     const d = fs.mkdtempSync(path.join(os.tmpdir(), 'ccr-git-'));

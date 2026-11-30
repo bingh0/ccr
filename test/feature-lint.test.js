@@ -28,7 +28,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
-const { lintFeature } = require('./gherkin');
+const { lintFeature } = require('gherkin-node-test');
 
 const FEATURES = path.join(__dirname, '..', 'features');
 

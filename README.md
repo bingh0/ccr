@@ -77,7 +77,7 @@ On Linux/macOS the default host is `tmux`. No WSL required.
 
 ## Requirements
 
-- **Node ≥ 22.17** — that's it for the core. **Zero runtime dependencies.**
+- **Node ≥ 24.16** — that's it for the core. **Zero runtime dependencies.**
 - For the optional live `ccr sidecar`: **`tmux` ≥ 3.2** on Linux/macOS, or **Windows
   Terminal** / **VS Code's integrated terminal** on Windows (no WSL).
 
@@ -288,8 +288,8 @@ Node's built-in test runner — a single-file Gherkin parser + runner that suppo
 the practical core of the grammar and rejects everything else loudly rather than
 mis-parsing it. The harness is available standalone as
 [`gherkin-node-test`](https://github.com/bingh0/gherkin-node-test) on
-[npm](https://www.npmjs.com/package/gherkin-node-test) (that repo is the
-canonical source; `test/gherkin.js` is a vendored copy). See
+[npm](https://www.npmjs.com/package/gherkin-node-test) (ccr's suite
+uses it as a development dependency). See
 [`docs/GHERKIN.md`](docs/GHERKIN.md) for the grammar, the deliberate limits,
 and the API.
 

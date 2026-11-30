@@ -13,7 +13,7 @@ const { execFileSync } = require('node:child_process');
 const { loadPaneConfig, configPath } = require('../../src/pane-config');
 const { refuteWithControl } = require('./_absence');
 
-/** @param {import('../gherkin').Registry} reg */
+/** @param {import('gherkin-node-test').Registry} reg */
 module.exports = function definePaneConfigSteps(reg) {
   /** A temp dir removed when the scenario ends, pass or fail. */
   const tmp = (/** @type {Record<string, any>} */ w) => {

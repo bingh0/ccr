@@ -92,8 +92,11 @@ ccr changes.
   the registry class through `export =`, `keyof typeof MARKERS` replaces a
   `keyof` of a value in src/render/pane.js, and the parser's local `fail()`
   is a function declaration so its `never` narrows.
-- Lint and dialect authority: the vendored `test/gherkin.js` (gherkin-node-test
-  0.11.0); the five files are strict-clean under it [verified 2026-10-31].
+- Lint and dialect authority: the gherkin-node-test package, a development
+  dependency since 2026-11-30 (0.12.1), which replaced the vendored
+  `test/gherkin.js` (0.11.0); the five files are strict-clean under it
+  [verified 2026-10-31 under 0.11.0; the full suite, both linters included,
+  passes under 0.12.1, 2026-11-30].
 
 ## Changelog
 

@@ -13,8 +13,8 @@ conventional BDD, where it departed, and what the departures were for. Every
 claim below names the file it comes from, so it can be checked rather than
 believed.
 
-The runner is documented separately in [GHERKIN.md](GHERKIN.md). That file is a
-mirror of an upstream package; this one is ccr's own, and the split is
+The runner is documented separately in [GHERKIN.md](GHERKIN.md). That file
+describes an upstream package; this one is ccr's own, and the split is
 deliberate — see [Policy lives in the consumer](#policy-lives-in-the-consumer).
 
 ## What it kept
@@ -121,10 +121,10 @@ be quiet about what it did not check.
 
 `security-tags.test.js` explains why it is not upstream:
 
-> This lives in ccr rather than in the gherkin runner on purpose:
-> `test/gherkin.js` is a MIRROR of gherkin-node-test … and "@security is
-> unskippable" is ccr's policy, not Gherkin semantics. Upstreaming it would fork
-> the mirror for every other consumer.
+> This lives in ccr rather than in the gherkin runner on purpose: the runner is
+> the gherkin-node-test package, shared by every consumer, and "@security is
+> unskippable" is ccr's policy, not Gherkin semantics. Upstreaming it would
+> impose ccr's policy on every other consumer.
 
 The tool stays general; the policy stays local and reviewable. That boundary is
 why this document exists separately from [GHERKIN.md](GHERKIN.md).
@@ -164,7 +164,8 @@ essentially the strict grammar and a refusal to let the suite be quiet. It
 predates the scope interview, the out-of-scope fence, and the two-tier split.
 
 One asymmetry is worth naming, because the repository does not otherwise show
-it: the **runner** vendored here is current (gherkin-node-test 0.11.0), while the
+it: the **runner** is current (the gherkin-node-test package, a development
+dependency), while the
 **practice** documented above is 1.0-era. That is deliberate — ccr is maintained
 as a working tool, but its method is not retrofitted, because a specimen that
 gets upgraded stops being evidence of anything.

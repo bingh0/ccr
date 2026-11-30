@@ -36,7 +36,7 @@ const FORBIDDEN_BUILTINS = [
   'vm', 'repl', 'cluster', 'inspector',
 ];
 
-/** @param {import('../gherkin').Registry} reg */
+/** @param {import('gherkin-node-test').Registry} reg */
 module.exports = function defineGitPaneSafetySteps(reg) {
   const world = (/** @type {Record<string, any>} */ w) => {
     if (!w.root) {

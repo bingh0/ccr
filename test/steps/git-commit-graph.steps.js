@@ -32,7 +32,7 @@ const GIT_VIEW = 1;
 /** A commit row: margin, lane cells, short hash, subject, trailing age. */
 const GRAPH_ROW = /^\s{2}([●│╮ ]+) ([0-9a-f]{7}) (.+?)\s+(now|\d+[mhd])$/;
 
-/** @param {import('../gherkin').Registry} reg */
+/** @param {import('gherkin-node-test').Registry} reg */
 module.exports = function defineGitCommitGraphSteps(reg) {
   const world = (/** @type {Record<string, any>} */ w) => {
     if (!w.root) {
