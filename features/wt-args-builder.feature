@@ -9,7 +9,7 @@ Feature: Windows Terminal argv construction
   I want a deterministic, correctly-quoted wt.exe argument vector
   So that the two panes start with the right command and environment
 
-  @AC9
+  @AC9 @D184
   Scenario: Build the canonical two-pane argv for plain `claude`
     Given node resolves to "C:\Program Files\nodejs\node.exe"
     And ccrJs resolves to the packaged "bin/ccr.js"
@@ -24,30 +24,30 @@ Feature: Windows Terminal argv construction
     And the pane separator ";" is a standalone argv token
     And the second pane command sets CCR_STATE_DIR then runs node with ccrJs and "sidecar"
 
-  @AC9
+  @AC9 @D184
   Scenario: Per-pane environment is injected via cmd /c, not wt global env
     When I build the wt.exe args
     Then each pane command is wrapped in `cmd /c set CCR_STATE_DIR=...&& ...`
     And CCR_STATE_DIR is present in both panes' commands
 
-  @AC9
+  @AC9 @D184
   Scenario: The launch reuses the current window and sweeps closed on exit
     When I build the wt.exe args
     Then the args target the current window with "-w 0"
     And the sidecar pane carries "--exit-on-end" so it sweeps closed on session end
 
-  @AC9
+  @AC9 @D184
   Scenario: Pane 0 appends the exit sentinel after Claude exits
     When I build the wt.exe args
     Then pane 0's command appends a write of the "exited" sentinel into the state dir
 
-  @AC9 @AC8
+  @AC9 @AC8 @D186
   Scenario: The settings file path is passed by path, never inline JSON
     When I build the wt.exe args
     Then the claude command references the settings file by path
     And no raw JSON object appears on the command line
 
-  @AC7
+  @AC7 @D185
   Scenario: findWindowsTerminal returns null when wt.exe is absent
     Given `wt.exe` is not resolvable on PATH
     When findWindowsTerminal is called

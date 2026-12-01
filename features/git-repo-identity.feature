@@ -14,6 +14,7 @@ Feature: Knowing which repo this tab is
   I want each pane to name the repo it is describing
   So that one glance at a tab tells me where I am
 
+  @D103
   Scenario: The session is working in the repo ccr was launched from
     Given ccr was launched in the repo "ccr" on branch "main"
     And the session is editing files in the repo "ccr"
@@ -21,6 +22,7 @@ Feature: Knowing which repo this tab is
     Then the pane shows the current repo as "ccr"
     And the pane shows the branch as "main"
 
+  @D103
   Scenario: The session moves to another repo and the launch repo stays pinned
     Given ccr was launched in the repo "ccr" on branch "main"
     And the session is editing files in the repo "docs-site"
@@ -28,6 +30,7 @@ Feature: Knowing which repo this tab is
     Then the pane shows the current repo as "docs-site"
     And the pane shows the launch repo as "ccr"
 
+  @D104
   Scenario: A detached HEAD has no branch to name
     Given ccr was launched in the repo "ccr"
     And the repo has no branch checked out
@@ -35,6 +38,7 @@ Feature: Knowing which repo this tab is
     Then the pane shows the current repo as "ccr"
     And the pane shows "detached" where a branch name would be
 
+  @D105
   Scenario: The directory is not a git repository
     Given ccr was launched in the directory "/home/me/scratch"
     And no git repository contains that directory
@@ -48,12 +52,14 @@ Feature: Knowing which repo this tab is
   # That reasoning does not license a false sentence: it IS a repository, and the
   # pane's whole job is naming the one you are in. "bare", not "empty" — a bare
   # repo can hold a thousand commits, so "empty" would be a different claim.
+  @D106
   Scenario: A repository with no working tree says which kind it is
     Given ccr was launched in the bare repo "mirror.git"
     When the git pane renders
     Then the pane shows the current repo as "mirror.git"
     And the pane shows "bare repository" where a branch name would be
 
+  @D107
   Scenario Outline: A name too long for the pane is shortened, never wrapped
     Given the pane is 40 columns wide
     And ccr was launched in the repo "<repo>" on branch "<branch>"

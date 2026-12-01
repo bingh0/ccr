@@ -98,7 +98,20 @@ ccr changes.
   [verified 2026-10-31 under 0.11.0; the full suite, both linters included,
   passes under 0.12.1, 2026-11-30].
 
+- **Minimum Node is the 24 long-term-support line** [ruled: D314]; the floor
+  within it is 24.16, the lowest gherkin-trace runs on.
+- **The full aBDD toolchain** [ruled: D315]: gherkin-node-test as a package,
+  docketry (`npm run docket`) and gherkin-trace (`npm run trace`, with
+  treecontext-mcp beside it for the journal), run manifests committed for
+  both tiers.
+- **Every scenario cites a docket entry** [ruled: D316]. The scenarios older
+  than the docket are tagged with entries D103 to D313, a transcription of
+  rulings already on record; a new scenario carries the tag of the ruling it
+  proves.
+
 ## Changelog
 
 - 2026-10-31 — initial draft (scope interview; elective D98; archive ruling
   D99).
+- 2026-12-01 — toolchain constraints added for the Node floor, the aBDD
+  toolchain and the backport (D314, D315, D316).

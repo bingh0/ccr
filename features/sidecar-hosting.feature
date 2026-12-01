@@ -8,27 +8,27 @@ Feature: Live sidecar hosting
   I want the sidecar to show live economy + tool/skills data and a clean end state
   So that the side-by-side experience matches upstream
 
-  @AC3
+  @AC3 @D193
   Scenario: Sidecar waits before the first status tick
     Given the split window has just opened
     And Claude has not yet produced a status tick
     When the sidecar pane renders
     Then it shows "waiting for the first status tick…"
 
-  @AC3
+  @AC3 @D193
   Scenario: Sidecar renders the live economy panel after a tick
     Given Claude has written a snapshot to CCR_STATE_DIR/last-status.json
     When the sidecar redraws
     Then it renders the economy panel with correct block glyphs (▓ ░ ●) and colors
     And the meters carry the snapshot's numbers, not placeholders
 
-  @AC4
+  @AC4 @D193
   Scenario: The tool/skills feed updates as the session runs
     Given the session transcript grows as Claude works
     When the sidecar tails the transcript
     Then the tool/skills feed updates roughly once a second
 
-  @AC3
+  @AC3 @D194
   Scenario: A quiet spell annotates the panel instead of freezing it
     # CC does not emit the status line during a long single operation, so the
     # snapshot legitimately ages — the panel must say so, not look dead.
@@ -36,14 +36,14 @@ Feature: Live sidecar hosting
     When the sidecar redraws after the quiet spell
     Then the economy panel is still shown with a dim "updated 8m ago" marker
 
-  @AC5
+  @AC5 @D195
   Scenario: Exiting Claude flips the sidecar to a session-ended state
     Given the sidecar is rendering the live panel
     When Claude (pane 0) exits and drops the "exited" sentinel in the state dir
     Then the sidecar shows the "session ended" state
     And the sentinel round-trips without manual intervention
 
-  @AC6
+  @AC6 @D196
   Scenario: A stray scroll can't freeze the sidebar in copy-mode
     # A mouse-wheel or PageUp over the narrow sidebar pane drops tmux into copy-mode,
     # which freezes the view at a snapshot while the sidecar keeps redrawing
@@ -57,7 +57,7 @@ Feature: Live sidecar hosting
 
   # --- Cycling views without giving the sidecar an input channel ---
 
-  @security
+  @security @D197
   Scenario: The view is cycled by a host key, never by the sidecar reading input
     # The sidecar renders untrusted blob content, so it must hold no input
     # channel — that is a structural invariant, not a preference. Cycling
@@ -68,6 +68,7 @@ Feature: Live sidecar hosting
     Then the key runs ccr's own cycle-view command against this profile's state dir
     And the sidecar reads no keystroke of its own
 
+  @D199
   Scenario: The view-cycle helper outlives the launcher that wrote it
     # The binding belongs to the tmux SERVER, which lives on after launch.sh
     # exits (detach-then-attach; a boot wrapper killing the launcher's own
@@ -79,7 +80,7 @@ Feature: Live sidecar hosting
     Then the helper is written inside this profile's state dir
     And the launcher's exit trap leaves the helper in place
 
-  @security
+  @security @D198
   Scenario: Cycling holds no capability beyond changing which pane is shown
     # The first implementation read the sidecar's pid from its heartbeat and
     # sent SIGUSR1 — whose default disposition is to terminate. Because that
@@ -92,18 +93,20 @@ Feature: Live sidecar hosting
     Then it sends no signal to any process
     And the only thing it can change is which pane is displayed
 
+  @D197
   Scenario: A recorded request advances the view exactly once per press
     Given a state directory with no view requests yet
     When the view-cycle command runs twice
     Then the sidecar sees two pending advances
     And a sidecar that was already up to date sees none
 
+  @D200
   Scenario: Cycling with no sidecar running is a quiet no-op
     Given a state directory with no live sidecar
     When the view-cycle command runs
     Then the command still exits cleanly
 
-  @security
+  @security @D198
   Scenario: The request file is read under the safe-read rules
     # It lives in the same writable directory as everything else here, so a
     # fifo planted at that path would hang whichever process read it — and
@@ -115,6 +118,7 @@ Feature: Live sidecar hosting
 
   # --- The launcher must fail loudly, never silently ---
 
+  @D201
   Scenario: A machine with no nvm gets a clear error instead of silence
     # The launcher prefers the newest nvm-installed node and falls back to PATH.
     # Under `set -euo pipefail` the glob missing made `ls` fail, pipefail
@@ -126,7 +130,7 @@ Feature: Live sidecar hosting
     Then it reports that node was not found
     And it does not abort before reaching that check
 
-  @security
+  @security @D202
   Scenario: A non-regular file at the heartbeat path cannot wedge the sidebar
     # Everything in the state dir is writable by anything running as the user.
     # A symlink there would turn a heartbeat into an arbitrary-file write; a FIFO
@@ -138,6 +142,7 @@ Feature: Live sidecar hosting
     Then the beat completes without blocking
     And the heartbeat is a regular file again
 
+  @D203
   Scenario: Concurrent profiles are isolated on per-profile tmux sockets
     # All instances used to share the default tmux server — a single point of
     # failure. One kill-server (2026-08-02: an agent inside one instance ran

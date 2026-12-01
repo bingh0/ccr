@@ -21,6 +21,7 @@ Feature: Moving existing users to the new layout
   I want my burn history kept and the leftover clutter gone, once, safely
   So that nothing I had is lost and nothing half-moved is trusted
 
+  @D250
   Scenario: An old layout is migrated at launch
     Given a ccr home in the 0.3 layout holding profile dir "cq" with burnlog "burnlog-abc123.jsonl" and a captured status
     When a bare ccr launches
@@ -29,6 +30,7 @@ Feature: Moving existing users to the new layout
     And the ".layout" marker is present
     And every directory the migration created is owner-only
 
+  @D250
   Scenario: Loose droppings at the container root are swept by migration
     # 0.3's bare launches used ~/.ccr itself as their state dir, so the root
     # holds a dead instance's captured status and sentinel beside the burn
@@ -38,6 +40,7 @@ Feature: Moving existing users to the new layout
     Then the loose captured status is gone
     And "burnlog-def456.jsonl" is still at the container's top level
 
+  @D252
   Scenario: A migrated home is not migrated again
     # The failing world: a launch that ignores the marker re-runs the
     # harvest against the new layout's own entries.
@@ -47,6 +50,7 @@ Feature: Moving existing users to the new layout
     Then "burnlog-abc123.jsonl" is still at the container's top level
     And no container entry has moved
 
+  @D251
   Scenario: Migration refuses while an instance is live
     Given a ccr home in the 0.3 layout
     And a live 0.3 instance is running
@@ -54,6 +58,7 @@ Feature: Moving existing users to the new layout
     Then the launch fails
     And the error names the live instance to close first
 
+  @D250
   Scenario: An interrupted migration is completed by the next launch
     # ".layout" is written last and the harvest is move-if-present, so a
     # crash mid-migration leaves a resumable state, never a half-trusted one.
@@ -64,12 +69,14 @@ Feature: Moving existing users to the new layout
     And the profile dir "cq" is gone
     And the ".layout" marker is present
 
+  @D251
   Scenario: An unexpected entry stops the migration untouched
     Given a ccr home in the 0.3 layout with an unrecognized entry named "instances"
     When a bare ccr launches
     Then no file or directory has moved
     And the launch fails naming "instances"
 
+  @D252
   Scenario: A session file the new statusline already wrote does not stop migration
     # Upgrading while a session is open leaves the 0.4 statusline ticking
     # against a still-unmigrated home: it writes the session join key to the
@@ -80,11 +87,13 @@ Feature: Moving existing users to the new layout
     Then "session-abc123.jsonl" is still at the container's top level
     And the ".layout" marker is present
 
+  @D253
   Scenario: ccr statusline never migrates
     Given a ccr home in the 0.3 layout
     When ccr statusline runs
     Then no file or directory has moved
 
+  @D254
   Scenario: A 0.3 session's leftovers are swept after re-upgrade
     # A downgrade-then-re-upgrade merges the day's burn history for free —
     # 0.3 already wrote burnlogs where the pool now is. What 0.3 also leaves

@@ -14,6 +14,7 @@ Feature: Seeing what is uncommitted
   I want the pane to show what is changed but not yet committed
   So that I can pick up where I left off without asking
 
+  @D108
   Scenario: Staged, modified and untracked files are listed with their state
     Given the repo has the staged file "src/git-pane.js"
     And the repo has the modified file "bin/ccr.js"
@@ -24,12 +25,14 @@ Feature: Seeing what is uncommitted
     And "bin/ccr.js" is listed with "M"
     And "test/git-pane.test.js" is listed with "?"
 
+  @D109
   Scenario: A clean tree says so instead of showing an empty list
     Given the repo has no staged, modified or untracked files
     When the git pane renders
     Then the pane shows "clean"
     And the pane lists no file paths
 
+  @D110
   Scenario: A long list of changes is capped and the remainder counted
     Given the repo has 240 modified files
     And the pane has room for 8 file rows
@@ -38,6 +41,7 @@ Feature: Seeing what is uncommitted
     And the pane shows "232 more"
     And the commit graph is still drawn below the list
 
+  @D111
   Scenario: A rebase in progress is named and its conflicts marked
     Given the repo is part-way through a rebase
     And the repo has the conflicted file "src/sidecar.js"
@@ -45,6 +49,7 @@ Feature: Seeing what is uncommitted
     Then the pane shows "rebase in progress"
     And "src/sidecar.js" is listed with "!"
 
+  @D112
   Scenario Outline: A path too long for the pane keeps its file name
     Given the pane is 40 columns wide
     And the repo has the modified file "<path>"

@@ -18,6 +18,7 @@ Feature: A second terminal can just run ccr
 
   # --- The lone-instance case ---
 
+  @D219
   Scenario: The only instance takes slot 1
     # Slot 1 keeps the historical SESSION name — `tmux -L ccr attach` still
     # works for a lone instance — but its state dir is a member of the
@@ -32,6 +33,7 @@ Feature: A second terminal can just run ccr
 
   # --- The reported bug ---
 
+  @D219
   Scenario: A second instance launched alongside the first gets its own namespace
     Given a live session holds slot 1
     When a bare ccr picks its namespace
@@ -39,6 +41,7 @@ Feature: A second terminal can just run ccr
     And its state dir is the slot 2 directory
     And its session name is "ccr-2"
 
+  @D219
   Scenario: A third instance steps past both
     Given a live session holds slot 1
     And a live session holds slot 2
@@ -47,6 +50,7 @@ Feature: A second terminal can just run ccr
 
   # --- Freeing a slot: slots are reused, never minted ---
 
+  @D222
   Scenario: An attached sidebar whose session ended does not hold its slot
     # The VS Code sidebar deliberately outlives its session — it stays attached
     # and picks the next one up rather than making the user split a new pane. So
@@ -57,6 +61,7 @@ Feature: A second terminal can just run ccr
     When a bare ccr picks its namespace
     Then it takes slot 1
 
+  @D221
   Scenario: Closing the sidebar does not hand a running session's slot away
     # The heartbeat tracks the SIDEBAR, not the session. An earlier draft asked
     # only that question, so closing or crashing the sidebar pane freed the slot
@@ -68,6 +73,7 @@ Feature: A second terminal can just run ccr
     When a bare ccr picks its namespace
     Then it takes slot 2
 
+  @D221
   Scenario: A detached session still holds its slot
     # Detaching from tmux ends the launcher but not the session, so here the
     # sidebar's heartbeat is the signal that survives.
@@ -75,11 +81,13 @@ Feature: A second terminal can just run ccr
     When a bare ccr picks its namespace
     Then it takes slot 2
 
+  @D222
   Scenario: A slot whose instance is entirely gone is free again
     Given slot 1 was left by an instance that is no longer running
     When a bare ccr picks its namespace
     Then it takes slot 1
 
+  @D221
   Scenario: A launch still starting up holds its slot before any sidebar exists
     # Ownership begins the instant the slot is taken, so there is no window in
     # which a starting instance looks free to the next launcher.
@@ -89,12 +97,14 @@ Feature: A second terminal can just run ccr
 
   # --- Racing launchers ---
 
+  @D220
   Scenario: Two launchers racing for the same free slot cannot both win it
     Given no ccr instance is running
     When two launchers pick a namespace against the same free slot
     Then they take different slots
     And one of them takes slot 1
 
+  @D220
   Scenario: Two launchers reusing the same ended session's slot cannot both win it
     # An earlier draft took an ATTACHED slot without reserving it at all. Because
     # the `exited` sentinel outlives every normal session — launch.sh writes it on
@@ -106,6 +116,7 @@ Feature: A second terminal can just run ccr
     Then they take different slots
     And one of them takes slot 1
 
+  @D222
   Scenario: Reusing an attached sidebar never disturbs it
     # Its heartbeat is mid-beat. Writing a newer nonce over it is exactly what
     # makes a sidebar stand down, so reusing that slot must leave the file alone.
@@ -121,7 +132,7 @@ Feature: A second terminal can just run ccr
   # the profiles-removal ruling: profile launches slot like any other, so
   # `ccr 2` no longer names a distinct namespace a slot could collide with.)
 
-  @security
+  @security @D223
   Scenario: A slot directory that is not a real directory is skipped
     # ccr picks these paths with no user input, and everything under ~/.ccr is
     # writable by anything running as the user. mkdir succeeds on a symlink to a
@@ -135,6 +146,7 @@ Feature: A second terminal can just run ccr
 
   # --- An explicit choice always outranks an automatic one ---
 
+  @D224
   Scenario: Naming a CCS profile takes a slot like any launch
     # Ruled 2026-08-06 (profiles-removal): the old per-profile namespace let
     # two launches of the SAME profile kill-session each other — the reported
@@ -143,12 +155,14 @@ Feature: A second terminal can just run ccr
     When ccr picks its namespace for CCS profile "c1"
     Then it takes slot 2
 
+  @D225
   Scenario: An explicit state dir assigns no slot
     Given a live session holds slot 1
     And CCR_STATE_DIR names a directory of the user's choosing
     When a bare ccr picks its namespace
     Then no slot is assigned
 
+  @D225
   Scenario: An explicit session name assigns no slot
     Given a live session holds slot 1
     And CCR_SESSION names a session of the user's choosing
@@ -157,6 +171,7 @@ Feature: A second terminal can just run ccr
 
   # --- Bounds ---
 
+  @D226
   Scenario: With every slot busy the launch is refused
     # Ruled 2026-08-06: the old fallback target (the shared container) WAS the
     # reported bug, so refusal replaces it — and it takes 32 live instances to
@@ -167,6 +182,7 @@ Feature: A second terminal can just run ccr
 
   # --- How the slot reaches the launchers ---
 
+  @D227
   Scenario: The tmux launcher needs no knowledge of slots
     # The launcher already derived all three of its namespaces from these two
     # variables, so handing it a slot is enough — no new flag, no new argument.
@@ -178,6 +194,7 @@ Feature: A second terminal can just run ccr
 
   # --- Account-wide meters across slots ---
 
+  @D228
   Scenario: Slot 1 catches up to a busier slot on the same account
     # The 5h/weekly walls are one account resource. Reconciliation engages for
     # the launcher's layout under ~/.ccr/instances. (Before the container

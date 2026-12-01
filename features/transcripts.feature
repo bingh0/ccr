@@ -9,6 +9,7 @@ Feature: Reading Claude Code session transcripts
 
   # --- Tool calls become a feed of (tool, arg) events ---
 
+  @D161
   Scenario: Tool calls are surfaced with a compact argument summary
     Given a transcript
     And an assistant runs Bash described "run tests"
@@ -20,6 +21,7 @@ Feature: Reading Claude Code session transcripts
 
   # --- Skills / slash-commands (logged as <command-name> in current CC) ---
 
+  @D161
   Scenario: Slash-commands tagged in user messages are detected as commands
     Given a transcript
     And the user runs the slash command "/code-review"
@@ -27,6 +29,7 @@ Feature: Reading Claude Code session transcripts
     Then the feed includes a command "/code-review"
     And the command count is 1
 
+  @D161
   Scenario: A Skill tool_use is also detected as a command
     Given a transcript
     And an assistant invokes the Skill "deep-research"
@@ -35,6 +38,7 @@ Feature: Reading Claude Code session transcripts
 
   # --- Session identity + title for the resume list ---
 
+  @D163
   Scenario: Title and last-prompt are taken from the freshest markers
     Given a transcript
     And an ai-title "Early title"
@@ -44,6 +48,7 @@ Feature: Reading Claude Code session transcripts
     Then the session title is "Fix sidebar overlay"
     And the last prompt is "commit sidebar fixes"
 
+  @D163
   Scenario: Session metadata is extracted
     Given a transcript on branch "main" in cwd "/home/u/proj"
     And an assistant runs Bash described "ls"
@@ -53,6 +58,7 @@ Feature: Reading Claude Code session transcripts
 
   # --- Token rollup for per-session stats ---
 
+  @D164
   Scenario: Assistant token usage is rolled up
     Given a transcript
     And an assistant turn using 100 input and 200 output tokens
@@ -61,6 +67,7 @@ Feature: Reading Claude Code session transcripts
     Then the input token total is 150
     And the output token total is 225
 
+  @D165
   Scenario: One message split across several records is counted once
     Given a transcript
     And an assistant message split across 3 records each repeating 100 input and 200 output tokens
@@ -70,6 +77,7 @@ Feature: Reading Claude Code session transcripts
 
   # --- Robustness ---
 
+  @D162
   Scenario: Malformed lines are skipped, not fatal
     Given a transcript
     And a malformed line
@@ -80,6 +88,7 @@ Feature: Reading Claude Code session transcripts
 
   # --- Control chars are stripped from displayed fields (terminal-injection guard) ---
 
+  @D166
   Scenario: Control characters are stripped from displayed fields
     Given a transcript
     And an ai-title carrying an escape sequence
@@ -92,21 +101,25 @@ Feature: Reading Claude Code session transcripts
 
   # --- The current transcript path is confined to ~/.claude/projects ---
 
+  @D167
   Scenario: A snapshot path inside the projects dir is accepted
     Given a projects dir "/home/u/.claude/projects"
     And a captured snapshot with transcript_path "/home/u/.claude/projects/x/s.jsonl"
     Then the resolved transcript path is "/home/u/.claude/projects/x/s.jsonl"
 
+  @D168
   Scenario: A snapshot path outside the projects dir is rejected
     Given a projects dir "/home/u/.claude/projects"
     And a captured snapshot with transcript_path "/etc/passwd.jsonl"
     Then the transcript path is rejected
 
+  @D168
   Scenario: A path traversal escaping the projects dir is rejected
     Given a projects dir "/home/u/.claude/projects"
     And a captured snapshot with transcript_path "/home/u/.claude/projects/../../../etc/shadow.jsonl"
     Then the transcript path is rejected
 
+  @D168
   Scenario: A non-transcript file inside the projects dir is rejected
     Given a projects dir "/home/u/.claude/projects"
     And a captured snapshot with transcript_path "/home/u/.claude/projects/x/evil.txt"

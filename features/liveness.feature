@@ -17,6 +17,7 @@ Feature: Liveness without false timeouts
 
   # --- The reported bug: long operations must not blank the screen ---
 
+  @D173
   Scenario: A six-minute operation keeps the dashboard visible
     Given the status snapshot has not been updated for 6 minutes
     And no exit sentinel is present
@@ -27,6 +28,7 @@ Feature: Liveness without false timeouts
 
   # --- Freshness is a quiet annotation, never a takeover ---
 
+  @D175
   Scenario Outline: Stale state shows a dim freshness marker, not a wipe
     Given the status snapshot was last updated <age> minutes ago
     When the sidecar renders
@@ -39,6 +41,7 @@ Feature: Liveness without false timeouts
       | 8   |
       | 15  |
 
+  @D176
   Scenario: The staleness marker threshold is configurable
     Given CCR_STALE_MS is set to 600000
     And the status snapshot was last updated 4 minutes ago
@@ -48,12 +51,14 @@ Feature: Liveness without false timeouts
 
   # --- The only authoritative "ended" signal ---
 
+  @D174
   Scenario: A clean exit shows the ended screen
     Given the exit sentinel is present
     When the sidecar renders
     Then the screen shows "session ended"
     And the live meters are no longer shown
 
+  @D173
   Scenario: Stale state alone never claims the session ended
     Given the status snapshot has not been updated for 20 minutes
     And no exit sentinel is present
@@ -63,6 +68,7 @@ Feature: Liveness without false timeouts
 
   # --- No fragile external process probing in core ---
 
+  @D177
   Scenario: Liveness does not depend on pstree or tmux process inspection
     When the sidecar determines whether to show the ended screen
     Then the decision uses only the exit sentinel and the snapshot age

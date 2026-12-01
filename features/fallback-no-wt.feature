@@ -12,7 +12,7 @@ Feature: Graceful fallback when Windows Terminal is absent
     Given the platform is win32
     And `wt.exe` is not resolvable on PATH
 
-  @AC7
+  @AC7 @D192
   Scenario: Bare `ccr` prints native-CLI guidance and exits non-zero
     When I run "ccr"
     Then it prints guidance pointing to the working native commands
@@ -20,7 +20,7 @@ Feature: Graceful fallback when Windows Terminal is absent
     And it suggests installing Windows Terminal (winget) to get the sidecar
     And the process exits non-zero
 
-  @AC7
+  @AC7 @D192
   Scenario: The fallback never crashes
     When I run "ccr"
     Then no unhandled exception is raised

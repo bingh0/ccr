@@ -1208,3 +1208,1909 @@ D102 2026-10-31 [V] ratifies D56
   resp: the window lookup D56 writes over D18 stands as the owner accepted it at objection one, the map a hint and never the answer [V]
   serves: N1
   touches: D56 D18 D100
+
+# ---------------------------------------------------------------------------
+# THE BACKPORT, opened 2026-12-01 on the owner's instruction ("Transcribe the
+# record"). Every entry from D103 on transcribes a ruling ccr already carried
+# before this docket existed: a feature file's own header and scenarios, the
+# fence, docs/PANE-CONTRACT.md's ruling log, SPEC.md's acceptance criteria, the
+# archived subagent-views documents. Nothing below is a new decision. Each
+# entry is dated the day it was written here, because the docket is append-only
+# and its dates never decrease; the date the ruling was made is in the note
+# under it. Provenance is honest to the record: [V] where the owner's words are
+# quoted in it, [I>V] where the record says the owner confirmed what an agent
+# drafted, [I] where it shows no ratification. The owner ratifies the
+# transcription by chain; a disputed line becomes a dated correction.
+# ---------------------------------------------------------------------------
+
+N6 2026-12-01 [I] user 4
+  need: When I have several ccr instances up at once, I need each one's sidebar to say which repository it is sitting in and what state that repository is in, so that a glance at a tab tells me where I am and what is finished or in flight. [I]
+# The git pane's need, scoped 2026-08-04 and confirmed by the owner that day
+# (features/OUT-OF-SCOPE.md, "The git pane"). The owner's words, quoted in the
+# fence: "i have several ccr going at one time and the tabs on my terminal app
+# only show the instance name, not the repo so i can't tell where i'm at when
+# i have up to 6 tabs going." The need sentence is the transcriber's
+# paraphrase; the weight is a guess.
+
+D103 2026-12-01 [I>V]
+  pre: ccr was launched in a repository with a branch checked out [I>V]
+  trig: When the git pane renders [I>V]
+  resp: its identity line names the repository the session is working in and the branch; when the session has moved to another repository the pane names that one as current and keeps the launch repository shown beside it [I>V]
+  sib: D105
+  serves: N6
+  touches: none
+# git-repo-identity.feature, scoped 2026-08-04 and confirmed by the owner.
+# The fence's road not taken: "follows the session, launch repo pinned".
+
+D104 2026-12-01 [I>V]
+  pre: the repository has no branch checked out [I>V]
+  trig: When the git pane renders [I>V]
+  resp: the pane names the repository and shows "detached" where a branch name would be [I>V]
+  sib: none -- an edge world of D103, ruled as its own wanted answer
+  serves: N6
+  touches: D103
+
+D105 2026-12-01 [I>V] !
+  pre: no git repository contains the directory ccr was launched in [I>V]
+  trig: When the git pane renders [I>V]
+  resp: the pane shows "not a git repository" and no branch name [I>V]
+  serves: N6
+  touches: D103
+
+D106 2026-12-01 [I>V]
+  pre: ccr was launched in a bare repository [V]
+  trig: When the git pane renders [I>V]
+  resp: the pane names the repository and shows "bare repository" where a branch name would be; it never calls a bare repository "not a git repository" [V]
+  sib: none -- an edge world of D103, ruled as its own wanted answer
+  serves: N6
+  touches: D103 D105
+# Added 2026-08-05 on the owner's ruling, recorded in the feature file: the
+# build had shipped a bare repo as "not a git repository"; it is a
+# repository, and "bare", not "empty", is the true word.
+
+D107 2026-12-01 [I>V]
+  pre: the repository or branch name is longer than the pane is wide [I>V]
+  trig: When the git pane renders [I>V]
+  resp: the identity line is shortened to fit, still on one row and within the pane's width, and never wraps [I>V]
+  sib: none -- an edge world of D103, ruled as its own wanted answer
+  serves: N6
+  touches: D103
+# The fence defers the truncation arithmetic to the build; the contract
+# pins the observable only.
+
+D108 2026-12-01 [I>V]
+  pre: the repository has staged, modified and untracked files [I>V]
+  trig: When the git pane renders [I>V]
+  resp: the working-tree section counts the changes and lists each file with a mark for its state, staged, modified or untracked [I>V]
+  sib: D110
+  serves: N6
+  touches: none
+# git-working-tree.feature, scoped 2026-08-04. The fence's road not taken:
+# "counts plus a flat file list".
+
+D109 2026-12-01 [I>V]
+  pre: the repository has nothing staged, modified or untracked [I>V]
+  trig: When the git pane renders [I>V]
+  resp: the pane says "clean" and lists no file paths, never an empty list [I>V]
+  sib: none -- an edge world of D108, ruled as its own wanted answer
+  serves: N6
+  touches: D108
+
+D110 2026-12-01 [I>V] !
+  pre: the repository has more changed files than the pane has file rows [I>V]
+  trig: When the git pane renders [I>V]
+  resp: the list is cut at the rows available, the remainder is counted as so many more, and the commit graph is still drawn below it [I>V]
+  serves: N6
+  touches: D108
+
+D111 2026-12-01 [I>V]
+  pre: the repository is part-way through a rebase and has a conflicted file [I>V]
+  trig: When the git pane renders [I>V]
+  resp: the pane says "rebase in progress" and the conflicted file carries its own mark [I>V]
+  sib: none -- an edge world of D108, ruled as its own wanted answer
+  serves: N6
+  touches: D108
+
+D112 2026-12-01 [I>V]
+  pre: a changed file's path is longer than the pane is wide [I>V]
+  trig: When the git pane renders [I>V]
+  resp: the file row stays within the pane's width and keeps the end of the path, the file name [I>V]
+  sib: none -- an edge world of D108, ruled as its own wanted answer
+  serves: N6
+  touches: D108
+
+D113 2026-12-01 [V]
+  pre: the branch has commits, with or without a merged side branch [V]
+  trig: When the git pane renders [V]
+  resp: recent history is drawn as a multi-lane graph, newest commit first, each row a short hash, a subject and a relative age, and a merge joins its lanes [V]
+  sib: D114
+  serves: N6
+  touches: none
+# git-commit-graph.feature, scoped 2026-08-04. The owner chose the multi-lane
+# graph against a rendered mockup: "matching the many IDE out there and their
+# git graph views (or a semblance since this is ascii art) would make it more
+# comfortable for devs that are used to having that at their fingertips."
+# Roads not taken, in the fence: a flat list, a single-lane spine, a list plus
+# a state header.
+
+D114 2026-12-01 [I>V] !
+  pre: the history has more concurrent branches than the pane has room for lanes [I>V]
+  trig: When the git pane renders [I>V]
+  resp: the lanes that fit are drawn and the rest are counted as so many more branches, never dropped in silence [I>V]
+  serves: N6
+  touches: D113
+# The fence: the multi-lane choice is why this scenario exists.
+
+D115 2026-12-01 [I>V]
+  pre: the repository has no commits [I>V]
+  trig: When the git pane renders [I>V]
+  resp: the pane says "no commits yet" and draws no lanes [I>V]
+  sib: none -- an edge world of D113, ruled as its own wanted answer
+  serves: N6
+  touches: D113
+
+D116 2026-12-01 [I>V]
+  pre: the newest commit's subject is longer than the pane is wide [I>V]
+  trig: When the git pane renders [I>V]
+  resp: the commit row is shortened to fit within the pane's width [I>V]
+  sib: none -- an edge world of D113, ruled as its own wanted answer
+  serves: N6
+  touches: D113
+
+D117 2026-12-01 [I>V]
+  pre: the git pane is showing a repository [I>V]
+  trig: When the git pane renders, any number of times [I>V]
+  resp: no file in the repository is created, changed or deleted, and the pane holds no capability to run a command [I>V]
+  sib: none -- the entry is itself a refusal, with no further failure case stated
+  serves: N6
+  touches: none
+# git-pane-safety.feature, scoped 2026-08-04. The fence, Excluded by decision,
+# in the owner's words: view only, "Since the agent is so good at git cli
+# operations, a view only is fine."
+
+D118 2026-12-01 [I>V]
+  pre: a commit subject or the checked-out branch name carries a terminal escape sequence [I>V]
+  trig: When the git pane renders [I>V]
+  resp: no escape sequence taken from that text reaches the terminal, and its printable characters are shown as plain text [I>V]
+  sib: none -- the entry is itself the failure case, hostile text, ruled
+  serves: N6
+  touches: none
+# A repository is not trusted input (the feature file's header).
+
+D119 2026-12-01 [I>V]
+  pre: the repository's git data cannot be read [I>V]
+  trig: When the git pane renders [I>V]
+  resp: the pane says "git data unavailable" and cycling still reaches the economy panel [I>V]
+  sib: none -- the entry is itself the failure case, unreadable data, ruled
+  serves: N6
+  touches: none
+
+D120 2026-12-01 [I>V]
+  pre: the repository's directory is deleted while the pane is showing it [I>V]
+  trig: When the git pane redraws [I>V]
+  resp: the pane says "not a git repository" and the sidebar goes on redrawing on its next tick [I>V]
+  sib: none -- an edge world of D119, ruled as its own wanted answer
+  serves: N6
+  touches: D119
+
+D121 2026-12-01 [V]
+  pre: the sidebar is showing the economy panel [V]
+  trig: When the view is cycled [V]
+  resp: the git pane is reached as an extra view, and cycling onward comes back to the economy panel showing the meters it showed before [V]
+  sib: none -- the feature file states no failure case for it
+  serves: N6
+  touches: none
+# git-pane-placement.feature. Settled before the 2026-08-04 interview began,
+# in the fence: the pane is an extra view cycled alongside the economy panel,
+# never a replacement for it.
+
+D122 2026-12-01 [I>V]
+  pre: several ccr instances are running in different repositories [I>V]
+  trig: When each instance's git pane renders [I>V]
+  resp: each pane names the repository of its own instance [I>V]
+  sib: D123
+  serves: N6
+  touches: none
+
+D123 2026-12-01 [I>V] !
+  pre: two ccr instances are running in different repositories [I>V]
+  trig: When files change in one repository [I>V]
+  resp: the other instance's pane shows what it showed before; one instance's changes never reach another's pane [I>V]
+  serves: N6
+  touches: D122
+
+D124 2026-12-01 [I]
+  pre: the plan's own percentage meter moved over a stretch of minutes on one model [I]
+  trig: When the burn rate is computed [I]
+  resp: the rate is percent per minute from that meter, the minutes left follow from it, and nothing depends on the plan's absolute token cap [I]
+  sib: D125
+  serves: N7
+  touches: none
+# burn-rate.feature, June 2026, before any scope interview. features/README.md
+# gives its origin as a gap analysis (Gaps one to three) and a backtest. No
+# ratification is on record for the entries from this file.
+
+D125 2026-12-01 [I] !
+  pre: the sample buffer holds samples from a model used earlier and then samples from the active model [I]
+  trig: When the burn rate is computed [I]
+  resp: only the active model's tail is used, and the result is flagged as having switched models [I]
+  serves: N7
+  touches: D124
+
+D126 2026-12-01 [I]
+  pre: the session has a five-hour window and may have a weekly one [I]
+  trig: When the time to the limit is computed [I]
+  resp: each window present has its own burn rate and minutes left, the reported time is the smaller horizon, and that window is named as the binding one; a missing weekly meter does not blank the screen [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N7
+  touches: none
+
+D127 2026-12-01 [I]
+  pre: clearing would sharply reduce the projected burn [I]
+  trig: When the clear return is computed [I]
+  resp: the minutes bought are capped at the nearest reset across both windows [I]
+  sib: D128
+  serves: N7
+  touches: none
+
+D128 2026-12-01 [I] !
+  pre: the calibrated context-to-burn line extrapolates below zero at the baseline [I]
+  trig: When the clear return is computed [I]
+  resp: the projected burn after clearing is floored to a realistic minimum and the minutes bought never exceed the reset horizon [I]
+  serves: N7
+  touches: D127
+
+D129 2026-12-01 [I]
+  pre: the live status reports a context window size [I]
+  trig: When the working context is normalized to a share of the window [I]
+  resp: the live reported size is used, never a smaller guessed tier [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N7
+  touches: none
+
+D130 2026-12-01 [I]
+  pre: a historical transcript carries no live window size [I]
+  trig: When its window is inferred [I]
+  resp: the inferred window is a best-effort lower bound from the model id and the largest context observed [I]
+  sib: none -- an edge world of D129, ruled as its own wanted answer
+  serves: N7
+  touches: D129
+
+D131 2026-12-01 [I]
+  pre: the meter series is bursty [I]
+  trig: When the rate is tracked across the series [I]
+  resp: the smoothed rate moves far less from step to step than the raw last-interval slope [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N7
+  touches: none
+# Chosen by backtest (the feature file's own section comment).
+
+D132 2026-12-01 [I]
+  pre: a reset time arrives as epoch seconds or as an ISO string [I]
+  trig: When the time to reset is computed [I]
+  resp: either form yields a finite duration [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N7
+  touches: none
+
+D133 2026-12-01 [I]
+  pre: a subscription session with its windows and live context [I]
+  trig: When the economy screen renders [I]
+  resp: the most prominent line is the time remaining until the binding limit, read as budget left, and no percentage-per-minute rate is the headline [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N7
+  touches: none
+# economy.feature, June 2026. features/README.md gives its origin as a
+# readability review; the R and I codes in the file's comments are that
+# review's, not this docket's.
+
+D134 2026-12-01 [I]
+  pre: the projected context after clearing is well below the live context [I]
+  trig: When the economy screen renders [I]
+  resp: the clear line says how many more minutes clearing now would buy and shows the context drop, in words that need no jargon [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N7
+  touches: none
+
+D135 2026-12-01 [I]
+  pre: the live context is already near the baseline [I]
+  trig: When the economy screen renders [I]
+  resp: the clear line says there is little to gain from clearing [I]
+  sib: none -- an edge world of D134, ruled as its own wanted answer
+  serves: N7
+  touches: D134
+
+D136 2026-12-01 [I]
+  trig: When the economy screen renders [I]
+  resp: each meter appears exactly once, percentages are labelled as used and time figures as left or until, and cache reading is named with a self-evident word [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N7
+  touches: none
+
+D137 2026-12-01 [I]
+  pre: a window is barely used, so its time to exhaust is very large [I]
+  trig: When the economy screen renders [I]
+  resp: the meter bars of every window start in the same column [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N7
+  touches: none
+
+D138 2026-12-01 [I]
+  pre: the pane is narrower than the widest row [I]
+  trig: When the economy screen renders [I]
+  resp: every line fits the pane and nothing the screen chose to show is dropped by the edge: the reset time moves under its row, the verdict stays when the hero line will not fit, and the label column narrows before any meter or figure is touched [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N7
+  touches: none
+# Reported from Windows Terminal, quoted in the feature file: "ccr doesn't
+# display how long before it resets — just the projected time and the bar + %".
+
+D139 2026-12-01 [I]
+  pre: the pane is wide enough for the row [I]
+  trig: When the economy screen renders [I]
+  resp: the reset time stays on the meter's own row [I]
+  sib: none -- an edge world of D138, ruled as its own wanted answer
+  serves: N7
+  touches: D138
+
+D140 2026-12-01 [I]
+  trig: When the economy screen renders [I]
+  resp: the binding window is marked as the wall, and a weekly bucket scoped to one model is shown as its own meter [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N7
+  touches: none
+
+D141 2026-12-01 [I]
+  pre: the plan exposes only one bucket [I]
+  trig: When the economy screen renders [I]
+  resp: the screen renders without error and shows that one meter once [I]
+  sib: none -- an edge world of D140, ruled as its own wanted answer
+  serves: N7
+  touches: D140
+
+D142 2026-12-01 [I]
+  trig: When the economy screen renders [I]
+  resp: the default theme uses plain language, and the classic-rock vocabulary appears only when the mary interface is enabled [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N7
+  touches: none
+
+D143 2026-12-01 [I>V]
+  pre: a window's raw used percentage has a fractional part [I>V]
+  trig: When the economy screen renders [I>V]
+  resp: the meter shows the floored whole number that Claude's own usage screen shows, never a decimal [I>V]
+  sib: none -- the feature file states no failure case for it
+  serves: N7
+  touches: none
+# Ruled by the owner at 0.6.2, per the feature file: the extra decimal 0.5 had
+# shown in the critical zone was withdrawn because it cost the narrow sidebar
+# its reset time. The owner's words are not quoted in the record.
+
+D144 2026-12-01 [I]
+  pre: the snapshot behind the figures was captured minutes ago [I]
+  trig: When the economy screen renders [I]
+  resp: the used figure is dimmed so it reads as last known, never blanked [I]
+  sib: D145
+  serves: N7
+  touches: none
+
+D145 2026-12-01 [I] !
+  pre: the snapshot is fresh [I]
+  trig: When the economy screen renders [I]
+  resp: the used figure is not dimmed [I]
+  serves: N7
+  touches: D144
+# The discriminating half of the pair (the feature file's comment): a renderer
+# that dimmed always would otherwise pass.
+
+D146 2026-12-01 [I]
+  pre: an API session with no rate-limit meter [I]
+  trig: When the economy screen renders [I]
+  resp: the screen says window economy is for subscription plans, still shows the session cost, and shows no invented burn rate or time to the limit [I]
+  sib: none -- the entry is itself the degraded case, ruled
+  serves: N7
+  touches: none
+# "decision: subscription-only" in the feature file's section comment.
+
+D147 2026-12-01 [I]
+  pre: a session with its windows, context and cost [I]
+  trig: When the status line renders [I]
+  resp: one plain-text line names the model, the binding window with its time to the limit, the context share and the cost, with no colour codes [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N7
+  touches: none
+# statusline.feature, June 2026: the line Claude Code itself invokes.
+
+D148 2026-12-01 [I]
+  pre: the limit is imminent [I]
+  trig: When the status line renders [I]
+  resp: the line carries a warning marker [I]
+  sib: none -- an edge world of D147, ruled as its own wanted answer
+  serves: N7
+  touches: D147
+
+D149 2026-12-01 [I]
+  pre: the binding window is in the critical zone [I]
+  trig: When the status line renders [I]
+  resp: the line shows that window's used percentage, the same floored whole number the economy screen shows [I]
+  sib: D150
+  serves: N7
+  touches: none
+
+D150 2026-12-01 [I] !
+  pre: the binding window is below the critical zone [I]
+  trig: When the status line renders [I]
+  resp: the line shows the time to the limit and no used percentage [I]
+  serves: N7
+  touches: D149
+
+D151 2026-12-01 [I]
+  pre: an API session with no rate limits [I]
+  trig: When the status line renders [I]
+  resp: the line says there are no limits and shows no invented time to the limit [I]
+  sib: none -- an edge world of D149, ruled as its own wanted answer
+  serves: N7
+  touches: D149
+
+D152 2026-12-01 [I>V]
+  pre: several ccr instances run on the same account and one has captured the account-wide meters more recently [I>V]
+  trig: When the meters are reconciled [I>V]
+  resp: the lagging instance takes the freshest sibling's five-hour and weekly readings, whatever model each is using [I>V]
+  sib: D153
+  serves: N7
+  touches: none
+# account-limits.feature, 2026-07-03. Origin, per features/README.md: the bug
+# the owner reported, "the sidecars don't agree".
+
+D153 2026-12-01 [I] !
+  pre: a sibling instance is on a different account, even one whose five-hour window happens to reset at the same instant [I]
+  trig: When the meters are reconciled [I]
+  resp: that sibling is ignored whole and the local readings stand [I]
+  serves: N7
+  touches: D152
+
+D154 2026-12-01 [I]
+  pre: the local reading is higher than the sibling's [I]
+  trig: When the meters are reconciled [I]
+  resp: the local reading stands; reconciliation never drives a meter backwards [I]
+  sib: none -- an edge world of D152, ruled as its own wanted answer
+  serves: N7
+  touches: D152
+
+D155 2026-12-01 [I]
+  pre: a sibling's window has already rolled over [I]
+  trig: When the meters are reconciled [I]
+  resp: its reading is not treated as fresh [I]
+  sib: none -- an edge world of D152, ruled as its own wanted answer
+  serves: N7
+  touches: D152
+
+N7 2026-12-01 [I] user 5
+  need: On a subscription plan, I need to see how long I have until I hit a limit, which window is the wall, and what clearing would buy me, in plain words and at a glance, so that I can decide whether to keep going, clear, or stop. [I]
+# The need behind burn-rate, economy, statusline and account-limits (D124 to
+# D155). ccr's founding purpose, per package.json: "subscription burn-rate &
+# economy for your Claude Code sessions". The sentence is the transcriber's;
+# no interview recorded it. Weight guessed.
+
+N8 2026-12-01 [I] user 3
+  need: While Claude works, I need to see beside it what the session is doing, which tools and commands it ran and how much it has generated, so that I can follow along without scrolling the conversation. [I]
+# The need behind the feed and the transcript reader under it. Transcriber's
+# sentence; weight guessed.
+
+N9 2026-12-01 [I] user 2
+  need: Before I resume an old session, I need to know what resuming it would cost in context and whether its cache is still warm, so that I can choose between resuming and starting fresh. [I]
+# The need behind the resume advisor. Transcriber's sentence; weight guessed.
+
+N10 2026-12-01 [I] user 4
+  need: While one long operation runs and nothing new arrives, I need the dashboard to keep showing its last numbers and say how old they are, so that I never read a quiet stretch as a dead session. [I]
+# The need behind liveness. The owner's reported annoyance, quoted in the
+# feature file and features/README.md: "times out too quickly".
+
+D156 2026-12-01 [I]
+  pre: a session has run tools and commands [I]
+  trig: When the feed renders [I]
+  resp: recent tool calls are listed each with a compact argument, skills and slash commands are shown as commands, a header counts calls per tool, and rolling figures give files touched and output generated [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N8
+  touches: none
+# feed.feature, June 2026; origin per features/README.md: design, the live
+# tool and skills feed.
+
+D157 2026-12-01 [I]
+  pre: more events have happened than the feed has lines for [I]
+  trig: When the feed renders [I]
+  resp: only the most recent events are shown [I]
+  sib: none -- an edge world of D156, ruled as its own wanted answer
+  serves: N8
+  touches: D156
+
+D158 2026-12-01 [I]
+  pre: nothing has happened yet [I]
+  trig: When the feed renders [I]
+  resp: the feed output is empty [I]
+  sib: none -- an edge world of D156, ruled as its own wanted answer
+  serves: N8
+  touches: D156
+
+D159 2026-12-01 [I]
+  pre: a tool name, an argument or a command is longer than the width the feed is given [I]
+  trig: When the feed renders [I]
+  resp: every line fits that width, and what was cut ends in an ellipsis [I]
+  sib: D160
+  serves: N8
+  touches: none
+# The same Windows Terminal report as D134.
+
+D160 2026-12-01 [I] !
+  pre: the pane is wide and the argument short [I]
+  trig: When the feed renders [I]
+  resp: the argument is shown whole and no line ends in an ellipsis [I]
+  serves: N8
+  touches: D159
+
+D161 2026-12-01 [I]
+  pre: a Claude Code session transcript [I]
+  trig: When the transcript is parsed [I]
+  resp: tool calls come out as events with a compact argument and a count per tool, and slash commands and Skill invocations come out as commands [I]
+  sib: D162
+  serves: N8
+  touches: none
+# transcripts.feature, June 2026: the shared reader under the feed and the
+# resume list.
+
+D162 2026-12-01 [I] !
+  pre: the transcript holds a malformed line [I]
+  trig: When the transcript is parsed [I]
+  resp: the line is skipped, parsing does not fail, and the records after it are still read [I]
+  serves: N8
+  touches: D161
+
+D163 2026-12-01 [I]
+  trig: When the transcript is parsed [I]
+  resp: the session's title and last prompt come from the freshest markers, and its branch and working directory are read [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N8 N9
+  touches: none
+
+D164 2026-12-01 [I]
+  trig: When the transcript is parsed [I]
+  resp: input and output tokens are totalled across assistant turns [I]
+  sib: D165
+  serves: N8 N9
+  touches: none
+
+D165 2026-12-01 [I] !
+  pre: one message is split across several records, each repeating its usage [I]
+  trig: When the transcript is parsed [I]
+  resp: that message's tokens are counted once [I]
+  serves: N8 N9
+  touches: D164
+
+D166 2026-12-01 [I]
+  pre: a title, a file name or a tool name carries control characters [I]
+  trig: When the transcript is parsed [I]
+  resp: no displayed field keeps a control character [I]
+  sib: none -- the entry is itself the failure case, hostile text, ruled
+  serves: N8
+  touches: none
+
+D167 2026-12-01 [I]
+  pre: the captured snapshot names a transcript path inside Claude Code's projects directory [I]
+  trig: When the path is resolved [I]
+  resp: it is accepted [I]
+  sib: D168
+  serves: N8
+  touches: none
+
+D168 2026-12-01 [I] !
+  pre: the snapshot names a path outside the projects directory, one that climbs out of it, or a file that is not a transcript [I]
+  trig: When the path is resolved [I]
+  resp: it is rejected [I]
+  serves: N8
+  touches: D167
+
+D169 2026-12-01 [I]
+  pre: a past session with its last turn and the time since it was active [I]
+  trig: When the advisor row is built [I]
+  resp: the cost is the context the last turn fed back, as a share of the model's window, with the cache marked warm or cold by age [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N9
+  touches: none
+# resume.feature, June 2026; origin per features/README.md: design, a
+# resume-cost advisor and not a picker.
+
+D170 2026-12-01 [I]
+  trig: When the advisor renders [I]
+  resp: sessions are listed with their cost columns, selection is left to Claude Code's own resume, and no share of the rate-limit window is claimed [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N9
+  touches: none
+
+D171 2026-12-01 [I]
+  pre: a session's context is near the window's end [I]
+  trig: When the advisor renders [I]
+  resp: the row is flagged as near a clear [I]
+  sib: none -- an edge world of D170, ruled as its own wanted answer
+  serves: N9
+  touches: D170
+
+D172 2026-12-01 [I]
+  pre: the current project has no sessions to list [I]
+  trig: When the advisor renders [I]
+  resp: the output suggests widening to all projects [I]
+  sib: none -- an edge world of D170, ruled as its own wanted answer
+  serves: N9
+  touches: D170
+
+D173 2026-12-01 [I>V]
+  pre: the status snapshot has not been updated for minutes and no exit sentinel is present [I>V]
+  trig: When the sidecar renders [I>V]
+  resp: the dashboard stays with its last-known numbers; the age of the snapshot alone never blanks the screen or claims the session ended [I>V]
+  sib: D174
+  serves: N10
+  touches: none
+# liveness.feature, June 2026. The owner's reported bug, quoted in the file:
+# "times out too quickly". The file's stated principle: the cadence of status
+# updates is not a liveness signal.
+
+D174 2026-12-01 [I] !
+  pre: the exit sentinel is present [I]
+  trig: When the sidecar renders [I]
+  resp: the screen says the session ended and the live meters are gone; the sentinel is the only signal that means ended [I]
+  serves: N10
+  touches: D173
+
+D175 2026-12-01 [I]
+  pre: the snapshot is older than the staleness threshold [I]
+  trig: When the sidecar renders [I]
+  resp: a dim note saying how long ago it was updated is appended and the dashboard stays [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N10
+  touches: none
+
+D176 2026-12-01 [I]
+  pre: the staleness threshold is set higher through its environment variable [I]
+  trig: When the sidecar renders [I]
+  resp: no note is shown until that threshold is passed [I]
+  sib: none -- an edge world of D175, ruled as its own wanted answer
+  serves: N10
+  touches: D175
+
+D177 2026-12-01 [I]
+  trig: When the sidecar decides whether to show the ended screen [I]
+  resp: it uses only the exit sentinel and the snapshot's age, and never inspects a process tree [I]
+  sib: none -- the entry is itself a refusal, ruled
+  serves: N10
+  touches: none
+
+N11 2026-12-01 [I] user 4
+  need: On a machine where the tmux launcher cannot run, native Windows and the VS Code terminal, I need `ccr` to give me Claude Code and the live sidecar side by side with nothing else to install or configure, so that ccr works wherever I run Claude Code. [I]
+# The need behind the Windows fast release and the VS Code path. SPEC.md's
+# stated goal: launch a live side-by-side sidecar on native Windows without
+# WSL and without breaking the zero-dependency, no-config-mutation contract.
+# SPEC.md is historical; the acceptance criteria its @AC tags name are the
+# record transcribed here. Transcriber's sentence; weight guessed.
+
+N12 2026-12-01 [I] user 5
+  need: I need ccr never to change Claude Code's own configuration or credentials, so that trying ccr, or removing it, leaves my Claude Code exactly as it was. [I]
+# ccr's standing contract (SPEC.md's scope line, README): no file under
+# Claude Code's configuration directory is mutated; the status line is
+# injected per launch. Transcriber's sentence; weight guessed.
+
+D178 2026-12-01 [I]
+  pre: native Windows with Node, Claude Code and Windows Terminal on the path [I]
+  trig: When `ccr` is run bare [I]
+  resp: one Windows Terminal window opens with two panes, Claude Code on the left started with a temporary settings file and the sidecar on the right at about a third of the width or the share its environment variable sets, both given the same state directory, and the process exits zero [I]
+  sib: D179
+  serves: N11
+  touches: none
+# windows-launcher.feature, 2026-06-25; SPEC.md acceptance criterion 8.2,
+# tagged @AC2 in the file.
+
+D179 2026-12-01 [I] !
+  pre: a stale exit sentinel is left in the state directory [I]
+  trig: When `ccr` is run [I]
+  resp: the sentinel is removed before the panes start and the state directory is ensured to exist [I]
+  serves: N11
+  touches: D178
+
+D180 2026-12-01 [I]
+  pre: ccr is run from some directory, including one whose name holds a percent sign or a backtick [I]
+  trig: When `ccr` is run [I]
+  resp: both panes start in that directory and it is recorded as the launch directory [I]
+  sib: D181
+  serves: N11
+  touches: none
+# @AC10. The backtick and percent cases were measured on Windows with
+# scripts/probe-wt.js, per the feature file.
+
+D181 2026-12-01 [I] !
+  pre: the directory is one Windows Terminal cannot be given: it holds a semicolon, is longer than the terminal accepts, or is a network path [I]
+  trig: When `ccr` is run [I]
+  resp: the launch still proceeds with no starting directory, the error stream names the actual reason and offers the one remedy that exists for a network path, and no launch directory is recorded [I]
+  serves: N11
+  touches: D180
+
+D182 2026-12-01 [I]
+  pre: the profile switcher is on the path and the named profile exists [I]
+  trig: When `ccr` is run with a profile name [I]
+  resp: Claude Code is started through the switcher for that profile, and the launch takes a slot like a bare one [I]
+  sib: D183
+  serves: N11
+  touches: none
+# @AC6, SPEC.md criterion 8.6.
+
+D183 2026-12-01 [I] !
+  pre: the profile does not exist, the switcher is missing, or the name holds characters outside letters, digits, dot, underscore and hyphen [I]
+  trig: When `ccr` is run with that profile name [I]
+  resp: the error stream says what is wrong, listing the available profiles or the allowed characters, the process exits non-zero, and nothing is spawned [I]
+  serves: N11
+  touches: D182
+
+D184 2026-12-01 [I]
+  pre: the node path, the ccr script, the state directory, the settings file and the sidebar share are known [I]
+  trig: When the Windows Terminal arguments are built [I]
+  resp: the first pane is a new tab running Claude Code, a vertical split follows at the sidebar share, the pane separator is its own token, each pane's command sets the state directory for itself, the launch targets the current window, the sidecar sweeps closed at session end, and the first pane writes the exit sentinel after Claude exits [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N11
+  touches: none
+# wt-args-builder.feature, 2026-06-25; @AC9, the pure launch logic that
+# SPEC.md criterion 8.9 says gets unit coverage.
+
+D185 2026-12-01 [I]
+  pre: Windows Terminal is not on the path [I]
+  trig: When it is looked for [I]
+  resp: the answer is none, with no error raised [I]
+  sib: none -- an edge world of D184, ruled as its own wanted answer
+  serves: N11
+  touches: D184
+
+D186 2026-12-01 [I]
+  trig: When the Windows Terminal arguments are built [I]
+  resp: the settings file is passed by its path and no inline settings appear on the command line [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N11 N12
+  touches: none
+
+D187 2026-12-01 [I]
+  trig: When `ccr` is run [I]
+  resp: a temporary settings file carrying a command-type status line is written and passed to Claude Code, its command naming node and the ccr script by path [I]
+  sib: D188
+  serves: N12
+  touches: none
+# statusline-injection.feature, 2026-06-25; @AC8, SPEC.md criterion 8.8.
+
+D188 2026-12-01 [I] !
+  pre: a snapshot of Claude Code's configuration directory is taken before launch [I]
+  trig: When `ccr` is run and the window later closes [I]
+  resp: no file under that directory has changed; credentials and profile links are untouched [I]
+  serves: N12
+  touches: D187
+
+D189 2026-12-01 [I]
+  trig: When the window closes [I]
+  resp: the temporary settings file is removed, best effort [I]
+  sib: none -- an edge world of D187, ruled as its own wanted answer
+  serves: N12
+  touches: D187
+
+D190 2026-12-01 [I]
+  pre: native Windows with Node, ccr and Windows Terminal present [I]
+  trig: When `ccr doctor` is run [I]
+  resp: it reports node, ccr on the path and Windows Terminal as the sidecar host, reports the profile switcher as optional, and says nothing about needing the Linux subsystem [I]
+  sib: D191
+  serves: N11
+  touches: none
+# doctor-windows.feature, 2026-06-25; @AC1, SPEC.md criterion 8.1.
+
+D191 2026-12-01 [I] !
+  pre: Windows Terminal is not found [I]
+  trig: When `ccr doctor` is run [I]
+  resp: it warns, suggests the install command, and notes the command line still works [I]
+  serves: N11
+  touches: D190
+
+D192 2026-12-01 [I]
+  pre: native Windows without Windows Terminal [I]
+  trig: When `ccr` is run bare [I]
+  resp: it prints guidance to the commands that still work and to installing Windows Terminal, exits non-zero, and raises no unhandled error [I]
+  sib: none -- the entry is itself the degraded case, ruled
+  serves: N11
+  touches: none
+# fallback-no-wt.feature, 2026-06-25; @AC7, SPEC.md criterion 8.7.
+
+N13 2026-12-01 [I] user 5
+  need: The sidebar draws text that other programs and other people wrote, so I need it to hold no capability beyond drawing, never reading my keystrokes, running a command, signalling a process or blocking on a planted file, so that nothing it displays can act on my session or freeze my screen. [I]
+# The need behind every @security scenario of the sidecar. Its statement in
+# the record: sidecar-hosting.feature, "The sidecar renders untrusted blob
+# content, so it must hold no input channel — that is a structural
+# invariant, not a preference"; docs/PANE-CONTRACT.md's threat model.
+# Transcriber's sentence; weight guessed.
+
+N14 2026-12-01 [I] user 3
+  need: I need one key to move the sidebar between its views on every host ccr runs in, so that the view I want is always one press away. [I]
+# The need behind view cycling: the tmux binding, and the key reader for
+# hosts that bind no key. Transcriber's sentence; weight guessed.
+
+D193 2026-12-01 [I]
+  pre: the split window has opened and Claude writes status snapshots as it works [I]
+  trig: When the sidecar pane renders [I]
+  resp: it waits in words until the first snapshot, then draws the economy panel from the snapshot's own numbers and keeps the tool feed moving as the transcript grows [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N7 N8 N11
+  touches: none
+# sidecar-hosting.feature, 2026-06-25; @AC3 and @AC4, SPEC.md criteria 8.3
+# and 8.4.
+
+D194 2026-12-01 [I]
+  pre: Claude wrote a snapshot and then went quiet for minutes [I]
+  trig: When the sidecar redraws [I]
+  resp: the panel is still shown, with a dim note of how long ago it was updated [I]
+  sib: none -- an edge world of D193, ruled as its own wanted answer
+  serves: N10
+  touches: D193
+
+D195 2026-12-01 [I]
+  pre: the sidecar is drawing the live panel [I]
+  trig: When Claude exits and its pane drops the exit sentinel [I]
+  resp: the sidecar shows the session-ended state with no manual step [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N10 N11
+  touches: none
+# @AC5, SPEC.md criterion 8.5.
+
+D196 2026-12-01 [I]
+  pre: the tmux launcher splits the sidebar pane [I]
+  trig: When a stray scroll puts that pane into copy mode [I]
+  resp: a hook scoped to that pane alone cancels the mode at once, and the Claude pane keeps its scrollback [I]
+  sib: none -- the entry is itself the failure case, a frozen sidebar, ruled
+  serves: N10
+  touches: none
+
+D197 2026-12-01 [I]
+  pre: the tmux launcher binds the view-cycle key [I]
+  trig: When the key is pressed [I]
+  resp: the host runs ccr's own cycle command against this instance's state directory, each press recorded as one request the sidecar reads, and the sidecar reads no keystroke of its own [I]
+  sib: D198
+  serves: N13 N14
+  touches: none
+
+D198 2026-12-01 [I] !
+  pre: anything running as the user can write the state directory, and may plant a pipe where the request is read [I]
+  trig: When the view-cycle command runs or the sidecar checks for requests [I]
+  resp: no signal is sent to any process, the only thing that can change is which view is shown, and the check never blocks [I]
+  serves: N13
+  touches: D197
+# The first build signalled the sidecar by a pid read from a writable file,
+# which made the hotkey a kill primitive (reproduced, per the feature file).
+
+D199 2026-12-01 [I]
+  pre: the tmux server outlives the launcher that bound the key [I]
+  trig: When the key is pressed after the launcher has exited [I]
+  resp: the helper it runs is still there, kept inside the instance's state directory [I]
+  sib: none -- an edge world of D197, ruled as its own wanted answer
+  serves: N14
+  touches: D197
+
+D200 2026-12-01 [I]
+  pre: no sidecar is running [I]
+  trig: When the view-cycle command runs [I]
+  resp: it exits cleanly and does nothing else [I]
+  sib: none -- an edge world of D197, ruled as its own wanted answer
+  serves: N14
+  touches: D197
+
+D201 2026-12-01 [I]
+  pre: the machine has no node version manager and no node on the path [I]
+  trig: When the tmux launcher runs [I]
+  resp: it reports that node was not found, and does not abort in silence before that check [I]
+  sib: none -- the entry is itself the failure case, a silent abort, ruled
+  serves: N11
+  touches: none
+
+D202 2026-12-01 [I]
+  pre: a pipe or link is planted where the sidecar writes its heartbeat [I]
+  trig: When the sidecar beats [I]
+  resp: the beat completes without blocking and the heartbeat is a regular file again [I]
+  sib: none -- the entry is itself the failure case, a planted file, ruled
+  serves: N13
+  touches: none
+
+D203 2026-12-01 [I]
+  pre: several instances are running under tmux [I]
+  trig: When the launcher talks to tmux [I]
+  resp: each instance has its own tmux server, named from its session, so one server's death or key bindings never reach another instance [I]
+  sib: none -- the entry is itself the fix for the shared failure
+  serves: N15
+  touches: none
+# The incident of 2026-08-02, per the feature file: an agent inside one
+# instance killed the shared server and took every instance with it.
+
+D204 2026-12-01 [I]
+  pre: ccr is run inside a VS Code integrated terminal [I]
+  trig: When `ccr` is run bare [I]
+  resp: Claude starts in the current pane with a temporary settings file, a prominent banner shows the split key for the platform and the sidecar command, that command names the state directory and is copied to the clipboard, and the process exits with Claude's exit code; the hint command reprints the steps without starting Claude [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N11
+  touches: none
+# vscode-sidecar.feature, 2026-06-25; SPEC.md section ten, criteria 10.1 to
+# 10.6, all tagged @AC10 in the file.
+
+D205 2026-12-01 [I]
+  pre: this host binds no key of its own [I]
+  trig: When `ccr` is run [I]
+  resp: the sidecar command brings its own key reader and the banner names the keys that cycle the views [I]
+  sib: none -- an edge world of D204, ruled as its own wanted answer
+  serves: N11 N14
+  touches: D204
+
+D206 2026-12-01 [I]
+  trig: When Claude exits [I]
+  resp: the exit sentinel is dropped in the state directory and the temporary settings file is removed [I]
+  sib: none -- an edge world of D204, ruled as its own wanted answer
+  serves: N11
+  touches: D204
+
+D207 2026-12-01 [I]
+  pre: a live sidecar is already attached to the state directory [I]
+  trig: When `ccr` is run again [I]
+  resp: a short note says the attached sidecar picks the session up, with no banner and nothing copied [I]
+  sib: D208
+  serves: N11
+  touches: none
+
+D208 2026-12-01 [I] !
+  pre: the sidecar's heartbeat has stopped beating [I]
+  trig: When `ccr` is run [I]
+  resp: the split banner is shown as on a first launch; a stale heartbeat never suppresses it [I]
+  serves: N11
+  touches: D207
+
+D209 2026-12-01 [I]
+  pre: a sidecar is running and a newer one claims the same state directory [I]
+  trig: When the older one notices [I]
+  resp: it paints a hand-off note and exits, leaving the newer one's heartbeat in place [I]
+  sib: none -- an edge world of D207, ruled as its own wanted answer
+  serves: N11
+  touches: D207
+
+D210 2026-12-01 [I]
+  pre: the profile switcher is on the path and the named profile exists [I]
+  trig: When `ccr` is run with a profile name [I]
+  resp: Claude starts through the switcher for that profile and inherits the instance's state directory, so two accounts running at once never write into each other's state [I]
+  sib: D211
+  serves: N11 N15
+  touches: none
+
+D211 2026-12-01 [I] !
+  pre: the named profile does not exist [I]
+  trig: When `ccr` is run with that name [I]
+  resp: the error stream says the profile was not found and no Claude process is started [I]
+  serves: N11
+  touches: D210
+
+D212 2026-12-01 [I]
+  pre: the sidecar is started with a key reader [I]
+  trig: When the cycle key is pressed, once or in a burst, in any encoding a terminal sends it [I]
+  resp: the sidebar is asked to advance one view per press, none collapsed [I]
+  sib: D213
+  serves: N14
+  touches: none
+# sidecar-hotkeys.feature. Its own header: a DRAFT of 2026-08-05, written
+# from a build ruling rather than a scope interview, awaiting the owner's
+# review of the text.
+
+D213 2026-12-01 [I] !
+  trig: When a key the sidebar does not own is pressed [I]
+  resp: the sidebar is not asked to advance [I]
+  serves: N14
+  touches: D212
+
+D214 2026-12-01 [I]
+  pre: the sidecar is started with a key reader [I]
+  trig: When the panel starts [I]
+  resp: its input is closed; the key reader is a separate process and the panel never receives the terminal's input [I]
+  sib: none -- the entry is itself a refusal, ruled
+  serves: N13
+  touches: none
+
+D215 2026-12-01 [I]
+  pre: the key reader has put the terminal in raw mode [I]
+  trig: When the panel stops, by an interrupt, by itself, or by failing to start [I]
+  resp: the terminal is taken out of raw mode on every one of those exits [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N14
+  touches: none
+
+D216 2026-12-01 [I]
+  pre: standard input is not a terminal [I]
+  trig: When the sidecar is started with a key reader [I]
+  resp: the panel still runs and raw mode is never asked for [I]
+  sib: none -- an edge world of D215, ruled as its own wanted answer
+  serves: N14
+  touches: D215
+
+D217 2026-12-01 [I]
+  pre: the sidecar is asked to open on a given view [I]
+  trig: When it draws its first frame [I]
+  resp: that view is the one drawn [I]
+  sib: D218
+  serves: N14
+  touches: none
+
+D218 2026-12-01 [I] !
+  pre: the view asked for is not a view index [I]
+  trig: When ccr is run [I]
+  resp: it exits with a usage error naming the view flag, and no panel is started [I]
+  serves: N14
+  touches: D217
+
+N15 2026-12-01 [I] user 5
+  need: I need to run several ccr instances at once, each in its own terminal, with a second launch never disturbing the first and each one easy to tell apart and to address, so that I can work in many repositories and accounts side by side. [I]
+# The need behind the instance slots and the instance layout. The fence's
+# vision line, confirmed by the owner on 2026-08-06: "a second `ccr` must
+# never destroy the first's session". Its origin: a macOS beta tester who
+# could not have two ccr instances up at once (instance-slots.feature).
+# Transcriber's sentence; weight guessed.
+
+D219 2026-12-01 [I]
+  pre: zero or more ccr instances are already running [I]
+  trig: When a bare ccr picks its namespace [I]
+  resp: it takes the lowest free slot, with that slot's own state directory and its own session name, the first slot keeping the historical session name [I]
+  sib: D220
+  serves: N15
+  touches: none
+# instance-slots.feature. Reported by a macOS beta tester, per the file's
+# header: a second bare launch killed the first's session and shared its
+# state.
+
+D220 2026-12-01 [I] !
+  pre: two launchers start together against the same free slot, or against the slot of a session that has ended [I]
+  trig: When both pick a namespace [I]
+  resp: they take different slots; a slot is reserved exclusively whether it is free or being reused [I]
+  serves: N15
+  touches: D219
+
+D221 2026-12-01 [I]
+  pre: a session is live, even with its sidebar closed, or detached with only its sidebar beating, or still starting with no sidebar yet [I]
+  trig: When a bare ccr picks its namespace [I]
+  resp: that slot counts as held and the new launch steps past it [I]
+  sib: D222
+  serves: N15
+  touches: none
+
+D222 2026-12-01 [I] !
+  pre: a slot's session has ended, whether its sidebar is still attached or the whole instance is gone [I]
+  trig: When a bare ccr picks its namespace [I]
+  resp: the slot is free again and is reused; an attached sidebar's heartbeat is left untouched and the caller is told one is attached [I]
+  serves: N15
+  touches: D221
+
+D223 2026-12-01 [I]
+  pre: a slot's directory has been replaced with a link [I]
+  trig: When a bare ccr picks its namespace [I]
+  resp: that slot is skipped and the link's target is untouched [I]
+  sib: none -- the entry is itself the failure case, a planted link, ruled
+  serves: N13 N15
+  touches: none
+
+D224 2026-12-01 [I>V]
+  pre: a session holds a slot [I>V]
+  trig: When ccr picks its namespace for a named profile [I>V]
+  resp: the profile launch takes a slot like any other [I>V]
+  sib: none -- the feature file states no failure case for it
+  serves: N15
+  touches: none
+# Ruled 2026-08-06, the profiles-removal ruling, per the feature file: the
+# per-profile namespace had let two launches of one profile kill each other.
+
+D225 2026-12-01 [I]
+  pre: the user has set the state directory or the session name through the environment [I]
+  trig: When a bare ccr picks its namespace [I]
+  resp: no slot is assigned; an explicit choice outranks an automatic one [I]
+  sib: none -- an edge world of D224, ruled as its own wanted answer
+  serves: N15
+  touches: D224
+
+D226 2026-12-01 [I>V]
+  pre: every slot is held by a live session [I>V]
+  trig: When a bare ccr picks its namespace [I>V]
+  resp: the launch is refused [I>V]
+  sib: none -- the entry is itself the failure case, no slot left, ruled
+  serves: N15
+  touches: none
+# Ruled 2026-08-06, per the feature file: refusal replaces the old fallback
+# to the shared container, which was the reported bug.
+
+D227 2026-12-01 [I]
+  pre: the tmux launcher resolves a bare launch [I]
+  trig: When it reads its namespace [I]
+  resp: the session name and the state directory come from two environment variables and the socket name follows the session name; the launcher needs no knowledge of slots [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N15
+  touches: none
+
+D228 2026-12-01 [I]
+  pre: two slots are on the same account and one has captured the account-wide meters more recently [I]
+  trig: When the first slot's meters are reconciled from disk [I]
+  resp: it takes the fresher reading [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N7 N15
+  touches: none
+
+D229 2026-12-01 [I>V]
+  pre: a bare launch from a directory [I>V]
+  trig: When ccr launches [I>V]
+  resp: the instance's name is the repository directory's name, or the working directory's name outside a repository [I>V]
+  sib: D230
+  serves: N15
+  touches: none
+# instance-naming.feature, scoped 2026-08-06 in the instance layout
+# interview; the fence was confirmed by the owner that day.
+
+D230 2026-12-01 [I>V] !
+  pre: the directory's name holds characters outside letters, digits, dot, underscore and hyphen [I>V]
+  trig: When ccr launches [I>V]
+  resp: each such character becomes a dash, and a name with nothing legal left falls back to the slot number [I>V]
+  serves: N13 N15
+  touches: D229
+# The mapping is load-bearing for security, per the feature file: the name
+# reaches the terminal title inside an escape sequence.
+
+D231 2026-12-01 [I>V]
+  pre: a live instance already has the name the new launch would derive [I>V]
+  trig: When ccr launches [I>V]
+  resp: the new name takes the lowest numeric suffix free among all live names, never the slot number, and suffixes run on past nine [I>V]
+  sib: D232
+  serves: N15
+  touches: none
+
+D232 2026-12-01 [I>V] !
+  pre: the instance that held a name has exited [I>V]
+  trig: When ccr launches from a directory of that name [I>V]
+  resp: the name is free again and is taken without a suffix [I>V]
+  serves: N15
+  touches: D231
+
+D233 2026-12-01 [I>V]
+  pre: the user passes a name with the name flag [I>V]
+  trig: When ccr launches [I>V]
+  resp: the name is taken as given, and a bare positional beside it still names a profile [I>V]
+  sib: D234
+  serves: N15
+  touches: none
+
+D234 2026-12-01 [V] !
+  pre: the explicit name holds an illegal character, or is already the name of a live instance [V]
+  trig: When ccr launches [V]
+  resp: the launch fails with a message naming the allowed characters or the live instance; an explicit name is rejected, never mapped or suffixed [V]
+  serves: N15
+  touches: D233
+# Ruled 2026-08-06, the owner's words in the feature file: "refuse makes the
+# most sense".
+
+D235 2026-12-01 [I>V]
+  pre: an instance launched with or without a profile and with or without an explicit name [I>V]
+  trig: When the terminal title is composed [I>V]
+  resp: the title is the instance's name, prefixed by the profile and a slash when there is one, also when the namespace was set through the environment [I>V]
+  sib: D236
+  serves: N15
+  touches: none
+# instance-identity.feature, scoped 2026-08-06. Three surfaces, three jobs,
+# ruled together: the title is the tab's address.
+
+D236 2026-12-01 [I>V] !
+  pre: the session has changed directory into another repository [I>V]
+  trig: When the title is observed afterwards [I>V]
+  resp: it is unchanged; the title is never retitled mid-session [I>V]
+  serves: N15
+  touches: D235
+
+D237 2026-12-01 [V]
+  pre: an instance with a name, working in a repository [V]
+  trig: When the status line renders [V]
+  resp: the line begins with the name, an at sign and the repository the session is in now, following a move mid-session; outside a repository the location is the directory [V]
+  sib: D238
+  serves: N15
+  touches: none
+# The owner's words, in the feature file: "at the bottom makes the most
+# sense, because that's where someone is typing and knowing which session
+# they are in reduces errors." The at sign: "so it's clear instance vs
+# directory."
+
+D238 2026-12-01 [I>V] !
+  pre: the location is the same as the name [I>V]
+  trig: When the status line renders [I>V]
+  resp: the name is shown once and the pair is not repeated [I>V]
+  serves: N15
+  touches: D237
+# Ruled 2026-08-06, per the feature file.
+
+D239 2026-12-01 [I>V]
+  pre: the binding window is close to its limit [I>V]
+  trig: When the status line renders [I>V]
+  resp: the imminent-limit marker comes before the identity [I>V]
+  sib: none -- an edge world of D237, ruled as its own wanted answer
+  serves: N15
+  touches: D237
+
+D240 2026-12-01 [I>V]
+  pre: the name is too long for the line [I>V]
+  trig: When the status line renders [I>V]
+  resp: the name is shortened with an ellipsis the same way every render, and the repository stays whole [I>V]
+  sib: none -- an edge world of D237, ruled as its own wanted answer
+  serves: N15
+  touches: D237
+# Marquee scrolling and alternate flashing were rejected (the fence, roads
+# not taken).
+
+D241 2026-12-01 [I>V]
+  pre: an instance with a name [I>V]
+  trig: When its sidebar draws [I>V]
+  resp: the sidebar shows that name [I>V]
+  sib: none -- the feature file states no failure case for it
+  serves: N15
+  touches: none
+
+D242 2026-12-01 [I>V]
+  pre: zero or more instances are live, including one of the same profile [I>V]
+  trig: When ccr launches, bare or with a profile [I>V]
+  resp: the new instance's state lives in its own owner-only slot directory under the instances container, a profile launch is an instance like any other, and the instances already live stay live [I>V]
+  sib: D243
+  serves: N15
+  touches: none
+# instance-lifecycle.feature, scoped 2026-08-06. Ruled that day: there is no
+# profiles tree; instances are ephemeral.
+
+D243 2026-12-01 [V] !
+  pre: the largest allowed number of instances is already live [V]
+  trig: When a bare ccr launches [V]
+  resp: the launch fails saying every slot is in use [V]
+  serves: N15
+  touches: D242
+# Ruled 2026-08-06: refusal replaces the fall-back to the shared home. The
+# cap is the account meter merge's sibling limit (the fence, roads not
+# taken: a larger cap).
+
+D244 2026-12-01 [I>V]
+  pre: one slot below the cap is still free [I>V]
+  trig: When a bare ccr launches [I>V]
+  resp: it takes that last slot [I>V]
+  sib: none -- an edge world of D242, ruled as its own wanted answer
+  serves: N15
+  touches: D242
+
+D245 2026-12-01 [I>V]
+  pre: an instance's session has ended, politely or by being killed [I>V]
+  trig: When the session ends, or at the next launch for a killed one [I>V]
+  resp: the instance's directory is deleted and the account's burn history is still present [I>V]
+  sib: D246
+  serves: N15
+  touches: none
+# The fence: instances are "literally deleted after exiting".
+
+D246 2026-12-01 [I>V] !
+  pre: a live instance's heartbeat has been silent for a long time while its recorded process still exists [I>V]
+  trig: When a bare ccr launches [I>V]
+  resp: that instance's directory is untouched; deletion needs a dead process, never a quiet heartbeat [I>V]
+  serves: N15
+  touches: D245
+
+D247 2026-12-01 [I>V]
+  pre: two instances run on the same account [I>V]
+  trig: When one redraws its sidebar [I>V]
+  resp: it shows its own context and cost and the account-wide meter the other has moved; panels are per instance, the account meters shared [I>V]
+  sib: none -- the feature file states no failure case for it
+  serves: N7 N15
+  touches: none
+
+D248 2026-12-01 [I>V]
+  pre: a user settings file with known contents [I>V]
+  trig: When a bare ccr launches [I>V]
+  resp: the file is unchanged and the session is still handed the ccr status line [I>V]
+  sib: none -- the entry is itself a refusal, ruled
+  serves: N12 N15
+  touches: none
+
+D249 2026-12-01 [I>V]
+  pre: a live instance has captured a status [I>V]
+  trig: When `ccr doctor` runs [I>V]
+  resp: it reports that captured status from the instance's own slot directory [I>V]
+  sib: none -- the feature file states no failure case for it
+  serves: N15
+  touches: none
+
+D250 2026-12-01 [V]
+  pre: the ccr home is in the old layout, holding profile directories, loose droppings and burn history, or a migration was interrupted before its marker was written [V]
+  trig: When a bare ccr launches [V]
+  resp: burn history moves to the container's top level, the old profile directories and droppings are swept, every directory made is owner-only, and the layout marker is written last [V]
+  sib: D251
+  serves: N15
+  touches: none
+# instance-migration.feature, scoped 2026-08-06 and redrafted that day under
+# the profiles-removal ruling, the owner's words: "remove the unnecessary
+# directories". The fence excludes migration's removal at 1.0.0 as a future
+# release's work.
+
+D251 2026-12-01 [I>V] !
+  pre: a live instance of the old layout is running, or the home holds an entry the migration does not recognise [I>V]
+  trig: When a bare ccr launches [I>V]
+  resp: nothing is moved and the launch fails naming what must be closed or what was unexpected [I>V]
+  serves: N15
+  touches: D250
+
+D252 2026-12-01 [I>V]
+  pre: the home is already migrated, or the new status line has already written a session file at the top level [I>V]
+  trig: When a bare ccr launches [I>V]
+  resp: nothing is migrated again and what is already in place stays [I>V]
+  sib: none -- an edge world of D250, ruled as its own wanted answer
+  serves: N15
+  touches: D250
+
+D253 2026-12-01 [I>V]
+  pre: the home is in the old layout [I>V]
+  trig: When `ccr statusline` runs [I>V]
+  resp: nothing is moved; migration runs at launch only [I>V]
+  sib: none -- an edge world of D250, ruled as its own wanted answer
+  serves: N15
+  touches: D250
+
+D254 2026-12-01 [I>V]
+  pre: an older ccr wrote loose droppings into a migrated home and that session has ended [I>V]
+  trig: When a bare ccr launches [I>V]
+  resp: the droppings are swept and that session's burn history stays [I>V]
+  sib: none -- an edge world of D250, ruled as its own wanted answer
+  serves: N15
+  touches: D250
+
+D255 2026-12-01 [I>V]
+  pre: an instance has logged burn history [I>V]
+  trig: When the instance exits and its directory is deleted [I>V]
+  resp: the burn history is still in the container, and with no instance live `ccr economy` still prints the account's meters and history, with no per-instance panel [I>V]
+  sib: none -- the feature file states no failure case for it
+  serves: N7 N15
+  touches: none
+# instance-persistence.feature, scoped 2026-08-06. The split ruled: account
+# state outlives everything, instance state dies with the session.
+
+D256 2026-12-01 [V]
+  pre: an instance launched under a name, a profile and a directory [V]
+  trig: When its first status arrives carrying the session id [V]
+  resp: the account's session log maps that session to the name, the profile and the launch directory at once, and a polite exit marks the entry ended [V]
+  sib: D257
+  serves: N15
+  touches: none
+# Two-phase on the owner's words, in the feature file: "even partial
+# information allows forensic reconstruction of what happened."
+
+D257 2026-12-01 [I>V] !
+  pre: an instance died with its entry still open [I>V]
+  trig: When a launch sweeps it [I>V]
+  resp: the entry is marked swept, its ended time is the last heartbeat, and then the directory is deleted [I>V]
+  serves: N15
+  touches: D256
+
+D258 2026-12-01 [I>V]
+  pre: history from a session that ended some days ago [I>V]
+  trig: When a bare ccr launches [I>V]
+  resp: the history is kept through the thirtieth day after the session ended and is gone on the day after [I>V]
+  sib: none -- the outline's two rows are the kept case and the gone case
+  serves: N15
+  touches: none
+# The fence, roads not taken: a longer retention would outlive Claude Code's
+# own transcripts.
+
+D259 2026-12-01 [I>V]
+  pre: one or more instances are live [I>V]
+  trig: When an instance-targeted command resolves its instance [I>V]
+  resp: an explicit state directory wins, else the live instance whose launch directory contains the current directory, the longest match first, else the single live instance [I>V]
+  sib: D260
+  serves: N15
+  touches: none
+# instance-resolution.feature, scoped 2026-08-06: the resolution chain.
+
+D260 2026-12-01 [V] !
+  pre: several instances are live and nothing singles one out, including two launched from the same directory [V]
+  trig: When the command resolves its instance [V]
+  resp: it fails, lists the candidates and offers the instance flag as the way to choose [V]
+  serves: N15
+  touches: D259
+# The owner's words, in the feature file: "you list and offer the prompt,
+# because you have no idea what the user is looking for."
+
+D261 2026-12-01 [I>V]
+  pre: several instances are live [I>V]
+  trig: When an instance-targeted command runs, with or without the instance flag [I>V]
+  resp: it acts on the instance named or resolved and heads its output with that instance's name [I>V]
+  sib: D262
+  serves: N15
+  touches: none
+
+D262 2026-12-01 [I>V] !
+  pre: the name given matches no live instance, or the command is one that does not target an instance [I>V]
+  trig: When ccr runs with the instance flag [I>V]
+  resp: the command fails, naming the name as not live or the commands the flag applies to [I>V]
+  serves: N15
+  touches: D261
+
+D263 2026-12-01 [I>V]
+  pre: the state directory variable names the ccr home itself [I>V]
+  trig: When a command resolves its instance [I>V]
+  resp: the command fails, saying the home is a container and not an instance [I>V]
+  sib: none -- the entry is itself a refusal, ruled
+  serves: N13 N15
+  touches: none
+
+N16 2026-12-01 [I] user 3
+  need: I need other tools to be able to show their own status in ccr's sidebar as extra views I deliberately wire up, so that one glance covers the tools I run beside Claude Code without ccr knowing anything about them. [I]
+# The need behind external panes. docs/PANE-CONTRACT.md: a pane is a blob
+# file a producer writes and the user's configuration names; "Discovery is
+# user configuration, not convention." Transcriber's sentence; weight
+# guessed.
+
+D264 2026-12-01 [I]
+  pre: the user's configuration names a blob path [I]
+  trig: When the sidecar starts and the pane renders [I]
+  resp: one external pane joins the view cycle for that path, and the sidecar's whole acquisition is safely reading that one file: no other path, no process spawned, no database opened [I]
+  sib: none -- the entry is itself a refusal, ruled
+  serves: N13 N16
+  touches: none
+# pane-blobs.feature, 2026-08-01; the contract is docs/PANE-CONTRACT.md,
+# version one, and its ruling log.
+
+D265 2026-12-01 [I]
+  pre: a valid blob at the configured path [I]
+  trig: When the pane renders [I]
+  resp: it shows the title and tool, every row in the blob's order with its status light, the basis text unparsed, how long ago the file was written on a ladder of units, and a sparkline from a row's own values [I]
+  sib: D266
+  serves: N16
+  touches: none
+
+D266 2026-12-01 [I] !
+  pre: the blob's row list is empty, a spark value is not finite, or the blob carries fields the contract does not know [I]
+  trig: When the pane renders [I]
+  resp: the body says there are no rows, the row loses only its sparkline, and unknown fields change nothing [I]
+  serves: N16
+  touches: D265
+
+D267 2026-12-01 [I]
+  pre: one row is dark and another is off [I]
+  trig: When the pane renders [I]
+  resp: the two render differently from each other and from the healthy light, and dark is never quiet [I]
+  sib: D268
+  serves: N16
+  touches: none
+
+D268 2026-12-01 [I] !
+  pre: a row carries a status outside the closed set [I]
+  trig: When the pane renders [I]
+  resp: the row renders as dark, never healthy and never dropped [I]
+  serves: N16
+  touches: D267
+
+D269 2026-12-01 [I]
+  pre: the blob's strings embed escape and control bytes, or a field runs to hundreds of lines [I]
+  trig: When the pane renders [I]
+  resp: every field shows as inert text with control bytes stripped, the terminal receives no escape sequence from the blob, and an overlong field is clamped to its one-line cell without costing the pane its chrome [I]
+  sib: none -- the entry is itself the failure case, hostile content, ruled
+  serves: N13 N16
+  touches: none
+
+D270 2026-12-01 [I]
+  pre: the blob fails validation: a required field is missing, it says broken with no message, it carries a prototype key, or it is malformed some other way [I]
+  trig: When the pane renders and the sidecar goes on ticking [I]
+  resp: the pane shows a named invalid state with the path and no byte of the file, no shared object is altered, and every tick still completes with the economy view in the cycle [I]
+  sib: none -- the entry is itself the failure case, an invalid blob, ruled
+  serves: N13 N16
+  touches: none
+
+D271 2026-12-01 [I]
+  pre: the blob says its producer is broken and gives a message [I]
+  trig: When the pane renders [I]
+  resp: the pane shows a failure state carrying that message with the basis, and no rows, neither the blob's own nor an earlier healthy blob's [I]
+  sib: none -- the entry is itself the failure case, a broken producer, ruled
+  serves: N16
+  touches: none
+
+D272 2026-12-01 [I]
+  pre: the configured path has no file yet, holds text that does not parse, cannot be read as a regular file, is a pipe or a link, is over the size cap, or carries a version ccr does not support [I]
+  trig: When the pane renders [I]
+  resp: each case is its own named state naming the path, the pane stays in the cycle, no file content is shown, a link is never followed and a pipe never blocks the loop [I]
+  sib: none -- the entry is itself the failure cases, each one ruled
+  serves: N13 N16
+  touches: none
+
+D273 2026-12-01 [I]
+  pre: the pane showed a waiting or an error state on the last tick and a valid blob is now at the path [I]
+  trig: When the next tick renders [I]
+  resp: the pane shows the healthy view with no trace of the earlier state and no user input [I]
+  sib: none -- the feature file states no failure case for it
+  serves: N16
+  touches: none
+
+D274 2026-12-01 [I]
+  pre: the tmux host binds ccr's clear key [I]
+  trig: When the key is pressed [I]
+  resp: a confirmation is asked first, and on confirming the text typed into the Claude pane is the constant from ccr's own source followed by one submit; configuration names which key and supplies no text [I]
+  sib: D275
+  serves: N13 N14
+  touches: none
+# docs/PANE-CONTRACT.md, "Hotkeys are a host capability, never a pane
+# capability", and its ruling log, which withdrew configurable injected text.
+
+D275 2026-12-01 [I] !
+  pre: the panes have been rearranged, the captured Claude pane is gone, no pane id was captured at launch, or a blob carries a field naming a key and a command [I]
+  trig: When a host key is pressed [I]
+  resp: keystrokes go only to the pane captured at launch, a vanished pane means nothing is typed, a host with no captured pane binds no key at all, and nothing from a blob is ever typed, labelled or bound [I]
+  serves: N13
+  touches: D274
+
+D276 2026-12-01 [I]
+  pre: several blob paths are configured and the sidecar has its own views [I]
+  trig: When the user cycles the view [I]
+  resp: each external pane appears as a whole view in configuration order with its position shown, none squeezed beside another [I]
+  sib: D277
+  serves: N16
+  touches: none
+
+D277 2026-12-01 [I] !
+  pre: a blob has more rows than the pane has lines [I]
+  trig: When the pane renders [I]
+  resp: a final line says how many more rows exist and carries the worst status among the hidden ones [I]
+  serves: N16
+  touches: D276
+
+D278 2026-12-01 [I]
+  pre: no override is set [I]
+  trig: When ccr resolves its configuration path [I]
+  resp: it reads its file under the user's own configuration directory, outside the state directory ccr rewrites [I]
+  sib: D279
+  serves: N13 N16
+  touches: none
+# pane-config.feature, 2026-08-02. Its header: the contract's sentence
+# "Discovery is user configuration, not convention" left the surface unruled;
+# this feature is the ruling, expressed as behaviour.
+
+D279 2026-12-01 [I] !
+  pre: a configuration file sits in the working directory [I]
+  trig: When the sidecar loads its pane configuration [I]
+  resp: no pane from that file is configured and ccr never searches upward for one; a repository can never introduce a pane [I]
+  serves: N13 N16
+  touches: D278
+
+D280 2026-12-01 [I]
+  pre: the configuration names blob paths [I]
+  trig: When the sidecar loads its pane configuration [I]
+  resp: panes are configured in the order written, the same path twice is two panes, a relative path resolves against the configuration file's own directory, and a leading tilde means the user's home whichever separator follows [I]
+  sib: D281
+  serves: N16
+  touches: none
+
+D281 2026-12-01 [I] !
+  pre: the pane list mixes valid entries with junk, or an entry carries a prototype key [I]
+  trig: When the sidecar loads its pane configuration [I]
+  resp: only entries that are objects with a string path become panes, and no shared object is altered [I]
+  serves: N13 N16
+  touches: D280
+
+D282 2026-12-01 [I]
+  pre: the configuration file does not parse, has no pane list, or was saved in a two-byte encoding [I]
+  trig: When the sidecar loads its configuration and renders [I]
+  resp: no panes are configured, nothing is raised, the error is named for what it is, and the panel says the configuration is the problem while still showing the economy view [I]
+  sib: none -- the entry is itself the failure case, a bad configuration, ruled
+  serves: N16
+  touches: none
+
+D283 2026-12-01 [I]
+  pre: the file was saved with a byte-order mark [I]
+  trig: When the sidecar loads its pane configuration [I]
+  resp: the pane is read as normal and no error is reported [I]
+  sib: none -- an edge world of D282, ruled as its own wanted answer
+  serves: N16
+  touches: D282
+
+D284 2026-12-01 [I]
+  pre: no configuration file exists [I]
+  trig: When the sidecar loads its pane configuration [I]
+  resp: there are no panes, no error is reported, and the economy view still renders [I]
+  sib: none -- an edge world of D282, ruled as its own wanted answer
+  serves: N16
+  touches: D282
+
+D285 2026-12-01 [I]
+  pre: the configuration path is a pipe that never yields bytes [I]
+  trig: When the sidecar loads its pane configuration [I]
+  resp: loading completes without blocking and no panes are configured [I]
+  sib: none -- the entry is itself the failure case, a planted pipe, ruled
+  serves: N13
+  touches: none
+
+N17 2026-12-01 [I>V] user 5
+  need: When my sessions fan out subagents, I want to see which exist, what each is doing, and what it is costing me; orchestration must not be a black box. [I>V]
+# The root need of the subagent observability views, ratified 2026-08-23
+# (features/USER-NEEDS-subagent-views-2026-08-23.md, its N1, weight five).
+# That ledger's own N2, N3, N4, N7, N11 and N15 hang under it: alive or done
+# at a glance, current activity, per-agent accounting, no cycling overload,
+# verbatim words, a spawn seen within a tick. N1 of this docket (2026-10-29)
+# extends the same roster to children it could not count.
+
+N18 2026-12-01 [I>V] agent-consumer 3
+  need: My tools and agents need the same facts I see, readable by machine, read-only for now; a dead panel must never cost me the facts, only the glance. [I>V]
+# The archived ledger's N5 and N10, with N13 (the debug flag) under it;
+# ratified 2026-08-23.
+
+N19 2026-12-01 [I>V] operator 4
+  need: When Claude Code changes or silences a channel, my views should degrade honestly and never lie; tomorrow's Claude Code must not wedge today's view or fabricate a roster. [I>V]
+# The archived ledger's N8 and N14, with N9 and N12 (nothing persisted, no
+# maintenance) under it; ratified 2026-08-23.
+
+D286 2026-12-01 [V]
+  pre: a session has spawned subagents, some of them by other subagents [V]
+  trig: When the sidecar renders the subagents view [V]
+  resp: the view is a flat roster, one block per agent with its type, task, age and token count and an activity line under it, a new spawn shown within one redraw tick, and a nested agent holding its own block with a prefix tying it to its parent [V]
+  sib: D287
+  serves: N17
+  touches: none
+# subagents-view.feature, scoped 2026-08-23 and confirmed by the owner. The
+# file's header carries the rulings in the interviewer's shorthand (R10 to
+# R39). The roster shape was chosen over auto-detail, the owner: "risky
+# because user [may] experience FOMO", and over a bare roster: "barely tells
+# you more than what claude code tells you now".
+
+D287 2026-12-01 [I>V] !
+  pre: the session has spawned no subagents [I>V]
+  trig: When the sidecar renders the subagents view [I>V]
+  resp: the view says there are no subagents and draws no blocks [I>V]
+  serves: N17
+  touches: D286
+
+D288 2026-12-01 [V]
+  pre: Claude dispatched an agent with a description and a long prompt [V]
+  trig: When the block renders [V]
+  resp: the task column carries the dispatch description, Claude's own words [V]
+  sib: D289
+  serves: N17
+  touches: none
+# R10, amended by the owner on 2026-09-02 (the feature file's header; the
+# fence's Sanctioned changes): the words are the description, not the prompt.
+
+D289 2026-12-01 [I>V] !
+  pre: the dispatch has no description, or neither description nor prompt [I>V]
+  trig: When the block renders [I>V]
+  resp: the task column takes the head of the prompt on one row within the pane, or the agent's type alone [I>V]
+  serves: N17
+  touches: D288
+
+D290 2026-12-01 [I>V]
+  pre: an agent has written words [I>V]
+  trig: When the block renders [I>V]
+  resp: the activity line quotes its latest words and marks how old they are [I>V]
+  sib: D291
+  serves: N17
+  touches: none
+
+D291 2026-12-01 [I>V] !
+  pre: the agent has written no words yet [I>V]
+  trig: When the block renders [I>V]
+  resp: the activity line names its latest tool call, or a quiet placeholder when there is none; no words are invented [I>V]
+  serves: N17
+  touches: D290
+
+D292 2026-12-01 [I>V]
+  pre: there are more agents than roster slots [I>V]
+  trig: When the view renders [I>V]
+  resp: live agents own the slots first, finished agents fill only what is left, newest completion first, and a line counts the agents beyond the slots [I>V]
+  sib: none -- the feature file states no failure case for it
+  serves: N17
+  touches: none
+# R15; the leftover order was ruled by the owner on 2026-08-24, per the
+# feature file's header.
+
+D293 2026-12-01 [I>V]
+  pre: live agents remain beyond the slots [I>V]
+  trig: When the overflow line renders [I>V]
+  resp: it names the live work among the agents it counts [I>V]
+  sib: none -- an edge world of D292, ruled as its own wanted answer
+  serves: N17
+  touches: D292
+
+D294 2026-12-01 [I>V]
+  pre: a finished agent's completion carries Claude's own timestamp [I>V]
+  trig: When that time is far enough in the past [I>V]
+  resp: the block leaves the roster by itself, keyed to that timestamp and never to when ccr saw it [I>V]
+  sib: D295
+  serves: N17
+  touches: none
+
+D295 2026-12-01 [I>V] !
+  pre: a completion carries no timestamp, or a resumed session's transcript holds completions from days ago [I>V]
+  trig: When the roster derives [I>V]
+  resp: an unstamped finish stays until the session ends, and ancient finishes never reappear [I>V]
+  serves: N17
+  touches: D294
+
+D296 2026-12-01 [I>V]
+  pre: Claude recorded an agent's death as a failure with a reason [I>V]
+  trig: When the block renders [I>V]
+  resp: the block shows a failure state carrying that reason, never the done mark [I>V]
+  sib: none -- the entry is itself the failure case, a crashed agent, ruled
+  serves: N17
+  touches: none
+
+D297 2026-12-01 [I>V]
+  pre: agents are live and the session is alive [I>V]
+  trig: When the transcript produces nothing new for the staleness interval [I>V]
+  resp: the view marks its facts stale, says how stale, and keeps each block's last known words [I>V]
+  sib: D298
+  serves: N17 N19
+  touches: none
+# R22; the interval is a builder-tunable constant.
+
+D298 2026-12-01 [V] !
+  pre: the view has gone stale [V]
+  trig: When the transcript produces a new event [V]
+  resp: the staleness mark is gone within one redraw tick and the blocks resume live words [V]
+  serves: N17 N19
+  touches: D297
+# Recovery was bound on the owner's ruling of 2026-08-24, per the header.
+
+D299 2026-12-01 [I>V]
+  pre: the subagents view is showing [I>V]
+  trig: When the session exits and drops its sentinel [I>V]
+  resp: the panel shows the session-ended screen like any other view [I>V]
+  sib: none -- an edge world of D297, ruled as its own wanted answer
+  serves: N17
+  touches: D297
+
+D300 2026-12-01 [I>V]
+  pre: an agent's latest words contain terminal escape sequences [I>V]
+  trig: When the block renders [I>V]
+  resp: the words appear as plain inert text and the panel redraws normally afterwards [I>V]
+  sib: none -- the entry is itself the failure case, hostile text, ruled
+  serves: N13 N17
+  touches: none
+
+D301 2026-12-01 [V]
+  pre: an agent's latest words quote something shaped like a secret [V]
+  trig: When the block renders [V]
+  resp: those exact characters appear whole and unmasked [V]
+  sib: none -- the entry is itself a refusal, masking, ruled
+  serves: N17
+  touches: none
+# Pinned directly on the owner's ruling of 2026-08-24; the archived ledger's
+# N11: "Masking would be false comfort."
+
+D302 2026-12-01 [I>V]
+  pre: several ccr instances each have their own fan-out [I>V]
+  trig: When one instance's sidecar renders the subagents view [I>V]
+  resp: every block on it belongs to that instance's own session [I>V]
+  sib: none -- the feature file states no failure case for it
+  serves: N15 N17
+  touches: none
+
+D303 2026-12-01 [I>V]
+  pre: the built-in views and any optional or external ones [I>V]
+  trig: When the cycle key walks the views from the economy panel [I>V]
+  resp: the order is the git pane, the feed, then subagents, and an optional view always follows the built-ins [I>V]
+  sib: none -- the feature file states no failure case for it
+  serves: N14 N17
+  touches: none
+# The archived ledger's N7: fourth position, built-ins first, no new keys.
+
+D304 2026-12-01 [I>V]
+  pre: the pane is rendering a session's fan-out [I>V]
+  trig: When `ccr subagents` runs for that instance [I>V]
+  resp: the reading reports every fact the pane shows for every agent, the same staleness, and the same retirements [I>V]
+  sib: D305
+  serves: N18
+  touches: none
+# subagent-mirror.feature, scoped 2026-08-23. R12: the door is a command,
+# not a file in the state directory.
+
+D305 2026-12-01 [I>V] !
+  pre: the session has spawned no subagents [I>V]
+  trig: When `ccr subagents` runs [I>V]
+  resp: it exits zero with an empty roster [I>V]
+  serves: N18
+  touches: D304
+
+D306 2026-12-01 [I>V]
+  pre: any live instance [I>V]
+  trig: When `ccr subagents` runs, any number of times [I>V]
+  resp: nothing is written into that instance's state directory [I>V]
+  sib: none -- the entry is itself a refusal, writing, ruled
+  serves: N18
+  touches: none
+
+D307 2026-12-01 [I>V]
+  pre: several instances are live [I>V]
+  trig: When `ccr subagents` runs with the instance flag [I>V]
+  resp: the output begins with the name it resolved [I>V]
+  sib: D308
+  serves: N15 N18
+  touches: none
+
+D308 2026-12-01 [I>V] !
+  pre: the instance named does not exist [I>V]
+  trig: When `ccr subagents` runs with the instance flag [I>V]
+  resp: it exits non-zero and the error stream names the flag and the failure [I>V]
+  serves: N15 N18
+  touches: D307
+
+D309 2026-12-01 [I>V]
+  pre: several live instances each hold a fan-out [I>V]
+  trig: When `ccr subagents` runs in its aggregate mode [I>V]
+  resp: the reading holds every instance's roster, each labelled with its instance's name [I>V]
+  sib: none -- the feature file states no failure case for it
+  serves: N18
+  touches: none
+# R40: aggregation is for the command only; panes stay own-session.
+
+D310 2026-12-01 [I>V]
+  pre: any live instance [I>V]
+  trig: When `ccr subagents` runs with the debug flag [I>V]
+  resp: the output lists every channel read and each one's last event age [I>V]
+  sib: none -- the feature file states no failure case for it
+  serves: N18 N19
+  touches: none
+# R34; the archived ledger's N13.
+
+D311 2026-12-01 [I>V]
+  pre: the transcript gains records of a shape this ccr has never seen, or records dispatches under the tool's older name [I>V]
+  trig: When the roster derives [I>V]
+  resp: unknown records contribute nothing and disturb nothing, and both tool names yield the same blocks [I>V]
+  sib: D312
+  serves: N19
+  touches: none
+# subagent-channels.feature, scoped 2026-08-23. R35: fail-open parsing.
+
+D312 2026-12-01 [I>V] !
+  pre: the transcript is mostly or wholly unrecognised [I>V]
+  trig: When the roster derives and redraws fire [I>V]
+  resp: each tick still completes on time, and the view tells the empty truth, never invented blocks [I>V]
+  serves: N19
+  touches: D311
+
+D313 2026-12-01 [I>V]
+  pre: channel reporting lives in the stale banner and the debug flag alone [I>V]
+  trig: When `ccr doctor` runs [I>V]
+  resp: its checks and output are unchanged by this feature [I>V]
+  sib: none -- the entry is itself a refusal, ruled
+  serves: N19
+  touches: none
+# R13: doctor gains nothing for channels.
+
+# The owner's directions of 2026-11-30 and 2026-12-01 that the toolchain
+# commits on the branch `abdd-toolchain` carried out, recorded here as the
+# electives they are. Each is dated the day it was written into the docket.
+
+D314 2026-12-01 [V]
+  resp: ccr's minimum Node is the `24` long-term-support line, and Node `22` is dropped [V]
+  -> means N1
+  why: the owner's direction of `2026-11-30`, "node `22` is about to be deprecated (if not already), move minimum to node `24` lts", with no need under it, recorded as such [V]
+  serves: N1
+  touches: D98
+# The floor is written as 24.16 because that is the lowest Node gherkin-trace
+# runs on (D315); the number within the line is the builder's, chosen 2026-11-30.
+
+D315 2026-12-01 [V]
+  resp: ccr switches to the full aBDD toolchain: the published gherkin-node-test package in place of the vendored copy, with docketry and gherkin-trace beside it as development dependencies, and the fixes to the feature files and their organisation that the switch calls for [V]
+  -> means N1
+  why: the owner's direction of `2026-11-30`, "switch over to full aBDD toolchain. this will include some fixes to the current feature files and directory organization", with no need under it, recorded as such [V]
+  serves: N1
+  touches: D98
+# Carried out: committed run manifests for both tiers; `npm run docket` and
+# `npm run trace`; treecontext-mcp beside gherkin-trace so it can read the
+# journal. Found on the evidence and reported to the owner, not ruled: no
+# directory change was warranted. The flat features directory with its
+# design tier already matches the sibling projects; moving the design files
+# under their product features would have made gherkin-trace link them by
+# shared small words, a false trace; the archived pair stays where D99 put it.
+
+D316 2026-12-01 [V]
+  resp: the scenarios written before this docket existed are brought under it by transcribing the rulings already on record, each scenario tagged with the entry it proves, and whatever the record does not show as ratified is marked inferred for the owner to ratify [V]
+  -> means N1
+  why: the owner's choice of `2026-12-01` among three put to them, "Transcribe the record", over a pilot of one family first and over leaving the older scenarios untagged; no need under it, recorded as such [V]
+  serves: N1
+  touches: D315
+# D103 to D313 and N6 to N19 are that transcription.

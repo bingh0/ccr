@@ -21,16 +21,19 @@ Feature: Choosing a name
   I want each instance to get a sensible name without my typing one
   So that I can tell my instances apart
 
+  @D229
   Scenario: The default name is the repository directory's name
     Given the launch directory is a git repository checked out at "~/code/gitrepo"
     When a bare ccr launches
     Then the instance's name is "gitrepo"
 
+  @D229
   Scenario: Outside a repository the working directory names the instance
     Given the launch directory "~/notes" is not inside a git repository
     When a bare ccr launches
     Then the instance's name is "notes"
 
+  @D230
   Scenario Outline: Characters outside the allowed set become dashes
     Given the launch directory's basename is "<dirname>"
     When a bare ccr launches
@@ -43,17 +46,20 @@ Feature: Choosing a name
       | ; rm -rf ~     | --rm--rf--     |
       | .hidden-file_1 | .hidden-file_1 |
 
+  @D230
   Scenario: A name with nothing legal falls back to the slot number
     Given the launch directory's basename is "###"
     And the launch takes slot 2
     When a bare ccr launches
     Then the instance's name is "2"
 
+  @D231
   Scenario: A second instance from the same repository gets a suffix
     Given a live instance named "gitrepo"
     When a bare ccr launches from another directory also named "gitrepo"
     Then the new instance's name is "gitrepo2"
 
+  @D231
   Scenario: The suffix is the lowest free among live names, not the slot number
     # The failing world: a suffix derived from the slot. With "gitrepo" on
     # slot 1 and "gatrepo" on slot 2, the new launch lands on slot 3 and a
@@ -65,6 +71,7 @@ Feature: Choosing a name
     Then the new instance takes slot 3
     And the new instance's name is "gitrepo2"
 
+  @D231
   Scenario: A generated name steps past every live name
     # "gitrepo2" here is a real directory's name, not a generated suffix. The
     # generator checks ALL live names, so the two cannot collide.
@@ -73,11 +80,13 @@ Feature: Choosing a name
     When a bare ccr launches from a directory named "gitrepo"
     Then the new instance's name is "gitrepo3"
 
+  @D231
   Scenario: Suffixes go double-digit rather than wrapping
     Given live instances named "gitrepo" and "gitrepo2" through "gitrepo9"
     When a bare ccr launches from a directory named "gitrepo"
     Then the new instance's name is "gitrepo10"
 
+  @D232
   Scenario: A dead instance's name is free again
     # Accepted consequence of ephemerality: this launch's "gitrepo" is
     # younger than the still-running "gitrepo2".
@@ -85,16 +94,19 @@ Feature: Choosing a name
     When a bare ccr launches from a directory named "gitrepo"
     Then the new instance's name is "gitrepo"
 
+  @D233
   Scenario: An explicit name is taken as given
     Given the launch directory is a git repository named "gitrepo"
     When ccr launches with --name "a-is-awesome"
     Then the instance's name is "a-is-awesome"
 
+  @D234
   Scenario: An illegal explicit name is rejected, not mapped
     When ccr launches with --name "my repo"
     Then the launch fails
     And the error reads "ccr: invalid instance name 'my repo' (allowed: letters, digits, . _ -)"
 
+  @D234
   Scenario: An explicit name colliding with a live instance is refused
     # Ruled 2026-08-06 ("refuse makes the most sense"): names must be unique
     # among live instances for -i to resolve, and an explicit name is
@@ -105,6 +117,7 @@ Feature: Choosing a name
     Then the launch fails
     And the error says "side-project" is already live
 
+  @D233
   Scenario: A bare positional stays a CCS profile even beside --name
     # The owner's own proof: launching a profile WITH a name needs two
     # values, and one positional cannot carry both. If the positional were

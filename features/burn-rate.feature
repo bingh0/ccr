@@ -11,6 +11,7 @@ Feature: Burn-rate and clear-ROI calculations across subscription plans
 
   # --- Plan-agnostic rate from the percentage meter ---
 
+  @D124
   Scenario Outline: Burn rate is derived from the plan's own percentage meter
     Given the 5h meter moved from <u0>% to <u1>% over <minutes> minutes on one model
     When the burn rate is computed
@@ -25,6 +26,7 @@ Feature: Burn-rate and clear-ROI calculations across subscription plans
 
   # --- Model scoping ---
 
+  @D125
   Scenario: Samples from a prior model do not pollute the active-model rate
     Given a sample buffer with 3 slow Sonnet samples followed by 4 fast Opus samples
     And the active model is Opus
@@ -35,6 +37,7 @@ Feature: Burn-rate and clear-ROI calculations across subscription plans
 
   # --- Gap 1: the binding window (5h vs weekly) ---
 
+  @D126
   Scenario: On a Max plan the weekly window can be the binding constraint
     Given a Max session where the 5h window is 30% used and resets in 2h00m
     And the weekly window is 92% used and resets in 4d
@@ -43,6 +46,7 @@ Feature: Burn-rate and clear-ROI calculations across subscription plans
     And the reported time-to-limit is the smaller of the two horizons
     And the screen indicates the weekly window is the wall
 
+  @D126
   Scenario: On a Pro session with only a 5h window, that window binds
     Given a Pro session where the 5h window is 60% used
     And there is no weekly rate-limit meter present
@@ -52,6 +56,7 @@ Feature: Burn-rate and clear-ROI calculations across subscription plans
 
   # --- Gap 1 continued: ROI capped at the nearest reset, whichever window ---
 
+  @D127
   Scenario: Clearing cannot buy more time than the nearest reset across both windows
     Given the 5h window resets in 2h00m and the weekly window resets in 30m
     And clearing would sharply reduce the projected burn
@@ -61,6 +66,7 @@ Feature: Burn-rate and clear-ROI calculations across subscription plans
 
   # --- ROI blow-up guard ---
 
+  @D128
   Scenario: A near-zero projected post-clear burn cannot produce absurd budget bought
     Given a calibrated context-to-burn line that extrapolates below zero at baseline
     And the current budget already outlasts the reset horizon
@@ -71,6 +77,7 @@ Feature: Burn-rate and clear-ROI calculations across subscription plans
 
   # --- Gap 2: window inference for "% of window" normalization ---
 
+  @D129
   Scenario: A lightly used session prefers the live reported window over a guess
     Given the live status reports a context_window_size of 1000000
     And the session never exceeded 150K tokens
@@ -83,6 +90,7 @@ Feature: Burn-rate and clear-ROI calculations across subscription plans
   # a 1000000 claim. A row whose maxCtx already implies the answer would pass
   # with the id unknown and certify nothing.
 
+  @D130
   Scenario Outline: Historical transcripts infer a window as a best-effort lower bound
     Given a transcript on model "<model>" whose max observed context is <maxCtx>
     When its window is inferred
@@ -98,6 +106,7 @@ Feature: Burn-rate and clear-ROI calculations across subscription plans
 
   # --- Smoothed estimator: steadier than the raw slope (chosen by backtest) ---
 
+  @D131
   Scenario: The smoothed burn rate is far steadier than the raw instantaneous slope
     Given a bursty meter series alternating fast and slow intervals
     When the smoothed rate and the raw last-interval slope are tracked across the series
@@ -105,6 +114,7 @@ Feature: Burn-rate and clear-ROI calculations across subscription plans
 
   # --- Gap 3: resets_at robustness ---
 
+  @D132
   Scenario Outline: resets_at is parsed whether epoch seconds or an ISO string
     Given a five_hour reset value of "<value>"
     When the time-to-reset is computed

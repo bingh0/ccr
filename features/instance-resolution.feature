@@ -22,12 +22,14 @@ Feature: Finding the one you meant
   I want ccr's commands to resolve the instance I meant, or say why not
   So that a panel about one instance is never read as a panel about another
 
+  @D259
   Scenario: An explicit state dir wins the resolution
     Given instance "a" is live and was launched in the current directory
     And CCR_STATE_DIR names instance "b"'s state dir
     When ccr economy resolves its instance
     Then it resolves to instance "b"
 
+  @D259
   Scenario: The instance whose launch directory contains the cwd is chosen
     Given instance "a" was launched in "~/code/app"
     And instance "b" was launched in "~/notes"
@@ -35,6 +37,7 @@ Feature: Finding the one you meant
     When ccr economy resolves its instance
     Then it resolves to instance "a"
 
+  @D259
   Scenario: The longest matching launch directory wins
     Given instance "a" was launched in "~/code"
     And instance "b" was launched in "~/code/app"
@@ -42,12 +45,14 @@ Feature: Finding the one you meant
     When ccr economy resolves its instance
     Then it resolves to instance "b"
 
+  @D259
   Scenario: A single live instance is chosen from anywhere
     Given only instance "a" is live
     And the current directory is inside no instance's launch directory
     When ccr economy resolves its instance
     Then it resolves to instance "a"
 
+  @D260
   Scenario: Several candidates and no signal lists them and refuses
     # Ruled 2026-08-06: "you list and offer the prompt, because you have no
     # idea what the user is looking for."
@@ -58,6 +63,7 @@ Feature: Finding the one you meant
     And the output lists "a" and "b"
     And the output offers -i as the way to choose
 
+  @D260
   Scenario: Two instances launched from the same directory are listed, not guessed
     # Ruled 2026-08-06 against rendered screens: the collision-suffix ruling
     # creates exactly this world (two bare launches from one repo), the
@@ -73,17 +79,20 @@ Feature: Finding the one you meant
     And the output lists "gitrepo" and "gitrepo2"
     And the output offers -i as the way to choose
 
+  @D261
   Scenario: -i selects among the live instances
     Given instances "side-project" and "main-work" are live
     When ccr economy runs with -i "side-project"
     Then the panel is headed "side-project"
 
+  @D262
   Scenario: A mistyped -i matches nothing and errors
     Given instance "side-project" is live
     When ccr economy runs with -i "side-projct"
     Then the command fails
     And the error names "side-projct" as not live
 
+  @D262
   Scenario Outline: Commands that do not target an instance refuse -i
     When ccr <command> runs with -i "side-project"
     Then the command fails
@@ -96,6 +105,7 @@ Feature: Finding the one you meant
       | statusline |
       | launch     |
 
+  @D261
   Scenario: An instance-targeted command names what it resolved to
     # The safeguard that replaced bounding names by account: the mistake a
     # user actually makes is reading the right panel about the wrong
@@ -105,6 +115,7 @@ Feature: Finding the one you meant
     When ccr economy runs
     Then the panel is headed "main-work"
 
+  @D263
   Scenario: CCR_STATE_DIR pointing at the container is refused
     Given CCR_STATE_DIR names the ccr home itself
     When ccr economy resolves its instance
