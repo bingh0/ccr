@@ -3114,3 +3114,10 @@ D316 2026-12-01 [V]
   serves: N1
   touches: D315
 # D103 to D313 and N6 to N19 are that transcription.
+
+D317 2026-12-01 [V] signs D316
+  resp: the transcription was read by the owner and stands: "it's dense and hard to read but looks generally ok" [V]
+  serves: N1
+  touches: D316
+# The owner's read of D103 to D316 and N6 to N19 on 2026-12-01. A signing,
+# not a ratification entry by entry: the slots marked inferred stay marked.
