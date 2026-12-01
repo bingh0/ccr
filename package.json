@@ -33,7 +33,7 @@
     "typecheck": "tsc --noEmit -p jsconfig.json",
     "lint": "oxlint",
     "docket": "docketry lint features/DOCKET.md --corpus features",
-    "trace": "gt refresh && gt report",
+    "trace": "node scripts/trace.js",
     "release-gate": "node scripts/release-gate.js",
     "install-hooks": "node scripts/install-hooks.js",
     "probe:wt": "node scripts/probe-wt.js",
@@ -51,8 +51,9 @@
     "@bingh/docketry": "^0.2.0",
     "@types/node": "^26.6.11",
     "gherkin-node-test": "^0.12.1",
-    "gherkin-trace": "^0.3.0",
+    "gherkin-trace": "^0.3.1",
     "oxlint": "^1.96.0",
+    "treecontext-mcp": "^0.1.0-beta.5",
     "typescript": "^7.0.2"
   }
 }
