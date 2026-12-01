@@ -29,11 +29,13 @@ Feature: What outlives the instance
   I want account history to survive and instance state to die
   So that meters and forensics work across sessions without stale state piling up
 
+  @D255
   Scenario: Burn history survives the instance that wrote it
     Given instance "a" on slot 1 has logged burn samples for session "abc123"
     When instance "a" exits and its directory is deleted
     Then the burn history for session "abc123" is still present in the container
 
+  @D256
   Scenario: The join key is written at the first status capture
     Given instance "a-is-awesome" under profile "cc1" launched in "~/code/app"
     When its first status arrives carrying session id "abc123"
@@ -42,11 +44,13 @@ Feature: What outlives the instance
       | profile    | cc1          |
       | launch dir | ~/code/app   |
 
+  @D256
   Scenario: A polite exit finalizes its own join key
     Given instance "a"'s join key for session "abc123" is open
     When instance "a" exits politely
     Then the session log's entry for "abc123" is marked ended
 
+  @D257
   Scenario: The sweep finalizes a dead instance's join key before deleting
     # The swept marker is itself forensic signal: it says this session died
     # badly, and the ended time is the last evidence available.
@@ -56,6 +60,7 @@ Feature: What outlives the instance
     And its ended time is the dead instance's last heartbeat time
     And the slot 2 instance directory is gone
 
+  @D258
   Scenario Outline: History is kept thirty days past its session's end
     Given history from a session that ended <age> days ago
     When a bare ccr launches
@@ -66,6 +71,7 @@ Feature: What outlives the instance
       | 30  | still present |
       | 31  | gone          |
 
+  @D255
   Scenario: With no instance live the account panel still prints
     Given no ccr instance is running
     And the container holds burn history from past sessions

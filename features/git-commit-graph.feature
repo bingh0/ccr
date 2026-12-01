@@ -13,6 +13,7 @@ Feature: Reading recent history
   I want the recent commits drawn with their branch structure
   So that what was finished reads the way it does in an IDE
 
+  @D113
   Scenario: A branch with no merges is drawn as one lane
     Given the branch "main" has 5 commits and no merges
     When the git pane renders
@@ -20,18 +21,21 @@ Feature: Reading recent history
     And the newest commit is on the first row
     And each commit row shows a short hash, a subject and a relative age
 
+  @D113
   Scenario: A merged side branch is drawn as a second lane
     Given the branch "main" has a side branch merged into it
     When the git pane renders
     Then the commits are drawn in 2 lanes
     And the merge commit joins the two lanes
 
+  @D115
   Scenario: A repository with no commits says so
     Given the repo has no commits
     When the git pane renders
     Then the pane shows "no commits yet"
     And the pane draws no lanes
 
+  @D114
   Scenario: More lanes than fit are collapsed and the remainder counted
     Given the history has 9 concurrent branches
     And the pane has room for 3 lanes
@@ -39,6 +43,7 @@ Feature: Reading recent history
     Then the commits are drawn in 3 lanes
     And the pane shows "6 more branches"
 
+  @D116
   Scenario Outline: A commit subject too long for the pane is shortened
     Given the pane is 40 columns wide
     And the newest commit's subject is "<subject>"

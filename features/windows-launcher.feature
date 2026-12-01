@@ -15,7 +15,7 @@ Feature: Windows native launcher
     And `claude` is resolvable on PATH
     And `wt.exe` (Windows Terminal) is resolvable on PATH
 
-  @AC2
+  @AC2 @D178
   Scenario: Bare `ccr` opens a split Windows Terminal window
     When I run "ccr"
     Then exactly one Windows Terminal window opens with two panes
@@ -30,7 +30,7 @@ Feature: Windows native launcher
   # startingDirectory (default %USERPROFILE%). The launcher already knows the
   # right answer: it records process.cwd() as the tab's launch dir. These pin
   # that the same directory also reaches the panes.
-  @AC10
+  @AC10 @D180
   Scenario: Claude Code opens in the directory ccr was launched from
     Given ccr is run from the directory "C:\work\app"
     When I run "ccr"
@@ -40,7 +40,7 @@ Feature: Windows native launcher
   # `%` is legal in a Windows path and harmless as a standalone argv token —
   # cmd never sees it. The cmd-payload validator rejects `%`, and reusing it
   # here would refuse a perfectly valid directory.
-  @AC10
+  @AC10 @D180
   Scenario: A launch directory containing a percent sign is passed through unharmed
     Given ccr is run from the directory "C:\100%done"
     When I run "ccr"
@@ -50,7 +50,7 @@ Feature: Windows native launcher
   # only quotes an argv token that contains a space. Refusing to launch over a
   # legal directory name would trade one broken launch for another, so the
   # launch proceeds and says where it landed.
-  @AC10
+  @AC10 @D181
   Scenario: A launch directory Windows Terminal cannot be given still launches
     Given ccr is run from the directory "C:\my;dir\app"
     When I run "ccr"
@@ -67,7 +67,7 @@ Feature: Windows native launcher
   # A backtick was refused for years on the theory that wt might reparse it. It
   # does not — wt is not PowerShell. The tab landed exactly where it was asked,
   # so the refusal was costing a launch that would have worked.
-  @AC10
+  @AC10 @D180
   Scenario: A launch directory containing a backtick is passed through unharmed
     Given ccr is run from the directory "C:\back`tick\app"
     When I run "ccr"
@@ -76,7 +76,7 @@ Feature: Windows native launcher
   # Past 256 characters Windows Terminal opens NO TAB AT ALL — not a tab in the
   # wrong place, no tab. That is worse than the bug `-d` exists to fix, so a
   # path that long takes the same degrade route as an unpassable character.
-  @AC10
+  @AC10 @D181
   Scenario: A launch directory too long for Windows Terminal still launches
     Given ccr is run from a directory of 300 characters
     When I run "ccr"
@@ -89,7 +89,7 @@ Feature: Windows native launcher
   # tab OPENS for a UNC directory — cmd.exe just refuses a UNC working directory
   # and starts in %SystemRoot% without a word. Unhandled, the git pane draws the
   # project's repository in full confidence for a terminal sitting in C:\Windows.
-  @AC10
+  @AC10 @D181
   Scenario: A UNC launch directory still launches, and is not passed silently
     Given ccr is run from the directory "\\server\share\app"
     When I run "ccr"
@@ -105,7 +105,7 @@ Feature: Windows native launcher
   # The message used to name `" or ;` whatever the cause, including causes that
   # are neither — a path rejected for a carriage return was told it held a
   # semicolon. It names what actually matched now.
-  @AC10
+  @AC10 @D181
   Scenario: The message names the reason this directory could not be used
     Given ccr is run from the directory "C:\my;dir\app"
     When I run "ccr"
@@ -115,20 +115,20 @@ Feature: Windows native launcher
   # src/sidecar.js launchDir() prefers the record over the pane's own cwd, so a
   # record left by whatever ran in this slot before would win outright — and the
   # git pane would describe that session's repository instead of this one's.
-  @AC10
+  @AC10 @D181
   Scenario: A directory the panes never got leaves no launch record behind
     Given ccr is run from the directory "C:\my;dir\app"
     When I run "ccr"
     Then no starting directory is given to Windows Terminal
     And no launch directory is recorded
 
-  @AC2
+  @AC2 @D178
   Scenario: The default sidecar width honors CCR_SIDEBAR_PCT
     Given the environment sets CCR_SIDEBAR_PCT to "50"
     When I run "ccr"
     Then the sidecar pane is split at approximately 50% width
 
-  @AC6
+  @AC6 @D182
   Scenario: `ccr <profile>` targets the CCS profile state dir
     Given `ccs` is resolvable on PATH
     And the CCS profile directory "~/.ccs/instances/c1" exists
@@ -137,7 +137,7 @@ Feature: Windows native launcher
     And both panes receive CCR_STATE_DIR pointing at "~/.ccr/instances/1"
     And the profile launch slots like a bare one, session "ccr"
 
-  @AC6
+  @AC6 @D183
   Scenario: Unknown CCS profile errors clearly and lists available profiles
     Given `ccs` is resolvable on PATH
     And the CCS profile directory "~/.ccs/instances/nope" does not exist
@@ -147,13 +147,14 @@ Feature: Windows native launcher
     And the process exits non-zero
     And no Windows Terminal window is opened
 
-  @AC6
+  @AC6 @D183
   Scenario: `ccr <profile>` requires ccs on PATH
     Given `ccs` is not resolvable on PATH
     When I run "ccr c1"
     Then stderr explains that `ccs` must be installed to use a profile
     And the process exits non-zero
 
+  @D183
   Scenario Outline: Invalid profile names are rejected before any spawn
     When I run "ccr <profile>"
     Then stderr reports an invalid profile name
@@ -168,6 +169,7 @@ Feature: Windows native launcher
       | name;rm      |
       | "quoted"     |
 
+  @D179
   Scenario: Stale exited sentinel is cleared before launch
     Given a stale file "exited" exists in the resolved state dir
     When I run "ccr"

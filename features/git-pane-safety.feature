@@ -19,26 +19,27 @@ Feature: Refusing to harm the sidebar
   I want a bad repository to spoil at most its own pane
   So that a glance is never the thing that breaks my session
 
-  @security
+  @security @D118
   Scenario: A commit subject carrying terminal escapes is shown as plain text
     Given the newest commit's subject contains a terminal escape sequence
     When the git pane renders
     Then the pane emits no escape sequence taken from that subject
     And the pane shows the printable characters of that subject
 
-  @security
+  @security @D118
   Scenario: A branch name carrying terminal escapes is shown as plain text
     Given the checked-out branch name contains a terminal escape sequence
     When the git pane renders
     Then the pane emits no escape sequence taken from that branch name
 
-  @security
+  @security @D119
   Scenario: A repository whose git data cannot be read degrades inside the pane
     Given the repo's git data cannot be read
     When the git pane renders
     Then the pane shows "git data unavailable"
     And cycling still reaches the economy panel
 
+  @D120
   Scenario: The repository is deleted while the pane is live
     Given the git pane is showing the repo "ccr"
     When the repo directory is deleted
@@ -46,7 +47,7 @@ Feature: Refusing to harm the sidebar
     Then the pane shows "not a git repository"
     And the sidebar redraws again on its next tick
 
-  @security
+  @security @D117
   Scenario: The pane never writes to the repository
     Given the git pane is showing the repo "ccr"
     When the git pane renders 100 times

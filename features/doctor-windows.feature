@@ -11,7 +11,7 @@ Feature: doctor Windows environment check
   Background:
     Given the platform is win32
 
-  @AC1
+  @AC1 @D190
   Scenario: doctor reports a healthy Windows setup
     Given Node 24.16+ is installed
     And `ccr` is on PATH
@@ -22,7 +22,7 @@ Feature: doctor Windows environment check
     And it reports "✓ Windows Terminal (sidecar host)"
     And the output contains no "use WSL" / "WSL-only" language
 
-  @AC1
+  @AC1 @D191
   Scenario: doctor flags missing Windows Terminal without failing the CLI
     Given `wt.exe` is not resolvable
     When I run "ccr doctor"
@@ -30,7 +30,7 @@ Feature: doctor Windows environment check
     And it suggests "winget install Microsoft.WindowsTerminal"
     And it notes the CLI still works
 
-  @AC1
+  @AC1 @D190
   Scenario: doctor reports optional ccs and existing cross-platform checks
     When I run "ccr doctor"
     Then ccs presence is reported as optional

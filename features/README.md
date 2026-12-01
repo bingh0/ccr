@@ -65,7 +65,13 @@ section "The subagent observability views" in [`OUT-OF-SCOPE.md`](OUT-OF-SCOPE.m
 The Windows fast release and the VS Code split-terminal path trace to
 [`../SPEC.md`](../SPEC.md); their scenarios are tagged `@AC#` back to the
 acceptance criteria in SPEC §8 and §10 (`@AC9` = keep-tests-green / unit
-coverage). The other features above predate that spec and carry no tags.
+coverage).
+
+Every scenario also carries a `@D<n>` tag naming the entry in
+[`DOCKET.md`](DOCKET.md) it proves. The five files scoped on 2026-10-29 were
+tagged as they were written; the older ones were tagged on 2026-12-01 against
+entries D103 to D313, which transcribe rulings already on record (the
+backport, D316). `npm run docket` lints the docket against these files.
 
 | Feature file | Tool / component | Spec | Acceptance |
 |---|---|---|---|

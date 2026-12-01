@@ -23,6 +23,7 @@ Feature: Account-wide meters agree across instances
 
   # --- The reported bug: idle profile lags the busy one ---
 
+  @D152
   Scenario: An idle profile catches up to a busier sibling on the same account
     Given the local profile last captured 5h at 15% and weekly at 18%
     And a sibling profile on the same account shows 5h at 16% and weekly at 19%
@@ -30,6 +31,7 @@ Feature: Account-wide meters agree across instances
     Then the local 5h meter reads 16%
     And the local weekly meter reads 19%
 
+  @D152
   Scenario: The model in use does not matter (Opus and Fable reconcile)
     # cq runs Opus 4.8, cw runs Fable 5 — same account, same account-wide buckets.
     Given the local profile last captured 5h at 15% and weekly at 18%
@@ -37,6 +39,7 @@ Feature: Account-wide meters agree across instances
     When the meters are reconciled
     Then the local weekly meter reads 19%
 
+  @D154
   Scenario: Reconciliation never drives a meter backwards
     Given the local profile last captured 5h at 40% and weekly at 50%
     And a sibling profile on the same account shows 5h at 16% and weekly at 19%
@@ -46,6 +49,7 @@ Feature: Account-wide meters agree across instances
 
   # --- The guard: DIFFERENT accounts must never be mixed ---
 
+  @D153
   Scenario: A sibling on a different account is ignored wholesale
     Given the local profile last captured 5h at 15% and weekly at 18%
     And a sibling profile on a different account shows 5h at 99% and weekly at 99%
@@ -53,6 +57,7 @@ Feature: Account-wide meters agree across instances
     Then the local 5h meter reads 15%
     And the local weekly meter reads 18%
 
+  @D153
   Scenario: A different account cannot bump even a coincidentally-aligned window
     # Its 5h happens to reset at the same instant, but its weekly does not — so the
     # whole sibling is distrusted and the aligned 5h is left untouched too.
@@ -61,6 +66,7 @@ Feature: Account-wide meters agree across instances
     When the meters are reconciled
     Then the local 5h meter reads 15%
 
+  @D155
   Scenario: A stale sibling from an already-rolled window is not treated as fresh
     Given the local profile last captured 5h at 15% and weekly at 18%
     And a sibling whose 5h window has already rolled shows 5h at 2%
@@ -69,6 +75,7 @@ Feature: Account-wide meters agree across instances
 
   # --- Robustness ---
 
+  @D152
   Scenario: The freshest value wins across several same-account siblings
     Given the local profile last captured 5h at 15% and weekly at 18%
     And same-account siblings report weekly at 17%, 22% and 19%

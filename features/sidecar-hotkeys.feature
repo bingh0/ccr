@@ -21,11 +21,13 @@ Feature: Reaching every view on a host that binds no key
   I want a key in the sidecar's own pane
   So that the views I have are ones I can actually get to
 
+  @D212
   Scenario: A key press asks the sidebar to advance
     Given the sidecar is started with a key reader
     When the cycle key is pressed
     Then the sidebar is asked to advance 1 view
 
+  @D212
   Scenario: A burst of presses is never collapsed
     Given the sidecar is started with a key reader
     When the cycle key is pressed 3 times in one burst
@@ -36,6 +38,7 @@ Feature: Reaching every view on a host that binds no key
   # ENABLE_VIRTUAL_TERMINAL_INPUT in v22.17.0 / v24.2.0, and before that libuv
   # translated the keypress itself and sent the console form. A pane that
   # answered only one encoding had no key at all on the others.
+  @D212
   Scenario Outline: F3 reaches the sidebar in every encoding a terminal sends it
     Given the sidecar is started with a key reader
     When F3 arrives in the <encoding> encoding
@@ -47,6 +50,7 @@ Feature: Reaching every view on a host that binds no key
       | linux-console |
       | csi-tilde     |
 
+  @D213
   Scenario: A key the sidebar does not own is ignored
     Given the sidecar is started with a key reader
     When the key "x" is pressed
@@ -55,10 +59,12 @@ Feature: Reaching every view on a host that binds no key
   # The whole reason this is a second process: the panel renders text a producer
   # wrote, and a renderer that can read the terminal is a renderer whose input
   # channel has to be filtered rather than being absent.
+  @D214
   Scenario: The panel never receives the terminal's input
     Given the sidecar is started with a key reader
     Then the panel was started with its input closed
 
+  @D215
   Scenario: Interrupting closes the panel and hands the terminal back
     Given the sidecar is started with a key reader
     When the interrupt key is pressed
@@ -68,23 +74,27 @@ Feature: Reaching every view on a host that binds no key
   # A terminal left in raw mode outlives ccr: the user's shell stops echoing and
   # stops handling Ctrl-C. It must be handed back on every exit, not just the
   # one the user chose.
+  @D215
   Scenario: The terminal is handed back when the panel exits by itself
     Given the sidecar is started with a key reader
     When the panel exits with code 0
     Then the terminal is taken out of raw mode
     And the key reader exits with code 0
 
+  @D215
   Scenario: The terminal is handed back when the panel cannot start at all
     Given the sidecar is started with a key reader
     When the panel fails to start
     Then the terminal is taken out of raw mode
 
+  @D216
   Scenario: Somewhere with no terminal, the panel still runs
     Given stdin is not a terminal
     When the sidecar is started with a key reader
     Then the panel is started
     And raw mode is never asked for
 
+  @D217
   Scenario Outline: The panel opens on the view it was asked for
     Given the sidecar is asked to open on view <view>
     When it draws its first frame
@@ -97,6 +107,7 @@ Feature: Reaching every view on a host that binds no key
       | 2    |
       | 3    |
 
+  @D218
   Scenario: A view index that is not one is refused rather than guessed
     When ccr is run with "sidecar --view banana"
     Then it exits with code 2

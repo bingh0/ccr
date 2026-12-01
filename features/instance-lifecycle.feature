@@ -15,12 +15,14 @@ Feature: An instance lives exactly as long as its session
   I want each instance created at launch and gone after its session ends
   So that state never piles up and never outlives the session it described
 
+  @D242
   Scenario: A new instance's state lives under the instances container
     Given no ccr instance is running
     When a bare ccr launches
     Then the instance's state dir is "instances/1" under the ccr home
     And that directory is owner-only
 
+  @D242
   Scenario: A profile launch is an ephemeral instance like any other
     # Ruled 2026-08-06: there is no profiles/ tree. The profile selects the
     # ccs account, prefixes the title, and is recorded in the join key —
@@ -30,6 +32,7 @@ Feature: An instance lives exactly as long as its session
     Then it takes slot 1
     And the instance's state dir is "instances/1" under the ccr home
 
+  @D242
   Scenario: Two launches of the same profile coexist
     # The reported kill-session destruction was still shipping for the
     # profile path: both launches got session "ccr-cq", and the second's
@@ -39,17 +42,20 @@ Feature: An instance lives exactly as long as its session
     Then it takes slot 2
     And the slot 1 instance is still live
 
+  @D245
   Scenario: Exiting politely deletes the instance
     Given a live instance named "gitrepo" on slot 1
     When its session ends
     Then the slot 1 instance directory is gone
     And the account's burn history is still present
 
+  @D245
   Scenario: A killed session's instance is swept at the next launch
     Given slot 2 holds an instance whose recorded process no longer exists
     When a bare ccr launches
     Then the slot 2 instance directory is gone
 
+  @D246
   Scenario: A quiet heartbeat alone never triggers deletion
     # A laptop suspend, a heavy test run, or Ctrl-Z all silence the heartbeat
     # for far longer than its display window while the session is alive. The
@@ -60,11 +66,13 @@ Feature: An instance lives exactly as long as its session
     When a bare ccr launches
     Then the slot 1 instance directory is untouched
 
+  @D244
   Scenario: The thirty-second instance still gets a slot
     Given 31 live instances hold slots 1 through 31
     When a bare ccr launches
     Then it takes slot 32
 
+  @D243
   Scenario: A thirty-third instance is refused
     # 32 is not arbitrary: the account meter merge caps sibling reconciliation
     # at 32 profiles, so a larger live set would silently under-report the
@@ -77,6 +85,7 @@ Feature: An instance lives exactly as long as its session
     Then the launch fails
     And the error says every slot is in use
 
+  @D247
   Scenario: Two instances keep their own panels while sharing the account meters
     # Both halves are load-bearing. The first Then fails if slot resolution
     # leaks one instance's snapshot into another — the defect this release
@@ -88,6 +97,7 @@ Feature: An instance lives exactly as long as its session
     Then a's sidebar shows context at 40% and cost $1.00
     And a's 5h meter reads 30%
 
+  @D248
   Scenario: Launching modifies no configuration file
     # This is the adjacent guarantee that keeps shared MCP tooling working:
     # the status line is passed per-launch, so CCS symlinks, shared settings
@@ -97,6 +107,7 @@ Feature: An instance lives exactly as long as its session
     Then the settings file's contents are unchanged
     And the launched session is still handed the ccr status line
 
+  @D249
   Scenario: doctor finds a live instance's captured status
     # The one survival hole the existing corpus has: doctor scans the old
     # layout's depth, and its only nearby assertion matches "status captured"

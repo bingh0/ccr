@@ -20,14 +20,14 @@ Feature: Pane blob discovery through user configuration
 
   # --- Where configuration lives ---
 
-  @security
+  @security @D278
   Scenario: Configuration is read from the user's config directory
     Given no CCR_CONFIG override is set
     When ccr resolves its configuration path
     Then it reads "ccr/config.json" under the XDG config directory
     And it falls back to "~/.config" when XDG_CONFIG_HOME is unset
 
-  @security
+  @security @D279
   Scenario: A repository can never introduce a pane
     Given a config file sitting in the current working directory
     And a config file in the user's config directory naming no panes
@@ -35,6 +35,7 @@ Feature: Pane blob discovery through user configuration
     Then no pane from the working-directory file is configured
     And ccr never searches upward from the working directory for configuration
 
+  @D278
   Scenario: Configuration lives outside the state directory ccr rewrites
     # ~/.ccr holds state ccr writes every second; user-authored configuration
     # kept there is one clobber away from being lost.
@@ -43,11 +44,13 @@ Feature: Pane blob discovery through user configuration
 
   # --- Reading the pane list ---
 
+  @D280
   Scenario: Panes are rendered in configuration order
     Given a configuration naming three blob paths in a deliberate order
     When the sidecar loads its pane configuration
     Then the three panes are configured in exactly that order
 
+  @D280
   Scenario: Two entries naming the same path are two panes
     # The contract says so explicitly: identical paths are not de-duplicated,
     # because position in the cycle is the user's choice, not ccr's.
@@ -55,6 +58,7 @@ Feature: Pane blob discovery through user configuration
     When the sidecar loads its pane configuration
     Then two panes are configured
 
+  @D280
   Scenario: A relative path resolves against the configuration file's directory
     # Never against the working directory: a pane's identity must not depend on
     # where the sidecar happened to be started from.
@@ -62,11 +66,13 @@ Feature: Pane blob discovery through user configuration
     When the sidecar loads its pane configuration
     Then the pane path resolves against the configuration file's own directory
 
+  @D280
   Scenario: A leading tilde expands to the user's home directory
     Given a configuration naming a blob path beginning with a tilde
     When the sidecar loads its pane configuration
     Then the pane path resolves under the user's home directory
 
+  @D280
   Scenario: A tilde followed by a backslash expands too
     # A Windows user writes the separator their shell shows them. Accepting only
     # `~/` left `~\tools\blob.json` to resolve against the config directory
@@ -78,6 +84,7 @@ Feature: Pane blob discovery through user configuration
 
   # --- Written on Windows ---
 
+  @D283
   Scenario: A configuration saved with a byte-order mark still parses
     # PowerShell writes UTF-8 WITH a BOM by default — Set-Content, Out-File, and
     # `>` under Windows PowerShell all do — and JSON.parse rejects it. So the
@@ -89,6 +96,7 @@ Feature: Pane blob discovery through user configuration
     Then the configured pane is read from it as normal
     And no configuration error is reported
 
+  @D282
   Scenario: A configuration saved as UTF-16 blames the encoding, not the JSON
     # The likelier Windows mistake, and NOT the one the BOM strip catches.
     # Windows PowerShell 5.1 writes UTF-16LE for `>` and Out-File by default —
@@ -104,7 +112,7 @@ Feature: Pane blob discovery through user configuration
 
   # --- A bad config costs the panes, never the panel ---
 
-  @security
+  @security @D282
   Scenario: A malformed configuration yields no panes and no exception
     Given a configuration file that is not parseable JSON
     When the sidecar loads its pane configuration
@@ -112,12 +120,14 @@ Feature: Pane blob discovery through user configuration
     And loading the configuration raises nothing
     And the configuration error is named as "not valid JSON"
 
+  @D282
   Scenario: A configuration with no pane list is named, not silently ignored
     Given a configuration file whose top level has no pane list
     When the sidecar loads its pane configuration
     Then no panes are configured
     And the configuration error is named as "no panes array"
 
+  @D282
   Scenario: A broken configuration says so on the panel
     # The panes are gone either way. What changed is that the panel no longer
     # looks IDENTICAL to one belonging to a user who configured nothing at all,
@@ -127,18 +137,20 @@ Feature: Pane blob discovery through user configuration
     Then the panel names the configuration as the problem
     And the panel still shows the economy view
 
+  @D281
   Scenario: Entries that are not objects with a string path are skipped
     Given a configuration whose pane list mixes valid entries with junk
     When the sidecar loads its pane configuration
     Then only the valid entries become panes
 
-  @security
+  @security @D281
   Scenario: A configuration entry carrying a prototype key cannot pollute
     Given a configuration whose pane entry also carries a "__proto__" key
     When the sidecar loads its pane configuration
     Then the pane is configured from its path alone
     And no property of any shared prototype has been altered
 
+  @D284
   Scenario: No configuration file at all is simply no panes
     Given no configuration file exists
     When the sidecar loads its pane configuration
@@ -148,7 +160,7 @@ Feature: Pane blob discovery through user configuration
     # reported an error unconditionally would satisfy every scenario above.
     And no configuration error is reported
 
-  @security
+  @security @D285
   Scenario: The configuration file itself is read under the safe-read rules
     # Config is trusted more than a blob — the user wrote it — but it is still a
     # file on disk, and a fifo would block the render loop just as effectively.
